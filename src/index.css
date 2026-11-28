@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+/* Escala de 120% em telas grandes (desktop) para melhor leitura */
+@media (min-width: 1024px) {
+  html {
+    font-size: 120%;
+  }
+}
+
 /* Hide scrollbar for Chrome, Safari and Opera */
 .no-scrollbar::-webkit-scrollbar {
   display: none;

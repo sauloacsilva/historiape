@@ -66,7 +66,11 @@ export default function App() {
   });
 
   return (
-    <div className="min-h-screen bg-[#FDFBF7] text-[#2C3531] flex flex-col font-sans selection:bg-[#FEF3C7] selection:text-[#92400E] pb-16 lg:pb-0">
+    <div
+      className={`bg-[#FDFBF7] text-[#2C3531] flex flex-col font-sans selection:bg-[#FEF3C7] selection:text-[#92400E] ${
+        activeTab === 'map' ? 'h-dvh overflow-hidden' : 'min-h-screen pb-16 lg:pb-0'
+      }`}
+    >
       {/* Top Application Header */}
       <Header
         activeTab={activeTab}
@@ -89,7 +93,7 @@ export default function App() {
       />
 
       {/* Main View Area */}
-      <main className="flex-1 w-full">
+      <main className={`flex-1 w-full ${activeTab === 'map' ? 'min-h-0 flex flex-col' : ''}`}>
         {/* VIEW 1: Full-screen Interactive Horizontal Scroll Map */}
         {activeTab === 'map' && (
           <InteractiveMap
@@ -273,7 +277,11 @@ export default function App() {
       />
 
       {/* Footer */}
-      <footer className="mt-12 bg-[#F3EFE6] border-t border-[#E2DBD0] py-6 px-4 text-center text-xs text-[#6B7280]">
+      <footer
+        className={`bg-[#F3EFE6] border-t border-[#E2DBD0] px-4 text-center text-xs text-[#6B7280] shrink-0 ${
+          activeTab === 'map' ? 'mt-0 py-2.5' : 'mt-12 py-6'
+        }`}
+      >
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
           <p>
             <strong>Atlas Histórico de Pernambuco</strong> • Desenvolvido para a Educação Básica (Anos Finais)

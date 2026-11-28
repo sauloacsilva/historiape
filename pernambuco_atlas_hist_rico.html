@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pernambuco | Atlas Histórico — Prévia Interativa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #F9F7F2;
+      --ink-sepia: #6E5D4F;
+      --bg-opacity-multiplier: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-paper);
+      color: #2D2A26;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Textura sutil de papel pergaminho */
+    .paper-texture {
+      background-image: radial-gradient(rgba(110, 93, 79, 0.06) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Viewport principal do Atlas */
+    .atlas-viewport {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Camada Panorâmica de Background com Parallax */
+    .atlas-bg-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 175vw; /* Maior que 100vw para deslocamento horizontal suave */
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform;
+      transition: opacity 0.35s ease;
+    }
+
+    /* Modo de inspeção para visualizar os detalhes do fundo */
+    .atlas-bg-layer.highlight-mode {
+      --bg-opacity-multiplier: 2.8;
+    }
+
+    .pe-panorama-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .bg-stroke-base {
+      opacity: calc(0.14 * var(--bg-opacity-multiplier));
+      transition: opacity 0.35s ease;
+    }
+
+    .bg-stroke-accent {
+      opacity: calc(0.20 * var(--bg-opacity-multiplier));
+      transition: opacity 0.35s ease;
+    }
+
+    .bg-stroke-subtle {
+      opacity: calc(0.09 * var(--bg-opacity-multiplier));
+      transition: opacity 0.35s ease;
+    }
+
+    /* Traço hidrográfico elegante e discreto para os rios de Pernambuco */
+    .river-line {
+      opacity: calc(0.18 * var(--bg-opacity-multiplier));
+      transition: opacity 0.35s ease;
+    }
+
+    .river-label {
+      opacity: calc(0.24 * var(--bg-opacity-multiplier));
+      transition: opacity 0.35s ease;
+    }
+
+    /* Vinheta suave nas bordas para integrar o mapa ao papel */
+    .atlas-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        linear-gradient(to bottom, #F9F7F2 0%, transparent 7%, transparent 94%, #F9F7F2 100%),
+        linear-gradient(to right, #F9F7F2 0%, transparent 4%, transparent 96%, #F9F7F2 100%);
+    }
+
+    /* Trilha Horizontal de Cards */
+    .cards-track {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding: 24px 6vw;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none; /* Firefox */
+    }
+
+    .cards-track::-webkit-scrollbar {
+      display: none; /* Chrome/Safari */
+    }
+
+    /* Card Regional */
+    .region-card {
+      flex: 0 0 330px;
+      min-height: 365px;
+      border-radius: 22px;
+      padding: 24px 22px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 28px -8px rgba(45, 42, 38, 0.08), 0 2px 6px rgba(45, 42, 38, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+      backdrop-filter: blur(2px);
+    }
+
+    .region-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 34px -8px rgba(45, 42, 38, 0.13);
+    }
+
+    /* Setas flutuantes laterais */
+    .nav-arrow-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 20;
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #E5DFD5;
+      color: #4A443E;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-arrow-btn:hover {
+      background: #FFFFFF;
+      transform: translateY(-50%) scale(1.06);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    .nav-arrow-btn:active {
+      transform: translateY(-50%) scale(0.96);
+    }
+
+    /* Barra de regiões com scroll horizontal no mobile */
+    .regions-bar {
+      scrollbar-width: none;
+    }
+    .regions-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .region-pill.active {
+      background-color: #6B4423;
+      color: #FFFFFF;
+      border-color: #6B4423;
+      box-shadow: 0 2px 6px rgba(107, 68, 35, 0.25);
+    }
+
+    /* Responsividade Mobile */
+    @media (max-width: 768px) {
+      .atlas-bg-layer {
+        width: 310vw; /* Panorama mais largo no mobile para acompanhar todos os swipes */
+      }
+
+      .cards-track {
+        scroll-snap-type: x mandatory;
+        padding: 16px 24px;
+        gap: 18px;
+      }
+
+      .region-card {
+        flex: 0 0 84vw;
+        max-width: 330px;
+        min-height: 345px;
+        scroll-snap-align: center;
+      }
+
+      .nav-arrow-btn {
+        width: 34px;
+        height: 34px;
+      }
+    }
+  </style>
+</head>
+<body class="paper-texture">
+
+  <!-- HEADER PRINCIPAL -->
+  <header class="bg-[#FAF8F4]/95 border-b border-[#E8E2D7] z-30 shrink-0">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-3 pb-2.5">
+      <!-- Linha 1: Logo, Título, Busca e Guia -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-[#E9F3EC] border border-[#CBE2D2] flex items-center justify-center text-[#2E6F40] shrink-0">
+            <!-- Ícone Mapa -->
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-[#25221E] leading-tight">
+              Pernambuco <span class="font-normal text-[#9A9185]">|</span> <span class="text-[#7C4D2B] font-semibold">Atlas Histórico</span>
+            </h1>
+            <p class="text-[11px] sm:text-xs text-[#736B60] leading-tight">
+              Educação Básica • Economia, Sociedade, Etnia, Política, Cultura e Logística
+            </p>
+          </div>
+        </div>
+
+        <!-- Busca e Guia de Estudos (Oculto em telas muito pequenas para limpar espaço) -->
+        <div class="hidden md:flex items-center gap-2.5">
+          <div class="relative">
+            <svg class="w-3.5 h-3.5 text-[#8E8579] absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input type="text" id="searchInput" placeholder="Buscar no atlas..." class="pl-8 pr-3 py-1.5 text-xs bg-[#F2EFE9] border border-[#E2DBD0] rounded-full text-[#3B3630] placeholder-[#8E8579] focus:outline-none focus:border-[#9E7B56] w-52 transition">
+          </div>
+          <button onclick="showToast('Guia de Estudos: Explore Pernambuco do São Francisco ao Arquipélago de Noronha.')" class="flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium bg-[#FEF6DF] hover:bg-[#FDEEC4] text-[#7A5616] border border-[#F0D999] rounded-full transition cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+            </svg>
+            Guia de Estudos
+          </button>
+        </div>
+      </div>
+
+      <!-- Linha 2: Abas Principais e Filtros de Dimensão -->
+      <div class="hidden lg:flex items-center justify-between gap-4 mt-2.5 pt-2 border-t border-[#EFECE4] text-xs">
+        <div class="flex items-center gap-1.5">
+          <span class="px-3 py-1 rounded-full bg-[#6B4423] text-white font-medium flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+            Mapa Interativo
+          </span>
+          <span class="px-2.5 py-1 rounded-full text-[#665E54] hover:bg-[#EFECE4] cursor-pointer transition">Linha do Tempo</span>
+          <span class="px-2.5 py-1 rounded-full text-[#665E54] hover:bg-[#EFECE4] cursor-pointer transition">Artigos</span>
+          <span class="px-2.5 py-1 rounded-full text-[#665E54] hover:bg-[#EFECE4] cursor-pointer transition"># Palavras-Chave</span>
+          <span class="px-2.5 py-1 rounded-full text-[#665E54] hover:bg-[#EFECE4] cursor-pointer transition">Personalidades</span>
+          <span class="px-2.5 py-1 rounded-full text-[#8C6218] hover:bg-[#FEF6DF] cursor-pointer transition">Desafio/Quiz</span>
+        </div>
+
+        <div class="flex items-center gap-1.5 text-[11px]">
+          <span class="text-[#8E8579] font-medium mr-1">DIMENSÃO:</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-[#2B2825] text-white font-medium">Todas</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-[#FEF5D4] text-[#7D6114] font-medium">Econômico</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-[#E3F2FD] text-[#1D5B8C] font-medium">Social</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-[#F3E5F5] text-[#6A2B7A] font-medium">Étnico</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-[#FCE4EC] text-[#8E244D] font-medium">Político</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-[#E0F2F1] text-[#1B6B63] font-medium">Cultural</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barra Secundária: Botões das Regiões & Indicador Oeste -> Leste -->
+    <div class="bg-[#F4F1EA] border-t border-[#E6E0D5] px-4 sm:px-6 py-2">
+      <div class="max-w-[1440px] mx-auto flex items-center justify-between gap-3">
+        <div class="regions-bar flex items-center gap-2 overflow-x-auto py-0.5">
+          <span class="text-xs text-[#7D7468] font-medium flex items-center gap-1 shrink-0 mr-1">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            Regiões:
+          </span>
+          <button data-index="0" class="region-pill active shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-[#EAE4D9] text-[#4A433B] border border-[#DDD5C7] hover:bg-[#E0D8CA] transition cursor-pointer">
+            São Francisco • <span class="opacity-75">Vale</span>
+          </button>
+          <button data-index="1" class="region-pill shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-[#EAE4D9] text-[#4A433B] border border-[#DDD5C7] hover:bg-[#E0D8CA] transition cursor-pointer">
+            Sertão • <span class="opacity-75">Sertão</span>
+          </button>
+          <button data-index="2" class="region-pill shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-[#EAE4D9] text-[#4A433B] border border-[#DDD5C7] hover:bg-[#E0D8CA] transition cursor-pointer">
+            Agreste • <span class="opacity-75">Agreste</span>
+          </button>
+          <button data-index="3" class="region-pill shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-[#EAE4D9] text-[#4A433B] border border-[#DDD5C7] hover:bg-[#E0D8CA] transition cursor-pointer">
+            Zona da Mata • <span class="opacity-75">Zona</span>
+          </button>
+          <button data-index="4" class="region-pill shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-[#EAE4D9] text-[#4A433B] border border-[#DDD5C7] hover:bg-[#E0D8CA] transition cursor-pointer">
+            Recife e Litoral • <span class="opacity-75">Região</span>
+          </button>
+          <button data-index="5" class="region-pill shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-[#EAE4D9] text-[#4A433B] border border-[#DDD5C7] hover:bg-[#E0D8CA] transition cursor-pointer">
+            Noronha • <span class="opacity-75">Arquipélago</span>
+          </button>
+        </div>
+
+        <!-- Indicador Geográfico Direcional -->
+        <div class="hidden sm:flex items-center gap-2 shrink-0">
+          <span class="px-2.5 py-1 rounded-full bg-[#EAE4D9] text-[#635B50] text-[11px] font-medium border border-[#DDD5C7]">
+            ← Oeste → Leste
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ÁREA PRINCIPAL DO ATLAS COM BACKGROUND PANORÂMICO -->
+  <div class="atlas-viewport" id="atlasViewport">
+
+    <!-- CAMADA DE BACKGROUND HISTÓRICO PANORÂMICO (Oeste -> Leste) -->
+    <div class="atlas-bg-layer" id="atlasBgLayer" aria-hidden="true">
+      <svg class="pe-panorama-svg" viewBox="0 0 2800 760" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Malha Cartográfica Fina com Cruzes de Registro Geodésico (+) -->
+          <pattern id="nauticalGrid" width="100" height="100" patternUnits="userSpaceOnUse">
+            <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#8C7B6B" stroke-width="0.55" stroke-dasharray="2 4"/>
+            <!-- Cruz de registro geodésico nas interseções -->
+            <path d="M -4 0 L 4 0 M 0 -4 L 0 4" fill="none" stroke="#7A6855" stroke-width="0.7"/>
+          </pattern>
+
+          <!-- Sub-malha milimetrada ultra discreta -->
+          <pattern id="subGrid" width="25" height="25" patternUnits="userSpaceOnUse">
+            <path d="M 25 0 L 0 0 0 25" fill="none" stroke="#9C8B7A" stroke-width="0.3" opacity="0.45"/>
+          </pattern>
+
+          <!-- Padrão Geométrico Cerâmica / Xilogravura (Agreste/Sertão) -->
+          <pattern id="cordelPattern" width="36" height="36" patternUnits="userSpaceOnUse">
+            <path d="M0 18 L18 0 L36 18 L18 36 Z" fill="none" stroke="#8C6D46" stroke-width="0.6"/>
+            <circle cx="18" cy="18" r="1.5" fill="#8C6D46"/>
+          </pattern>
+
+          <!-- Marcador de Seta Minimalista para Fluxo de Rios -->
+          <marker id="flowArrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M 1 2 L 8 5 L 1 8" fill="none" stroke="#4F6D7A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+
+        <!-- 1. MALHAS CARTOGRÁFICAS E COORDENADAS -->
+        <rect width="2800" height="760" fill="url(#subGrid)" class="bg-stroke-subtle" />
+        <rect width="2800" height="760" fill="url(#nauticalGrid)" class="bg-stroke-base" />
+
+        <!-- Paralelos, Meridianos, Linhas Loxodrômicas e Escala Gráfica -->
+        <g class="bg-stroke-base" stroke="#7A6855" fill="none">
+          <!-- Paralelos de Referência -->
+          <line x1="0" y1="115" x2="2800" y2="115" stroke-width="0.75" stroke-dasharray="10 5 2 5"/>
+          <line x1="0" y1="645" x2="2800" y2="645" stroke-width="0.75" stroke-dasharray="10 5 2 5"/>
+
+          <!-- Meridianos Principais -->
+          <line x1="420" y1="0" x2="420" y2="760" stroke-width="0.65" stroke-dasharray="4 6"/>
+          <line x1="980" y1="0" x2="980" y2="760" stroke-width="0.65" stroke-dasharray="4 6"/>
+          <line x1="1540" y1="0" x2="1540" y2="760" stroke-width="0.65" stroke-dasharray="4 6"/>
+          <line x1="2100" y1="0" x2="2100" y2="760" stroke-width="0.65" stroke-dasharray="4 6"/>
+          <line x1="2520" y1="0" x2="2520" y2="760" stroke-width="0.65" stroke-dasharray="4 6"/>
+
+          <!-- Arcos de Projeção e Rumos Náuticos (Linhas Loxodrômicas) -->
+          <path d="M 380,-40 A 520,520 0 0,1 890,480" stroke-width="0.6" stroke-dasharray="3 5"/>
+          <path d="M 1980,780 A 680,680 0 0,1 2780,120" stroke-width="0.7" stroke-dasharray="4 4"/>
+          <line x1="2180" y1="560" x2="2760" y2="190" stroke-width="0.65" stroke-dasharray="6 4"/>
+          <line x1="2240" y1="610" x2="2790" y2="410" stroke-width="0.6" stroke-dasharray="3 5"/>
+
+          <!-- Coordenadas Geográficas -->
+          <text x="48" y="107" font-size="9.5" fill="#7A6855" font-family="monospace">09°23'S 40°30'O • VALE DO SÃO FRANCISCO</text>
+          <text x="640" y="107" font-size="9.5" fill="#7A6855" font-family="monospace">07°59'S 38°17'O • SERTÃO DO PAJEÚ</text>
+          <text x="1220" y="107" font-size="9.5" fill="#7A6855" font-family="monospace">08°17'S 35°58'O • PLANALTO DA BORBOREMA</text>
+          <text x="1780" y="107" font-size="9.5" fill="#7A6855" font-family="monospace">08°03'S 34°52'O • LITORAL ATLÂNTICO</text>
+          <text x="2490" y="107" font-size="9.5" fill="#7A6855" font-family="monospace">03°51'S 32°25'O • ARQUIPÉLAGO</text>
+
+          <!-- Escala Cartográfica Gráfica (Léguas & Quilômetros) na base -->
+          <g transform="translate(80, 695)">
+            <rect x="0" y="0" width="60" height="4" fill="#7A6855" fill-opacity="0.4"/>
+            <rect x="60" y="0" width="60" height="4" fill="none"/>
+            <rect x="120" y="0" width="60" height="4" fill="#7A6855" fill-opacity="0.4"/>
+            <text x="0" y="-5" font-size="8.5" fill="#7A6855" stroke="none" font-family="monospace">0</text>
+            <text x="54" y="-5" font-size="8.5" fill="#7A6855" stroke="none" font-family="monospace">50</text>
+            <text x="112" y="-5" font-size="8.5" fill="#7A6855" stroke="none" font-family="monospace">100</text>
+            <text x="172" y="-5" font-size="8.5" fill="#7A6855" stroke="none" font-family="monospace">150 km (25 Léguas)</text>
+          </g>
+        </g>
+
+        <!-- Rosa dos Ventos Cartográfica Detalhada -->
+        <g transform="translate(520, 175)" class="bg-stroke-accent" stroke="#6E5D4F" fill="none">
+          <circle cx="0" cy="0" r="38" stroke-width="0.7" stroke-dasharray="2 2"/>
+          <circle cx="0" cy="0" r="28" stroke-width="0.6"/>
+          <circle cx="0" cy="0" r="10" stroke-width="0.5"/>
+          <!-- Pontas Cardeais -->
+          <polygon points="0,-46 5,-9 0,0 -5,-9" fill="#6E5D4F" fill-opacity="0.35"/>
+          <polygon points="0,46 5,9 0,0 -5,9"/>
+          <polygon points="46,0 9,5 0,0 9,-5"/>
+          <polygon points="-46,0 -9,5 0,0 -9,-5"/>
+          <!-- Pontas Colaterais -->
+          <polygon points="26,-26 6,-2 0,0 2,-6" stroke-width="0.6"/>
+          <polygon points="-26,-26 -2,-6 0,0 -6,-2" stroke-width="0.6"/>
+          <polygon points="26,26 2,6 0,0 6,2" stroke-width="0.6"/>
+          <polygon points="-26,26 -6,2 0,0 -2,6" stroke-width="0.6"/>
+          <text x="-3.5" y="-50" font-size="9" fill="#6E5D4F" stroke="none" font-weight="bold">N</text>
+          <text x="50" y="3" font-size="8.5" fill="#6E5D4F" stroke="none">L</text>
+          <text x="-58" y="3" font-size="8.5" fill="#6E5D4F" stroke="none">O</text>
+          <text x="-3" y="57" font-size="8.5" fill="#6E5D4F" stroke="none">S</text>
+        </g>
+
+        <!-- =========================================================
+             2. RELEVO & MONTANHAS MINIMALISTAS (Oeste -> Leste)
+             Traços limpos de serras, chapadas e curvas de nível
+             ========================================================= -->
+        <g id="topography-relief" fill="none">
+          <!-- Curvas de Nível Concêntricas (Depressão Sertaneja / Petrolina-Cabrobó) -->
+          <g class="bg-stroke-base" stroke="#9C7A3C" stroke-width="0.9">
+            <path d="M 60,220 C 140,185 240,195 310,235 C 365,265 330,305 240,300 C 145,295 35,255 60,220 Z"/>
+            <path d="M 105,232 C 160,208 225,214 275,240 C 310,258 285,282 225,278 C 160,275 88,252 105,232 Z" stroke-dasharray="3 3"/>
+          </g>
+
+          <!-- Cadeia da Chapada do Araripe (Sertão - Perfil Tabular Minimalista) -->
+          <g transform="translate(610, 175)" class="bg-stroke-accent" stroke="#8C5828">
+            <path d="M 0,68 L 48,22 L 235,22 L 285,68" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M 22,68 L 62,32 L 222,32 L 262,68" stroke-width="0.8" stroke-dasharray="3 3"/>
+            <!-- Hachuras topográficas verticais sutis na encosta -->
+            <path d="M 65,22 L 62,32 M 95,22 L 95,32 M 125,22 L 125,32 M 155,22 L 155,32 M 185,22 L 185,32 M 215,22 L 218,32" stroke-width="0.65"/>
+            <text x="92" y="15" font-size="8.5" fill="#8C5828" stroke="none" font-family="Georgia, serif" font-style="italic">Chapada do Araripe</text>
+          </g>
+
+          <!-- Serras do Sertão & Vale do Catimbau (Picos angulares minimalistas) -->
+          <g transform="translate(790, 525)" class="bg-stroke-accent" stroke="#8C5828" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="0,55 38,14 72,44 108,8 148,50 175,28 205,55"/>
+            <polyline points="38,14 46,34 32,46" stroke-width="0.75"/>
+            <polyline points="108,8 118,30 100,45" stroke-width="0.75"/>
+            <text x="58" y="68" font-size="8.5" fill="#8C5828" stroke="none" font-family="Georgia, serif" font-style="italic">Serras do Pajeú & Catimbau</text>
+          </g>
+
+          <!-- Planalto da Borborema & Serras do Agreste (Serra Negra / Comunaty) -->
+          <g transform="translate(1090, 185)" class="bg-stroke-accent" stroke="#7E4864" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 0,65 L 45,26 L 82,48 L 135,12 L 188,46 L 235,20 L 290,65"/>
+            <path d="M 135,12 L 145,35 L 126,52" stroke-width="0.75"/>
+            <path d="M 235,20 L 242,40 L 226,54" stroke-width="0.75"/>
+            <!-- Curva de nível envolvente -->
+            <path d="M -15,74 Q 145,48 310,74" stroke-width="0.8" stroke-dasharray="4 4"/>
+            <text x="88" y="84" font-size="8.5" fill="#7E4864" stroke="none" font-family="Georgia, serif" font-style="italic">Planalto da Borborema</text>
+          </g>
+
+          <!-- Morro do Pico & Relevo Vulcânico de Fernando de Noronha (Extremo Leste) -->
+          <g transform="translate(2510, 175)" class="bg-stroke-accent" stroke="#2B4C7E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 0,92 Q 25,80 55,92 Z"/>
+            <path d="M 65,92 Q 95,75 125,82 L 145,18 C 148,11 155,11 158,18 L 172,74 Q 205,72 235,92 Z"/>
+            <path d="M 145,18 L 151,54 L 142,76" stroke-width="0.75"/>
+            <line x1="-18" y1="92" x2="255" y2="92" stroke-width="1"/>
+            <text x="115" y="106" font-size="8.5" fill="#2B4C7E" stroke="none" font-family="Georgia, serif" font-style="italic">Morro do Pico (323m)</text>
+          </g>
+        </g>
+
+        <!-- =========================================================
+             3. REDE HIDROGRÁFICA DE PERNAMBUCO (Traço Sutil & Elegante)
+             Rio São Francisco revertido para traço fino + afluentes e rios litorâneos
+             ========================================================= -->
+        <g id="hydrography-network" fill="none" stroke-linecap="round">
+          <!-- Rio São Francisco (Traço cartográfico fino, sinuoso e discreto) -->
+          <path d="M -30,618 C 110,582 235,648 395,606 C 540,568 665,632 825,596 C 905,578 965,595 1020,615"
+                stroke="#4F6D7A" stroke-width="1.6" marker-mid="url(#flowArrow)" class="river-line"/>
+          <!-- Linha paralela sutil de margem fluvial -->
+          <path d="M -30,623 C 110,587 235,653 395,611 C 540,573 665,637 825,601 C 905,583 965,600 1020,620"
+                stroke="#4F6D7A" stroke-width="0.65" stroke-dasharray="8 4" class="river-line"/>
+          <text x="145" y="594" font-size="9.5" fill="#4F6D7A" font-family="Georgia, serif" font-style="italic" class="river-label">
+            Rio São Francisco
+          </text>
+
+          <!-- Afluentes Sertanejos: Rio Pajeú e Rio Moxotó desaguando no São Francisco -->
+          <path d="M 735,255 C 715,355 755,465 710,598" stroke="#4F6D7A" stroke-width="1.15" marker-mid="url(#flowArrow)" class="river-line"/>
+          <text x="738" y="485" font-size="8.5" fill="#4F6D7A" font-family="Georgia, serif" font-style="italic" class="river-label">
+            Rio Pajeú
+          </text>
+
+          <path d="M 945,275 C 920,380 960,485 912,592" stroke="#4F6D7A" stroke-width="1.05" class="river-line"/>
+          <text x="952" y="495" font-size="8.5" fill="#4F6D7A" font-family="Georgia, serif" font-style="italic" class="river-label">
+            Rio Moxotó
+          </text>
+
+          <!-- Rios da Vertente Atlântica: Ipojuca, Capibaribe e Una -->
+          <path d="M 1220,285 C 1410,315 1620,260 1835,295 C 1965,315 2075,285 2195,305"
+                stroke="#3B6E75" stroke-width="1.25" marker-mid="url(#flowArrow)" class="river-line"/>
+          <text x="1665" y="272" font-size="8.5" fill="#3B6E75" font-family="Georgia, serif" font-style="italic" class="river-label">
+            Rio Capibaribe
+          </text>
+
+          <path d="M 1280,535 C 1485,510 1685,555 1895,525 C 2015,508 2110,535 2210,525"
+                stroke="#3B6E75" stroke-width="1.15" marker-mid="url(#flowArrow)" class="river-line"/>
+          <text x="1690" y="548" font-size="8.5" fill="#3B6E75" font-family="Georgia, serif" font-style="italic" class="river-label">
+            Rio Ipojuca & Una
+          </text>
+        </g>
+
+        <!-- =========================================================
+             4. ROTAS HISTÓRICAS & ELEMENTOS REGIONAIS DISCRETOS
+             Caminhos das Boiadas, Rotas do Açúcar e Navegação Atlântica
+             ========================================================= -->
+        <g id="historical-routes" fill="none">
+          <!-- Rota dos Tropeiros / Caminhos das Boiadas (Sertão -> Agreste) -->
+          <path d="M 220,565 C 430,525 650,555 880,515 C 1060,485 1210,510 1350,490"
+                stroke="#8C5A2B" stroke-width="1.2" stroke-dasharray="5 5" class="bg-stroke-accent"/>
+          <text x="455" y="528" font-size="8.5" fill="#8C5A2B" font-family="monospace" class="bg-stroke-accent">
+            --- ROTA DOS TROPEIROS & BOIADAS ---
+          </text>
+
+          <!-- Rota dos Engenhos & Açúcar (Zona da Mata -> Portos do Recife/Olinda) -->
+          <path d="M 1520,485 C 1710,455 1910,495 2135,465"
+                stroke="#2D6A4F" stroke-width="1.2" stroke-dasharray="4 4" class="bg-stroke-accent"/>
+          <text x="1735" y="465" font-size="8.5" fill="#2D6A4F" font-family="monospace" class="bg-stroke-accent">
+            --- CAMINHOS DO AÇÚCAR ---
+          </text>
+
+          <!-- Ícones Regionais Minimalistas (Discretos e Bem Espaçados) -->
+          <!-- Vapor Fluvial (Vale do São Francisco) -->
+          <g transform="translate(250, 562)" class="bg-stroke-accent" stroke="#4F6D7A" stroke-width="1.2">
+            <path d="M 0,20 L 62,20 L 54,30 L 8,30 Z"/>
+            <rect x="14" y="10" width="34" height="10" rx="1.5"/>
+            <line x1="24" y1="10" x2="24" y2="2"/>
+            <circle cx="10" cy="24" r="5"/>
+          </g>
+
+          <!-- Sol Sertanejo em Xilogravura -->
+          <g transform="translate(880, 145)" class="bg-stroke-base" stroke="#9A5B2C" stroke-width="1.1">
+            <circle cx="0" cy="0" r="18"/>
+            <circle cx="0" cy="0" r="12" stroke-dasharray="2 2"/>
+            <line x1="0" y1="-28" x2="0" y2="-21"/><line x1="0" y1="21" x2="0" y2="28"/>
+            <line x1="-28" y1="0" x2="-21" y2="0"/><line x1="21" y1="0" x2="28" y2="0"/>
+          </g>
+
+          <!-- Bilha de Barro (Agreste / Alto do Moura) -->
+          <g transform="translate(1255, 540)" class="bg-stroke-accent" stroke="#8E4A6B" stroke-width="1.25">
+            <path d="M 16,10 L 28,10 L 26,18 C 38,24 40,45 30,55 L 14,55 C 4,45 6,24 18,18 Z"/>
+            <path d="M 28,20 C 38,20 40,32 33,36"/>
+          </g>
+          <rect x="1125" y="605" width="290" height="18" fill="url(#cordelPattern)" class="bg-stroke-base"/>
+
+          <!-- Arcos de Aqueduto / Engenho (Zona da Mata) -->
+          <g transform="translate(1610, 560)" class="bg-stroke-accent" stroke="#2D6A4F" stroke-width="1.3">
+            <line x1="0" y1="12" x2="210" y2="12"/>
+            <path d="M 15,62 L 15,38 A 18,18 0 0,1 51,38 L 51,62"/>
+            <path d="M 68,62 L 68,38 A 18,18 0 0,1 104,38 L 104,62"/>
+            <path d="M 121,62 L 121,38 A 18,18 0 0,1 157,38 L 157,62"/>
+            <path d="M 174,62 L 174,38 A 18,18 0 0,1 198,38 L 198,62"/>
+          </g>
+
+          <!-- Sobrados Coloniais, Farol & Linha dos Arrecifes (Recife e Litoral) -->
+          <g transform="translate(2085, 185)" class="bg-stroke-accent" stroke="#1D5B8C" stroke-width="1.2">
+            <polygon points="0,62 0,22 20,9 40,22 40,62"/>
+            <polygon points="40,62 40,18 62,5 84,18 84,62"/>
+            <path d="M 102,62 L 107,10 L 117,10 L 122,62 Z"/>
+            <circle cx="112" cy="7" r="3.5"/>
+          </g>
+
+          <!-- Linha dos Arrecifes & Ondas Atlânticas -->
+          <path d="M 2050,550 L 2390,550" stroke="#1D5B8C" stroke-width="2.5" stroke-dasharray="16 6 6 6" class="bg-stroke-accent"/>
+          <path d="M 2040,572 Q 2085,562 2130,572 T 2220,572 T 2310,572 T 2400,572" stroke="#1D5B8C" stroke-width="1.2" class="bg-stroke-accent"/>
+          <path d="M 2465,565 Q 2520,550 2575,565 T 2685,565 T 2795,565" stroke="#2B4C7E" stroke-width="1.3" class="bg-stroke-accent"/>
+          <path d="M 2480,588 Q 2535,573 2590,588 T 2700,588 T 2810,588" stroke="#2B4C7E" stroke-width="0.95" class="bg-stroke-base"/>
+        </g>
+
+        <!-- Linha de Conexão Contínua Sutil ligando as 6 Regiões por trás dos Cards -->
+        <path d="M 180,390 C 520,350 860,430 1240,385 C 1620,340 2020,420 2640,380" fill="none" stroke="#8C7B6B" stroke-width="1.6" stroke-dasharray="5 5" class="bg-stroke-base"/>
+      </svg>
+    </div>
+
+    <!-- Vinheta de Suavização -->
+    <div class="atlas-vignette"></div>
+
+    <!-- SETA ESQUERDA -->
+    <button id="prevBtn" class="nav-arrow-btn left-2 sm:left-5" aria-label="Região anterior">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+      </svg>
+    </button>
+
+    <!-- SETA DIREITA -->
+    <button id="nextBtn" class="nav-arrow-btn right-2 sm:right-5" aria-label="Próxima região">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+      </svg>
+    </button>
+
+    <!-- TRILHA HORIZONTAL DE CARDS DAS 6 REGIÕES -->
+    <main class="cards-track" id="cardsTrack">
+
+      <!-- CARD 01: VALE DO SÃO FRANCISCO -->
+      <article class="region-card bg-[#FDF096]" data-region="0">
+        <div>
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="px-2.5 py-0.5 rounded-full bg-[#B8860B] text-white text-[10px] font-bold tracking-wider uppercase">
+              SÃO FRANCISCO
+            </span>
+            <span class="w-6 h-6 rounded-full bg-white/80 text-[#7A5908] text-[11px] font-bold flex items-center justify-center shadow-xs">
+              01
+            </span>
+          </div>
+
+          <h2 class="text-lg font-bold text-[#2D2611] leading-snug">
+            Vale do São Francisco
+          </h2>
+          <p class="text-xs italic text-[#6B5B27] mt-0.5 mb-3">
+            "Portal do Interior & Caminhos da Navegação Fluvial"
+          </p>
+
+          <div class="space-y-1.5 text-xs text-[#3D351B] mb-3.5">
+            <p class="flex items-start gap-1.5">
+              <span class="text-[#9E730B] mt-0.5">📍</span>
+              <span><strong>Cidades:</strong> Petrolina, Lagoa Grande, Cabrobó</span>
+            </p>
+            <p class="flex items-start gap-1.5">
+              <span class="text-[#9E730B] mt-0.5">📜</span>
+              <span><strong>Papel Histórico:</strong> Rota de interiorização colonial com tropeiros, navegação a vapor no Velho Chico...</span>
+            </p>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="px-2.5 py-1 rounded-lg bg-white/75 text-[#5C460C] text-[11px] font-medium flex items-center gap-1.5">
+              <span>✨</span> Navegação a Vapor no Rio São Francisco
+            </div>
+            <div class="px-2.5 py-1 rounded-lg bg-white/75 text-[#5C460C] text-[11px] font-medium flex items-center gap-1.5">
+              <span>✨</span> Lendas do Velho Chico (CARRANCAS)
+            </div>
+            <div class="px-2.5 py-1 rounded-lg bg-white/75 text-[#5C460C] text-[11px] font-medium flex items-center gap-1.5">
+              <span>✨</span> Reisado e Reis do Baião
+            </div>
+          </div>
+        </div>
+
+        <button onclick="openRegionModal('Vale do São Francisco')" class="mt-4 pt-2.5 border-t border-[#E6D36A] flex items-center justify-between text-xs font-semibold text-[#5C460C] hover:text-[#2D2611] transition cursor-pointer">
+          <span>Explorar História</span>
+          <span class="text-sm">→</span>
+        </button>
+      </article>
+
+      <!-- CARD 02: SERTÃO CENTRAL, ARARIPE E PAJEÚ -->
+      <article class="region-card bg-[#FBD4A8]" data-region="1">
+        <div>
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="px-2.5 py-0.5 rounded-full bg-[#C85A17] text-white text-[10px] font-bold tracking-wider uppercase">
+              SERTÃO
+            </span>
+            <span class="w-6 h-6 rounded-full bg-white/80 text-[#8F3D0B] text-[11px] font-bold flex items-center justify-center shadow-xs">
+              02
+            </span>
+          </div>
+
+          <h2 class="text-lg font-bold text-[#331D0E] leading-snug">
+            Sertão Central, Araripe e Pajeú
+          </h2>
+          <p class="text-xs italic text-[#784726] mt-0.5 mb-3">
+            "Berço do Cangaço, Poesia Cantada & Resistência Sertaneja"
+          </p>
+
+          <div class="space-y-1.5 text-xs text-[#452815] mb-3.5">
+            <p class="flex items-start gap-1.5">
+              <span class="text-[#B84E10] mt-0.5">📍</span>
+              <span><strong>Cidades:</strong> Serra Talhada, Exu, Salgueiro</span>
+            </p>
+            <p class="flex items-start gap-1.5">
+              <span class="text-[#B84E10] mt-0.5">📜</span>
+              <span><strong>Papel Histórico:</strong> Palco das rotas de gado no século XVIII, batalhas da Confederação do Equador...</span>
+            </p>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="px-2.5 py-1 rounded-lg bg-white/75 text-[#6E3411] text-[11px] font-medium flex items-center gap-1.5">
+              <span>✨</span> Luiz Gonzaga - O Rei do Baião (Exu)
+            </div>
+            <div class="px-2.5 py-1 rounded-lg bg-white/75 text-[#6E3411] text-[11px] font-medium flex items-center gap-1.5">
+              <span>✨</span> Poesia Repente e Cantadores do Pajeú
+            </div>
+            <div class="px-2.5 py-1 rounded-lg bg-white/75 text-[#6E3411] text-[11px] font-medium flex items-center gap-1.5">
+              <span>✨</span> Museu do Cangaço (Serra Talhada)
+            </div>
+          </div>
+        </div>
+
+        <button onclick="openRegionModal('Sertão Central, Araripe e Pajeú')" class="mt-4 pt-2.5 border-t border-[#E6B885] flex items-center justify-between text-xs font-semibold text-[#6E3411] hover:text-[#331D0E] transition cursor-pointer">
+          <span>Explorar História</span>
+          <span class="text-sm">→</span>
+        </button>
+      </article>
+
+      <!-- CARD 03: AGRESTE PERNAMBUCANO -->
+      <article class="region-card bg-[#F7CEE4]" data-region="2">
+        <div>
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="px-2.5 py-0.5 rounded-full bg-[#B83280] text-white text-[10px] font-bold tracking-wider uppercase">
+              AGRESTE
+            </span>
+            <span class="w-6 h-6 rounded-full bg-white/80 text-[#87205C] text-[11px] font-bold flex items-center justify-center shadow-xs">
+              03
+            </span>
+          </div>
+
+          <h2 class="text-lg font-bold text-[#331426] leading-snug">
+            Agreste Pernambucano
+          </h2>
+          <p class="text-xs italic text-[#733257] mt-0.5 mb-3">
+            "Centro Comercial, Artesanato de Barro & Feiras Livres"
+          </p>
+
+          <div class="space-y-1.5 text-xs text-[#471D35] mb-3.5">
+            <p class="flex items-start gap-1.5">
+              <span class="text-[#A62971] mt-0.5">📍</span>
+              <span><strong>Cidades:</strong> Caruaru, Garanhuns, Gravatá</span>
+            </p>
+            <p class="flex items-start gap-1.5">
+              <span class="text-[#A62971] mt-0.5">📜</span>
+              <span><strong>Papel Histórico:</strong> Zona de transição entre a mata açucareira e o sertão seco. Espaço dos mascates...</span>
+            </p>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="px-2.5 py-1 rounded-lg bg-white/75 text-[#6E224E] text-[11px] font-medium flex items-center gap-1.5">
+              <span>✨</span> Artesanato de Barro do Alto do Moura (Mestre Vitalino)
+            </div>
+            <div class="px-2.5 py-1 rounded-lg bg-white/75 text-[#6E224E] text-[11px] font-medium flex items-center gap-1.5">
+              <span>✨</span> Maior São João do Mundo em Caruaru
+            </div>
+            <div class="px-2.5 py-1 rounded-lg bg-white/75 text-[#6E224E] text-[11px] font-medium flex items-center gap-1.5">
+              <span>✨</span> Papangus de Bezerros
+            </div>
+          </div>
+        </div>
+
+        <button onclick="openRegionModal('Agreste Pernambucano')" class="mt-4 pt-2.5 border-t border-[#E3B1CC] flex items-center justify-between text-xs font-semibold text-[#6E224E] hover:text-[#331426] transition cursor-pointer">
+          <span>Explorar História</span>
+          <span class="text-sm">→</span>
+        </button>
+      </article>
+
+      <!-- CARD 04: ZONA DA MATA (NORTE E SUL) -->
+      <article class="region-card bg-[#BCEFD0]" data-region="3">
+        <div>
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="px-2.5 py-0.5 rounded-full bg-[#1B8A4B] text-white text-[10px] font-bold tracking-wider uppercase">
+              ZONA DA MATA
+            </span>
+            <span class="w-6 h-6 rounded-full bg-white/80 text-[#136336] text-[11px] font-bold flex items-center justify-center shadow-xs">
+              04
+            </span>
+          </div>
+
+          <h2 class="text-lg font-bold text-[#102E1D] leading-snug">
+            Zona da Mata (Norte e Sul)
+          </h2>
+          <p class="text-xs italic text-[#296342] mt-0.5 mb-3">
+            "Coração Açucareiro, Engenhos & Quilombo dos Palmares"
+          </p>
+
+          <div class="space-y-1.5 text-xs text-[#19422B] mb-3.5">
+            <p class="flex items-start gap-1.5">
+              <span class="text-[#16753F] mt-0.5">📍</span>
+              <span><strong>Cidades:</strong> Goiana, Vitória de Santo Antão, Palmares</span>
+            </p>
+            <p class="flex items-start gap-1.5">
+              <span class="text-[#16753F] mt-0.5">📜</span>
+              <span><strong>Papel Histórico:</strong> Berço da economia do açúcar nos séculos XVI-XIX. Sede dos grandes engenhos...</span>
+            </p>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="px-2.5 py-1 rounded-lg bg-white/75 text-[#145731] text-[11px] font-medium flex items-center gap-1.5">
+              <span>✨</span> Maracatu Rural de Baque Solto (Nazaré da Mata)
+            </div>
+            <div class="px-2.5 py-1 rounded-lg bg-white/75 text-[#145731] text-[11px] font-medium flex items-center gap-1.5">
+              <span>✨</span> Cavalo Marinho
+            </div>
+            <div class="px-2.5 py-1 rounded-lg bg-white/75 text-[#145731] text-[11px] font-medium flex items-center gap-1.5">
+              <span>✨</span> Engenhos Históricos e Casas-Grandes
+            </div>
+          </div>
+        </div>
+
+        <button onclick="openRegionModal('Zona da Mata (Norte e Sul)')" class="mt-4 pt-2.5 border-t border-[#9BD6B3] flex items-center justify-between text-xs font-semibold text-[#145731] hover:text-[#102E1D] transition cursor-pointer">
+          <span>Explorar História</span>
+          <span class="text-sm">→</span>
+        </button>
+      </article>
+
+      <!-- CARD 05: REGIÃO METROPOLITANA, RECIFE E LITORAL -->
+      <article class="region-card bg-[#BEE3FA]" data-region="4">
+        <div>
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="px-2.5 py-0.5 rounded-full bg-[#0277BD] text-white text-[10px] font-bold tracking-wider uppercase">
+              RECIFE E LITORAL
+            </span>
+            <span class="w-6 h-6 rounded-full bg-white/80 text-[#01579B] text-[11px] font-bold flex items-center justify-center shadow-xs">
+              05
+            </span>
+          </div>
+
+          <h2 class="text-lg font-bold text-[#0D2538] leading-snug">
+            Região Metropolitana, Recife e Litoral
+          </h2>
+          <p class="text-xs italic text-[#23547A] mt-0.5 mb-3">
+            "Sede da Capitania, Resistência Holandesa & Revoluções Liberais"
+          </p>
+
+          <div class="space-y-1.5 text-xs text-[#163954] mb-3.5">
+            <p class="flex items-start gap-1.5">
+              <span class="text-[#026AA7] mt-0.5">📍</span>
+              <span><strong>Cidades:</strong> Recife, Olinda, Igarassu, Cabo</span>
+            </p>
+            <p class="flex items-start gap-1.5">
+              <span class="text-[#026AA7] mt-0.5">📜</span>
+              <span><strong>Papel Histórico:</strong> Capital administrativa, palco da Insurreição Pernambucana e do Brasil Holandês...</span>
+            </p>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="px-2.5 py-1 rounded-lg bg-white/75 text-[#0D4A75] text-[11px] font-medium flex items-center gap-1.5">
+              <span>✨</span> Frevo e Maracatu de Baque Virado
+            </div>
+            <div class="px-2.5 py-1 rounded-lg bg-white/75 text-[#0D4A75] text-[11px] font-medium flex items-center gap-1.5">
+              <span>✨</span> Centro Histórico de Olinda (Patrimônio UNESCO)
+            </div>
+            <div class="px-2.5 py-1 rounded-lg bg-white/75 text-[#0D4A75] text-[11px] font-medium flex items-center gap-1.5">
+              <span>✨</span> Galo da Madrugada e Pontes do Capibaribe
+            </div>
+          </div>
+        </div>
+
+        <button onclick="openRegionModal('Região Metropolitana, Recife e Litoral')" class="mt-4 pt-2.5 border-t border-[#9CCAE8] flex items-center justify-between text-xs font-semibold text-[#0D4A75] hover:text-[#0D2538] transition cursor-pointer">
+          <span>Explorar História</span>
+          <span class="text-sm">→</span>
+        </button>
+      </article>
+
+      <!-- CARD 06: ARQUIPÉLAGO DE FERNANDO DE NORONHA -->
+      <article class="region-card bg-[#D5DDFC]" data-region="5">
+        <div>
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="px-2.5 py-0.5 rounded-full bg-[#3949AB] text-white text-[10px] font-bold tracking-wider uppercase">
+              NORONHA
+            </span>
+            <span class="w-6 h-6 rounded-full bg-white/80 text-[#283593] text-[11px] font-bold flex items-center justify-center shadow-xs">
+              06
+            </span>
+          </div>
+
+          <h2 class="text-lg font-bold text-[#151B42] leading-snug">
+            Arquipélago de Fernando de Noronha
+          </h2>
+          <p class="text-xs italic text-[#364285] mt-0.5 mb-3">
+            "Posto Avançado no Atlântico, Fortificações & Preservação"
+          </p>
+
+          <div class="space-y-1.5 text-xs text-[#21295C] mb-3.5">
+            <p class="flex items-start gap-1.5">
+              <span class="text-[#303F9F] mt-0.5">📍</span>
+              <span><strong>Localidade:</strong> Vila dos Remédios, Baía do Sancho</span>
+            </p>
+            <p class="flex items-start gap-1.5">
+              <span class="text-[#303F9F] mt-0.5">📜</span>
+              <span><strong>Papel Histórico:</strong> Primeira capitania hereditária do Brasil (1504), defesa estratégica atlântica e presídio...</span>
+            </p>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="px-2.5 py-1 rounded-lg bg-white/75 text-[#24307A] text-[11px] font-medium flex items-center gap-1.5">
+              <span>✨</span> Forte de Nossa Senhora dos Remédios
+            </div>
+            <div class="px-2.5 py-1 rounded-lg bg-white/75 text-[#24307A] text-[11px] font-medium flex items-center gap-1.5">
+              <span>✨</span> Base Estratégica na Segunda Guerra Mundial
+            </div>
+            <div class="px-2.5 py-1 rounded-lg bg-white/75 text-[#24307A] text-[11px] font-medium flex items-center gap-1.5">
+              <span>✨</span> Patrimônio Natural Mundial (UNESCO)
+            </div>
+          </div>
+        </div>
+
+        <button onclick="openRegionModal('Arquipélago de Fernando de Noronha')" class="mt-4 pt-2.5 border-t border-[#B5C1F0] flex items-center justify-between text-xs font-semibold text-[#24307A] hover:text-[#151B42] transition cursor-pointer">
+          <span>Explorar História</span>
+          <span class="text-sm">→</span>
+        </button>
+      </article>
+
+    </main>
+  </div>
+
+  <!-- FOOTER DISCRETO + BOTÃO DE INSPEÇÃO DO BACKGROUND -->
+  <footer class="bg-[#FAF8F4]/90 border-t border-[#EAE4D8] px-4 sm:px-6 py-2 z-30 shrink-0 flex items-center justify-between gap-2 text-[11px] text-[#7A7165]">
+    <div class="flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-[#8C6D46]/60 inline-block"></span>
+      <span>Estado de Pernambuco • ~900 km de extensão territorial</span>
+    </div>
+
+    <!-- Controle de Prévia para Inspecionar o Desenho do Background -->
+    <button id="toggleBgHighlight" class="px-3 py-1 rounded-full bg-[#EFECE4] hover:bg-[#E3DDD0] text-[#4A433B] font-medium border border-[#DCD4C6] transition cursor-pointer flex items-center gap-1.5">
+      <span id="bgModeDot" class="w-2 h-2 rounded-full bg-[#8E8579]"></span>
+      <span id="bgModeLabel">Destacar Fundo</span>
+    </button>
+  </footer>
+
+  <!-- MODAL / MESSAGE BOX LEVE PARA INTERAÇÃO -->
+  <div id="infoModal" class="fixed inset-0 bg-black/30 backdrop-blur-[2px] z-50 hidden items-center justify-center p-4">
+    <div class="bg-[#FAF8F4] border border-[#E2DBD0] rounded-2xl max-w-md w-full p-5 shadow-xl">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#8C5327]">Atlas Histórico • Detalhes</span>
+        <button onclick="closeModal()" class="w-7 h-7 rounded-full bg-[#EFECE4] hover:bg-[#E2DBD0] text-[#4A433B] flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+      <h3 id="modalTitle" class="text-lg font-bold text-[#25221E] mb-2"></h3>
+      <p id="modalBody" class="text-sm text-[#575047] leading-relaxed mb-4"></p>
+      <div class="flex justify-end">
+        <button onclick="closeModal()" class="px-4 py-1.5 rounded-full bg-[#6B4423] text-white text-xs font-medium hover:bg-[#57361B] transition cursor-pointer">
+          Voltar ao Mapa
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST DISCRETO -->
+  <div id="toastBox" class="fixed bottom-14 left-1/2 -translate-x-1/2 z-50 bg-[#2D2A26] text-white text-xs px-4 py-2 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+  <script>
+    const track = document.getElementById('cardsTrack');
+    const bgLayer = document.getElementById('atlasBgLayer');
+    const regionPills = document.querySelectorAll('.region-pill');
+    const cards = document.querySelectorAll('.region-card');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const toggleBgBtn = document.getElementById('toggleBgHighlight');
+    const bgModeLabel = document.getElementById('bgModeLabel');
+    const bgModeDot = document.getElementById('bgModeDot');
+
+    let isHighlighted = false;
+
+    /**
+     * Sincroniza o deslocamento horizontal do background panorâmico (Oeste -> Leste)
+     * com a posição de scroll da trilha de cards (Parallax suave na GPU).
+     */
+    function updateParallaxAndActivePill() {
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      if (maxScroll <= 0) return;
+
+      const currentScroll = track.scrollLeft;
+      const progress = Math.min(Math.max(currentScroll / maxScroll, 0), 1);
+
+      // Calcula quanto o SVG panorâmico pode deslizar sem deixar bordas vazias
+      const maxBgShift = bgLayer.offsetWidth - window.innerWidth;
+      if (maxBgShift > 0) {
+        const translateX = -(progress * maxBgShift);
+        bgLayer.style.transform = `translate3d(${translateX}px, 0, 0)`;
+      }
+
+      // Atualiza o botão ativo da região correspondente no cabeçalho
+      const trackCenter = currentScroll + track.clientWidth / 2;
+      let closestIndex = 0;
+      let minDistance = Infinity;
+
+      cards.forEach((card, index) => {
+        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+        const dist = Math.abs(trackCenter - cardCenter);
+        if (dist < minDistance) {
+          minDistance = dist;
+          closestIndex = index;
+        }
+      });
+
+      regionPills.forEach((pill, idx) => {
+        pill.classList.toggle('active', idx === closestIndex);
+      });
+    }
+
+    // Listener de scroll otimizado com requestAnimationFrame
+    let ticking = false;
+    track.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          updateParallaxAndActivePill();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+
+    // Permite rolar horizontalmente usando a roda vertical do mouse no desktop
+    track.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
+        track.scrollLeft += e.deltaY * 1.15;
+      }
+    }, { passive: false });
+
+    // Navegação pelos botões superiores das regiões
+    regionPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const idx = parseInt(pill.getAttribute('data-index'), 10);
+        scrollToCard(idx);
+      });
+    });
+
+    function scrollToCard(index) {
+      const targetCard = cards[index];
+      if (!targetCard) return;
+      const targetLeft = targetCard.offsetLeft - (track.clientWidth - targetCard.offsetWidth) / 2;
+      track.scrollTo({
+        left: targetLeft,
+        behavior: 'smooth'
+      });
+    }
+
+    // Setas laterais (< e >)
+    prevBtn.addEventListener('click', () => {
+      const step = window.innerWidth < 768 ? window.innerWidth * 0.85 : 360;
+      track.scrollBy({ left: -step, behavior: 'smooth' });
+    });
+
+    nextBtn.addEventListener('click', () => {
+      const step = window.innerWidth < 768 ? window.innerWidth * 0.85 : 360;
+      track.scrollBy({ left: step, behavior: 'smooth' });
+    });
+
+    // Alternar modo discreto vs destaque para inspecionar o fundo na prévia
+    toggleBgBtn.addEventListener('click', () => {
+      isHighlighted = !isHighlighted;
+      bgLayer.classList.toggle('highlight-mode', isHighlighted);
+      bgModeLabel.textContent = isHighlighted ? 'Modo Discreto' : 'Destacar Fundo';
+      bgModeDot.classList.toggle('bg-[#B85A17]', isHighlighted);
+      bgModeDot.classList.toggle('bg-[#8E8579]', !isHighlighted);
+      showToast(
+        isHighlighted
+          ? 'Modo de inspeção ativado: traços históricos do background realçados.'
+          : 'Modo discreto ativado: contraste ideal para leitura dos cards.'
+      );
+    });
+
+    // Modal de detalhes da região
+    const regionDescriptions = {
+      'Vale do São Francisco': 'No extremo oeste pernambucano, o Rio São Francisco moldou a ocupação por meio das fazendas de gado da Casa da Torre, da navegação a vapor e da fruticultura irrigada contemporânea.',
+      'Sertão Central, Araripe e Pajeú': 'Marcado pela resistência sertaneja, pela poesia improvisada do Pajeú, pela cultura do couro e pela memória histórica do cangaço e da Confederação do Equador.',
+      'Agreste Pernambucano': 'Faixa de transição climática e geográfica no Planalto da Borborema, historicamente ligada ao comércio de feiras livres, ao tropeirismo e à arte figurativa em barro.',
+      'Zona da Mata (Norte e Sul)': 'Berço da agroindústria açucareira colonial, das casas-grandes, senzalas e da resistência histórica liderada pelo Quilombo dos Palmares.',
+      'Região Metropolitana, Recife e Litoral': 'Palco central da administração colonial, do período Maurício de Nassau, da Insurreição Pernambucana (1645–1654) e das revoluções libertárias de 1817 e 1824.',
+      'Arquipélago de Fernando de Noronha': 'Extremo leste do território pernambucano no Atlântico Sul, com importância geopolítica desde o século XVI, fortificações históricas e santuário ecológico.'
+    };
+
+    function openRegionModal(regionName) {
+      document.getElementById('modalTitle').textContent = regionName;
+      document.getElementById('modalBody').textContent = regionDescriptions[regionName] || '';
+      const modal = document.getElementById('infoModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('infoModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Toast feedback
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toastBox');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0');
+      }, 2800);
+    }
+
+    window.addEventListener('resize', updateParallaxAndActivePill);
+    window.addEventListener('load', updateParallaxAndActivePill);
+  </script>
+</body>
+</html>
