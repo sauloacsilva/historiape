@@ -26,8 +26,9 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: 'Educadora, doutora em Sociologia, ativista e cofundadora da CONAQ (Coordenação Nacional de Articulação das Comunidades Negras Rurais Quilombolas). Foi a primeira pessoa quilombola a integrar o Conselho Nacional de Educação (CNE) e ex-vereadora em Salgueiro.',
         highlights: ['Cofundadora da CONAQ', 'Doutora em Sociologia', 'Primeira Quilombola no CNE', 'Direitos Quilombolas'],
         references: [
-            { label: 'CONAQ — Coordenação Nacional de Articulação Quilombola', url: 'https://conaq.org.br/' },
-            { label: 'Câmara dos Deputados — Givânia Silva no CNE', url: 'https://www2.camara.leg.br/' }
+            { label: 'Notícia Preta — Trajetória de Givânia Maria da Silva e a História Quilombola', url: 'https://noticiapreta.com.br/dia-da-mulher-negra-data-traz-para-sociedade-historiaque-tentou-ser-apagada-diz-educadora-quilombola/' },
+            { label: 'Ancestralidades — Biografias e Trajetórias: Givânia Maria da Silva', url: 'https://www.ancestralidades.org.br/biografias-e-trajetorias/givania-maria-da-silva' },
+            { label: 'ANPOCS — Givânia Maria da Silva: O Quilombo de Conceição das Crioulas', url: 'https://anpocs.org.br/wp-content/uploads/2023/07/41SD.pdf' }
         ]
     },
     {
@@ -41,8 +42,8 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: 'Ativista revolucionário e major do Batalhão de Pardos na Confederação do Equador. Destacou-se por sua liderança e coragem ao comandar os homens livres negros e pardos que combateram pela causa republicana em Pernambuco.',
         highlights: ['Confederação do Equador', 'Major do Batalhão de Pardos', 'Resistência Republicana em PE'],
         references: [
-            { label: 'Biblioteca Nacional Digital — Confederação do Equador', url: 'https://bndigital.bn.gov.br/' },
-            { label: 'IBGE — Confederação do Equador e a Batalha de Pirajá', url: 'https://biblioteca.ibge.gov.br/' }
+            { label: 'BBC News Brasil — Emiliano Mundrucu: o herói pernambucano que desafiou a segregação racial', url: 'https://www.bbc.com/portuguese/extra/vploatz80t/mundrucu_segregacao_racial' },
+            { label: 'Jornal da Besta Fubana — Os Brasileiros: Emiliano Mundurucu', url: 'https://luizberto.com/os-brasileiros-emiliano-mundurucu/' }
         ]
     },
     {
@@ -56,8 +57,8 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: 'Educadora, artista plástica e criadora do centro cultural e quilombo urbano Aparelha Luzia. Tornou-se a primeira mulher trans eleita para uma assembleia legislativa no Brasil (deputada estadual por SP em 2018).',
         highlights: ['Primeira Deputada Trans do Brasil', 'Aparelha Luzia', 'Artes Plásticas & Educação'],
         references: [
-            { label: 'ALESP — Deputada Erica Malunguinho', url: 'https://www.al.sp.gov.br/deputado/?matricula=301338' },
-            { label: 'Senado Federal — Primeira Deputada Trans do Brasil', url: 'https://www12.senado.leg.br/' }
+            { label: 'Primeiros Negros — Erica Malunguinho: trajetória, arte e política', url: 'https://primeirosnegros.com/erica-malunguinho/' },
+            { label: 'Aparelha Luzia — Quilombo Urbano e Centro Cultural', url: 'https://aparelhaluzia.com.br/' }
         ]
     },
     {
@@ -71,7 +72,7 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: 'Nascido em Bom Conselho, de origem humilde, foi alfabetizado no exército e alcançou o posto de general. Tornou-se presidente da província de Pernambuco e membro da Academia Pernambucana de Letras.',
         highlights: ['General do Exército', 'Presidente de Pernambuco', 'Academia Pernambucana de Letras'],
         references: [
-            { label: 'Wikipedia — Dantas Barreto', url: 'https://pt.wikipedia.org/wiki/Dantas_Barreto' }
+            { label: 'Academia Brasileira de Letras — Biografia de Dantas Barreto', url: 'https://www.academia.org.br/academicos/dantas-barreto/biografia' }
         ]
     },
     {
@@ -145,8 +146,8 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: 'Cantora, compositora e cirandeira viva. É considerada a voz mais famosa da ciranda no Brasil, reconhecida internacionalmente, declarada Patrimônio Vivo de Pernambuco e Doutora Honoris Causa pela UFPE.',
         highlights: ['Rainha da Ciranda', 'Patrimônio Vivo de PE', 'Doutora Honoris Causa UFPE'],
         references: [
-            { label: 'Wikipedia — Lia de Itamaracá', url: 'https://pt.wikipedia.org/wiki/Lia_de_Itamarac%C3%A1' },
-            { label: 'Fundarpe — Patrimônio Vivo de Pernambuco', url: 'https://www.fundarpe.pe.gov.br/patrimonio-vivo' }
+            { label: 'Revista Educação — Lia de Itamaracá: Ciranda, Educação e Ancestralidade', url: 'https://revistaeducacao.com.br/2023/09/05/lia-de-itamaraca-ciranda-merendeira/' },
+            { label: 'Histórias e Cenários Nordestinos — Lia de Itamaracá, Rainha da Ciranda', url: 'https://historiasecenariosnordestinos.blogspot.com/2013/10/lia-de-itamaraca-rainhada-ciranda-pe.html' }
         ]
     },
     {
@@ -175,8 +176,9 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: 'Nascido em Exu, foi o responsável por apresentar a música nordestina (Baião, Xote, Xaxado) a todo o Brasil. Autor de "Asa Branca", tornou-se um dos ícones culturais e musicais mais importantes do país.',
         highlights: ['Rei do Baião', 'Autor de Asa Branca', 'Embaixador da Cultura Nordestina'],
         references: [
-            { label: 'Wikipedia — Luiz Gonzaga', url: 'https://pt.wikipedia.org/wiki/Luiz_Gonzaga' },
-            { label: 'Instituto Luiz Gonzaga', url: 'https://www.institutoluizgonzaga.com.br/' }
+            { label: 'Acervo Digital O Globo — Luiz Gonzaga, o Rei do Baião', url: 'https://acervo.oglobo.globo.com/incoming/luiz-gonzaga-rei-do-baiao-23829021' },
+            { label: 'Espaço do Povo — Quem foi o Rei do Baião, de Exu (1912-1989)', url: 'https://espacodopovo.com.br/luiz-gonzaga-quem-foi-rei-do-baiao/' },
+            { label: 'Cinema Brasileiro — Gonzaga: De Pai para Filho', url: 'https://www.netflix.com/br/title/81380287' }
         ]
     },
     {
@@ -190,8 +192,8 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: 'Líder da banda Chico Science & Nação Zumbi e um dos idealizadores do movimento Manguebeat nos anos 1990. Fusionou ritmos tradicionais como Maracatu com Rock, Hip-Hop e Funk.',
         highlights: ['Líder do Manguebeat', 'Nação Zumbi', 'Revolução Sonora nos Anos 90'],
         references: [
-            { label: 'Wikipedia — Chico Science', url: 'https://pt.wikipedia.org/wiki/Chico_Science' },
-            { label: 'Museu Cais do Sertão — Manguebeat', url: 'https://museu.caisdo.com.br/' }
+            { label: 'Correio Braziliense — Chico Science: 29 anos de saudade e o legado que mudou a música', url: 'https://www.correiobraziliense.com.br/brasil/2026/02/7348011-chico-science-29anos-de-saudade-e-o-legado-que-mudou-a-musica.html' },
+            { label: 'Museu Cais do Sertão — Movimento Manguebeat', url: 'https://museu.caisdo.com.br/' }
         ]
     },
     {
@@ -220,8 +222,8 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: 'Apadrinhado por Luiz Gonzaga, tornou-se um dos instrumentistas mais virtuosos do Brasil, transitando pelo Forró, MPB e Bossa Nova. Compositor de "Eu Só Quero Um Xodó" e "Gostoso Demais".',
         highlights: ['Virtuoso da Sanfona', 'Ganhador do Grammy Latino', 'Garanhuns'],
         references: [
-            { label: 'Wikipedia — Dominguinhos', url: 'https://pt.wikipedia.org/wiki/Dominguinhos' },
-            { label: 'Grammy Latino — Premiados', url: 'https://www.latingrammy.com/' }
+            { label: 'Dicionário Cravo Albin da MPB — Dominguinhos', url: 'https://dicionariompb.com.br/artista/dominguinhos/' },
+            { label: 'Memorial Dominguinhos — Garanhuns / Agreste de PE', url: 'https://garanhuns.pe.gov.br/' }
         ]
     },
     {
@@ -265,8 +267,8 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: 'Criador da monumental Oficina Cerâmica Brennand, um templo de arte ao ar livre no Recife. Sua obra explorou mitologia, cosmogonia, sexualidade e formas orgânicas únicas.',
         highlights: ['Oficina Cerâmica Brennand', 'Parque das Esculturas', 'Mestre Escultor'],
         references: [
-            { label: 'Wikipedia — Francisco Brennand', url: 'https://pt.wikipedia.org/wiki/Francisco_Brennand' },
-            { label: 'Oficina Cerâmica Brennand', url: 'https://www.brennand.com.br/' }
+            { label: 'Arremate Arte — Vida e Obra de Francisco Brennand', url: 'https://www.arrematearte.com.br/artistas/francisco-brennand-1927' },
+            { label: 'Oficina Cerâmica Francisco Brennand — Acervo e História', url: 'https://oficinabrennand.org.br/' }
         ]
     },
     {
@@ -277,11 +279,11 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         regionCategory: 'Zona da Mata / RMR',
         category: 'Artes Plásticas, Cerâmica e Design',
         photo: 'src/img/personalidades/cicero-dias.jpg',
-        actuation: 'Pioneiro da pintura abstrata no Brasil e figura central do Modernismo. Radicou-se em Paris, onde conviveu com Picasso. É autor do imenso painel "Eu vi o mundo... ele começava no Recife".',
+        actuation: 'Pioneiro da arte abstrata na América Latina e expoente de vanguarda do Modernismo pernambucano e internacional. Nascido no Engenho Jundiá em Escada, transpôs as cores, canaviais e o imaginário nordestino em obras emblemáticas como o monumental mural "Eu vi o mundo... ele começava no Recife". Radicou-se em Paris onde integrou o círculo de mestres vanguardistas ao lado de Pablo Picasso e Joan Miró.',
         highlights: ['Pioneiro da Abstração no Brasil', 'Amigo de Pablo Picasso', 'Obra no Recife'],
         references: [
-            { label: 'Wikipedia — Cícero Dias', url: 'https://pt.wikipedia.org/wiki/C%C3%ADcero_Dias' },
-            { label: 'MASP — Acervo Cícero Dias', url: 'https://masp.org.br/' }
+            { label: 'Loja Dom Quixote — Acervo e Trajetória de Cícero Dias', url: 'https://lojadomquixote.com.br/collections/cicero-dias' },
+            { label: 'MASP — Coleção Modernismo e Cícero Dias', url: 'https://masp.org.br/' }
         ]
     },
     {
@@ -325,8 +327,7 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: 'Um dos poetas mais rigorosos e aclamados da língua portuguesa. Autor do clássico "Morte e Vida Severina". Recebeu o Prêmio Camões e o Prêmio Neustadt.',
         highlights: ['Autor de Morte e Vida Severina', 'Prêmio Camões', 'Poesia Engenheirada'],
         references: [
-            { label: 'Wikipedia — João Cabral de Melo Neto', url: 'https://pt.wikipedia.org/wiki/Jo%C3%A3o_Cabral_de_Melo_Neto' },
-            { label: 'Academia Brasileira de Letras — João Cabral', url: 'https://www.academia.org.br/' }
+            { label: 'Academia Brasileira de Letras — Biografia de João Cabral de Melo Neto', url: 'https://www.academia.org.br/academicos/joao-cabral-de-melo-neto/biografia' }
         ]
     },
     {
@@ -355,7 +356,7 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: 'Embora nascida na Ucrânia, viveu sua infância e juventude decisivas no Recife, cidade que moldou sua alma e literatura em obras como "A Hora da Estrela" e crônicas afetivas sobre a cidade.',
         highlights: ['Prosa Introspectiva', 'Infância no Recife', 'A Hora da Estrela'],
         references: [
-            { label: 'Wikipedia — Clarice Lispector', url: 'https://pt.wikipedia.org/wiki/Clarice_Lispector' },
+            { label: 'Instituto Moreira Salles (IMS) — Conversa com José Castello sobre Clarice Lispector', url: 'https://site.claricelispector.ims.com.br/2018/05/02/conversa-com-jose-castello/' },
             { label: 'Academia Brasileira de Letras — Clarice Lispector', url: 'https://www.academia.org.br/' }
         ]
     },
@@ -370,8 +371,8 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: 'Membro da Academia Brasileira de Letras e figura central do Modernismo literário. Eternizou em sua poesia a nostalgia do Recife antigo e a lírica do cotidiano ("Evocação do Recife").',
         highlights: ['Poeta do Modernismo', 'Evocação do Recife', 'Academia Brasileira de Letras'],
         references: [
-            { label: 'Wikipedia — Manuel Bandeira', url: 'https://pt.wikipedia.org/wiki/Manuel_Bandeira' },
-            { label: 'Academia Brasileira de Letras — Manuel Bandeira', url: 'https://www.academia.org.br/academicos/manuel-bandeira' }
+            { label: 'Academia Brasileira de Letras — Biografia de Manuel Bandeira', url: 'https://www.academia.org.br/academicos/manuel-bandeira/biografia' },
+            { label: 'Documentário — Manuel Bandeira: A Vida e a Poesia do Autor de Pasárgada', url: 'https://www.youtube.com/watch?v=6VJ6fkhFxK8' }
         ]
     },
     {
@@ -385,8 +386,9 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: 'Cientista responsável pela primeira predição do bóson Z (base para a teoria da unificação eletrofraca na física de partículas). Foi um dos principais articuladores da criação do CBPF e da CNPq.',
         highlights: ['Predição do Bóson Z', 'Fundador do CBPF', 'Física de Altas Energias'],
         references: [
-            { label: 'Wikipedia — José Leite Lopes', url: 'https://pt.wikipedia.org/wiki/Jos%C3%A9_Leite_Lopes' },
-            { label: 'CBPF — José Leite Lopes', url: 'https://www.cbpf.br/' }
+            { label: 'Sociedade Brasileira de Física (SBF) — Físicos do Brasil: José Leite Lopes', url: 'https://www.sbfisica.org.br/v1/portalpion/index.php/fisicos-do-brasil/71-joseleite-lopes' },
+            { label: 'Globoplay — Grandes Cientistas Brasileiros: José Leite Lopes', url: 'https://globoplay.globo.com/v/1498669/' },
+            { label: 'PET Física UNICENTRO — José Leite Lopes (1918-2006)', url: 'https://www3.unicentro.br/petfisica/2019/05/10/jose-leite-lopes-1918-2006/' }
         ]
     },
     {
@@ -415,8 +417,9 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: "Um dos mais influentes intérpretes do Brasil e autor da obra seminal 'Casa-Grande & Senzala'. Pioneiro da moderna sociologia e antropologia brasileira, revolucionou os estudos sobre a formação social, miscigenada e patriarcal do país.",
         highlights: ['Casa-Grande & Senzala', 'Sociologia Brasileira', 'Fundação Joaquim Nabuco'],
         references: [
-            { label: 'Wikipedia — Gilberto Freyre', url: 'https://pt.wikipedia.org/wiki/Gilberto_Freyre' },
-            { label: 'Fundação Joaquim Nabuco — Gilberto Freyre', url: 'https://www.fundaj.gov.br/' }
+            { label: 'Fundação Gilberto Freyre (FGF) — Acervo Oficial', url: 'https://fgf.org.br/' },
+            { label: 'Folha de Pernambuco — Fundaj celebra 120 anos de Gilberto Freyre com seminário', url: 'https://www.folhape.com.br/' },
+            { label: 'Intérpretes do Brasil — Gilberto Freyre', url: 'http://www.interpretesdobrasil.org/sitePage/67.av' }
         ]
     },
     {
@@ -430,8 +433,8 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: "Cientista e humanista pernambucano autor de 'Geografia da Fome', obra revolucionária que desmistificou a fome como fenômeno biológico e a revelou como problema político-social. Foi presidente do conselho da FAO (ONU) e indicado ao Nobel da Paz.",
         highlights: ['Geografia da Fome', 'Presidente da FAO/ONU', 'Combate à Fome Mundial'],
         references: [
-            { label: 'Wikipedia — Josué de Castro', url: 'https://pt.wikipedia.org/wiki/Josu%C3%A9_de_Castro' },
-            { label: 'FAO / ONU — Josué de Castro', url: 'https://www.fao.org/' }
+            { label: 'Pacto Contra a Fome — Quem foi Josué de Castro e a Importância de seu Legado', url: 'https://pactocontrafome.org/quem-foi-josue-de-castro-e-a-importancia-de-seulegado/' },
+            { label: 'Geopolítica da Fome — Centro Josué de Castro', url: 'https://www.josuedecastro.com.br/' }
         ]
     },
     {
@@ -445,8 +448,9 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: "A voz mais eloquente da campanha abolicionista no Brasil Império e autor de 'O Abolicionismo'. Cofundador da Academia Brasileira de Letras e primeiro embaixador do Brasil nos Estados Unidos, defendeu a reforma agrária e a integração cidadã dos libertos.",
         highlights: ['Líder da Abolição', 'O Abolicionismo', 'Cofundador da ABL'],
         references: [
-            { label: 'Fundação Joaquim Nabuco (FUNDAJ)', url: 'https://www.fundaj.gov.br/' },
-            { label: 'Wikipedia — Joaquim Nabuco', url: 'https://pt.wikipedia.org/wiki/Joaquim_Nabuco' }
+            { label: 'Fundação Joaquim Nabuco (Fundaj) — Patrono e História', url: 'https://www.gov.br/fundaj/pt-br/assuntos/personalidades/personalidades' },
+            { label: 'Migalhas — Centenário e Legado de Joaquim Nabuco', url: 'https://www.migalhas.com.br/quentes/193731/ha-104-anos-faleceu-o-escritorjoaquim-nabuco' },
+            { label: 'FACEPE — Biografia Completa de Joaquim Nabuco', url: 'https://www.revistacirurgiabmf.com/2010/FACEPE/Biografia%20Joaquim%20Nabuco.pdf' }
         ]
     },
     {
@@ -460,8 +464,8 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: 'Ícone da resistência popular e da luta operária e camponesa no Brasil. Nascido na miséria agrestina e forjado na Zona da Mata, foi deputado constituinte em 1946 e símbolo inquebrantável de dignidade contra a perseguição política e a ditadura militar.',
         highlights: ['Constituinte de 1946', 'Lutas Camponesas', 'Resistência Democrática'],
         references: [
-            { label: 'Wikipedia — Gregório Bezerra', url: 'https://pt.wikipedia.org/wiki/Greg%C3%B3rio_Bezerra' },
-            { label: 'Câmara dos Deputados — Constituinte 1946', url: 'https://www.camara.leg.br/' }
+            { label: 'NEAMP / PUC-SP — Lideranças Históricas: Gregório Lourenço Bezerra', url: 'https://neamp.pucsp.br/liderancas/gregorio-lourenco-bezerra' },
+            { label: 'Memorial Gregório Bezerra — Memórias da Resistência', url: 'https://www.gregoriobezerra.com.br/' }
         ]
     },
     {
@@ -505,8 +509,8 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: 'Artista plástico de contundente expressão crítica e figurativa contemporânea. Reconhecido por seus autorretratos provocadores, questionamentos ao poder político institucional e vigor técnico no desenho e na gravura.',
         highlights: ['Arte Contemporânea', 'Autorretratos Críticos', 'Xilogravura e Desenho'],
         references: [
-            { label: 'Wikipedia — Gil Vicente (artista)', url: 'https://pt.wikipedia.org/wiki/Gil_Vicente_(artista)' },
-            { label: 'Catálogo das Artes — Gil Vicente', url: 'https://catalogodasartes.com.br/' }
+            { label: 'Rodrigues Galeria de Artes — Perfil de Gil Vicente', url: 'https://rodriguesgaleria.com.br/categoria/artistas/gil-vicente/' },
+            { label: 'Enciclopédia Itaú Cultural — Gil Vicente (Artes Visuais)', url: 'https://enciclopedia.itaucultural.org.br/pessoa10493/gil-vicente' }
         ]
     },
     {
@@ -520,8 +524,8 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: 'Destacado arquiteto e gravador recifense, mestre da técnica em litografia e ponta-seca. Representou Pernambuco em diversas bienais internacionais de artes plásticas, explorando os contrastes do ambiente urbano e a memória visual nordestina.',
         highlights: ['Gravura e Litografia', 'Arquiteto e Urbanista', 'Bienais Internacionais'],
         references: [
-            { label: 'Escritório de Arte — Luciano Pinheiro', url: 'https://escritoriodearte.com/' },
-            { label: 'Site oficial — lucianopinheiro.com.br', url: 'https://lucianopinheiro.com.br/' }
+            { label: 'Escritório de Arte — Luciano Pinheiro: Obras e Biografia', url: 'https://www.escritoriodearte.com/artista/luciano-pinheiro' },
+            { label: 'Arte Plural Galeria — Coleção Luciano Pinheiro', url: 'https://www.artepluralgaleria.com.br/collections/luciano-pinheiro' }
         ]
     },
     {
@@ -550,8 +554,8 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: "Ganhador de múltiplos Grammys Latinos, Lenine sintetizou como poucos a força percussiva do Maracatu, Frevo e Baião com a densidade harmônica do Rock e da MPB. Autor de clássicos contemporâneos como 'Paciência' e 'O Homem dos Olhos de Raio X'.",
         highlights: ['Vencedor de Grammys Latinos', 'Autor de Paciência', 'Fusão Maracatu e Pop-Rock'],
         references: [
-            { label: 'Wikipedia — Lenine (músico)', url: 'https://pt.wikipedia.org/wiki/Lenine_(m%C3%BAsico)' },
-            { label: 'Grammy Latino — Lenine', url: 'https://www.latingrammy.com/' }
+            { label: 'Programa Tá Ligado — Osvaldo Lenine Macedo Pimentel (Lenine)', url: 'https://programatahligado.wordpress.com/2011/12/17/osvaldo-lenine-macedopimentel-lenine/' },
+            { label: 'Dicionário Cravo Albin da MPB — Lenine', url: 'https://dicionariompb.com.br/' }
         ]
     },
     {
@@ -580,8 +584,8 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: 'Um dos maiores gênios e inovadores da música universal. Teve sua formação inicial forjada no Recife nos anos 1950 tocando na Rádio Jornal do Commercio e casas de show, desenvolvendo sua audição livre que transformou qualquer som do mundo em música sagrada.',
         highlights: ['Gênio da Música Universal', 'O Bruxo dos Sons', 'Inovação Instrumental'],
         references: [
-            { label: 'Wikipedia — Hermeto Pascoal', url: 'https://pt.wikipedia.org/wiki/Hermeto_Pascoal' },
-            { label: 'Dicionário MPB — Hermeto Pascoal', url: 'https://dicionariompb.com.br/' }
+            { label: 'O Globo — Hermeto Pascoal, um dos maiores músicos do mundo', url: 'https://oglobo.globo.com/cultura/noticia/2024/05/30/aos-87-hermeto-pascoal-umdos-maiores-musicos-do-mundo-lanca-disco-ganha-biografia-e-ainda-toca-no-rockin-rio.ghtml' },
+            { label: 'Documentário — Hermeto Pascoal, o Bruxo', url: 'https://www.youtube.com/watch?v=XSpUs_Wu9dg' }
         ]
     },
     {
@@ -595,8 +599,9 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: "O mais influente crítico de arte brasileiro do século XX, pioneiro na defesa da arte concreta e da vanguarda construtivista. Defendeu os direitos humanos, atuou no Museu do Inconsciente ao lado de Nise da Silveira e propôs a arte como 'exercício experimental da liberdade'.",
         highlights: ['Exercício Experimental da Liberdade', 'Vanguarda Concretista', 'Crítica de Arte Internacional'],
         references: [
-            { label: 'Wikipedia — Mário Pedrosa', url: 'https://pt.wikipedia.org/wiki/M%C3%A1rio_Pedrosa' },
-            { label: 'MAM Rio — Mário Pedrosa', url: 'https://mamrio.org.br/' }
+            { label: 'NEAMP / PUC-SP — Lideranças Políticas e Intelectuais: Mário Pedrosa', url: 'https://neamp.pucsp.br/liderancas/mario-de-xavier-andrade-pedrosa' },
+            { label: 'Memorial Mário Pedrosa 120 Anos — Linha do Tempo e Crítica de Arte', url: 'https://mariopedrosa120.org.br/linha-do-tempo/' },
+            { label: 'Coleção Clássicos e Contemporâneos — Mário Pedrosa', url: 'https://www.academia.edu/40631722/M%C3%A1rio_Pedrosa_Cole%C3%A7%C3%A3o_Cl%C3%A1ssicos_e_Contempor%C3%A2neos_' }
         ]
     },
     {
@@ -625,8 +630,9 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: "Proeminente autor da ficção pernambucana e nacional, retratou com realismo psicológico, intensidade dramática e apuro estético os conflitos agrários, a decadência patriarcal e o drama humano dos sertões e da Zona da Mata em romances como 'Emissários do Diabo'.",
         highlights: ['Literatura Contemporânea', 'Romance Psicológico Nordestino', 'Prêmios Literários Nacionais'],
         references: [
-            { label: 'Wikipedia — Gilvan Lemos', url: 'https://pt.wikipedia.org/wiki/Gilvan_Lemos' },
-            { label: 'Academia Pernambucana de Letras — Gilvan Lemos', url: 'https://apl.org.br/' }
+            { label: 'Angústia Criadora — Biografia remonta à trajetória do escritor Gilvan Lemos', url: 'https://www.angustiacriadora.com/biografia-remonta-a-trajetoria-do-escritorpernambucano-gilvan-lemos/' },
+            { label: 'Diário de Pernambuco — Trajetória de Gilvan Lemos contada em biografia', url: 'https://www.diariodepernambuco.com.br/noticia/viver/2017/10/trajetoria-do-escritorpernambucano-gilvan-lemos-e-contada-em-biografi.html' },
+            { label: 'Audiovisual — Especial sobre a vida e obra de Gilvan Lemos', url: 'https://www.youtube.com/watch?v=24l2vtQtpRE' }
         ]
     },
     {
@@ -640,8 +646,9 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: "Autor de obras seminais como 'Sem Pés Nem Cabeça' e o consagrado 'As Coleiras do Cão', foi um dos grandes nomes da ficção pernambucana do século XX e atuou fervorosamente na vida cultural e intelectual do estado e na Academia Pernambucana de Letras.",
         highlights: ['Autor de As Coleiras do Cão', 'Geração de 65', 'Academia Pernambucana de Letras'],
         references: [
-            { label: 'Wikipedia — Maximiano Campos', url: 'https://pt.wikipedia.org/wiki/Maximiano_Campos' },
-            { label: 'Academia Pernambucana de Letras — Maximiano Campos', url: 'https://apl.org.br/' }
+            { label: 'Correio da Semana — Exposição reaviva memória do escritor Maximiano Campos', url: 'https://correiodasemana.com/site/exposicao-reaviva-memoria-do-escritor-maximianocampos/' },
+            { label: 'Jornal O Globo — Maximiano Campos e a Literatura Pernambucana', url: 'https://extra.globo.com/noticias/brasil/maximiano-campos-pai-de-eduardo-campostambem-morreu-em-agosto-13599893.html' },
+            { label: 'Poesia dos Brasis — Poetas de Pernambuco: Maximiano Campos', url: 'https://www.antoniomiranda.com.br/poesia_brasis/pernambuco/maximiano_campos.html' }
         ]
     },
     {
@@ -670,7 +677,7 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: "Considerado o maior compositor de frevo da história de Pernambuco, com mais de 200 composições gravadas. Criou hinos carnavalescos imorredouros como 'Madeira que Cupim Não Rói', 'É de Tororó' e 'De Chapéu de Sol Aberto', tornando-se a própria alma do Carnaval pernambucano.",
         highlights: ['Rei do Frevo', 'Madeira que Cupim Não Rói', 'Patrimônio Musical de Pernambuco'],
         references: [
-            { label: 'Wikipedia — Capiba', url: 'https://pt.wikipedia.org/wiki/Capiba' },
+            { label: 'Dicionário Cravo Albin da MPB — Capiba', url: 'https://dicionariompb.com.br/artista/capiba/' },
             { label: 'Fundarpe — Frevo Patrimônio Imaterial da Humanidade (UNESCO)', url: 'https://www.fundarpe.pe.gov.br/' }
         ]
     },
@@ -700,8 +707,8 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: "Principal continuador e guardião do frevo de bloco em Pernambuco nas últimas décadas. Compositor lírico e comovente, assinou obras-primas como 'O Último Regresso', canção que é cantada como verdadeiro hino de paixão no encerramento do Carnaval.",
         highlights: ['Autor de O Último Regresso', 'Mestre do Frevo de Bloco', 'Lírica Carnavalesca'],
         references: [
-            { label: 'Wikipedia — Getúlio Cavalcanti', url: 'https://pt.wikipedia.org/wiki/Get%C3%BAlio_Cavalcanti' },
-            { label: 'PE no Carnaval — Getúlio Cavalcanti (O Príncipe dos Blocos)', url: 'https://penocarnaval.com.br/' }
+            { label: 'Diário de Pernambuco — Getúlio Cavalcanti celebra trajetória dedicada ao frevo de bloco', url: 'https://www.diariodepernambuco.com.br/noticia/viver/2017/02/getulio-cavalcanticelebra-75-anos-com-lancamento-de-dvd-dedicado-aos.html' },
+            { label: 'Bloco das Ilusões — História e Compositores', url: 'https://www.blocodasilusoes.com.br/' }
         ]
     },
     {
@@ -715,8 +722,8 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: "O 'Monstro Sagrado do Rádio', celebrizado como um dos mais vibrantes e precisos locutores esportivos da história brasileira, narrou mais de 4 mil jogos e copas do mundo, emocionando gerações de pernambucanos e brasileiros ao microfone.",
         highlights: ['Monstro Sagrado do Rádio', 'Mais de 4.000 Jogos Narrados', 'História do Rádio Esportivo'],
         references: [
-            { label: 'Folha de Pernambuco — Maestro Edson Rodrigues', url: 'https://folhape.com.br/' },
-            { label: 'Wikipedia — Edson Rodrigues (músico pernambucano)', url: 'https://pt.wikipedia.org/wiki/Edson_Rodrigues_(m%C3%BAsico)' }
+            { label: 'O Popular — O Legado de Edson Rodrigues, o Monstro Sagrado da Locução Esportiva', url: 'https://opopular.com.br/esporte/edson-rodrigues-legado-do-monstro-sagrado-dalocuc-o-esportiva-1.2602926' },
+            { label: 'Memória Esportiva — Narrações Históricas de Edson Rodrigues', url: 'https://www.youtube.com/watch?v=iD6onat9w1A' }
         ]
     },
     {
@@ -760,8 +767,8 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: 'Um dos mais habilidosos articuladores políticos da história recente do país, exerceu os cargos de governador de Pernambuco, senador, presidente da Câmara dos Deputados e vice-presidente da República (1995–2002). Membro da Academia Brasileira de Letras.',
         highlights: ['Vice-Presidente do Brasil (1995–2002)', 'Governador de Pernambuco', 'Membro da Academia Brasileira de Letras'],
         references: [
-            { label: 'Wikipedia — Marco Maciel', url: 'https://pt.wikipedia.org/wiki/Marco_Maciel' },
-            { label: 'Academia Brasileira de Letras — Marco Maciel', url: 'https://www.academia.org.br/academicos/marco-maciel' }
+            { label: 'Presidência da República — Galeria dos Vice-Presidentes: Marco Maciel', url: 'https://www.gov.br/planalto/pt-br/vice-presidencia/acesso-a-informacao/institucional/biografia-dos-vice-presidentes-da-republica/marco-maciel' },
+            { label: 'Memorial Marco Maciel — Resumo Biográfico e Vida Pública', url: 'http://marcomaciel.org/mm-resumo.html' }
         ]
     },
     {
@@ -790,8 +797,8 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: 'Brilhante líder político de projeção nacional, neto de Miguel Arraes. Governou Pernambuco por dois mandatos com recordes históricos de aprovação popular, revolucionou o modelo de gestão pública e educação integral e foi Ministro da Ciência e Tecnologia.',
         highlights: ['Governador de Pernambuco', 'Revolução na Educação Pública Integral', 'Ministro da Ciência e Tecnologia'],
         references: [
-            { label: 'Wikipedia — Eduardo Campos', url: 'https://pt.wikipedia.org/wiki/Eduardo_Campos' },
-            { label: 'Governo de Pernambuco — Eduardo Campos', url: 'https://www.pe.gov.br/' }
+            { label: 'Rádio Senado — Eduardo Campos é incluído no Livro dos Heróis e Heroínas da Pátria', url: 'https://www12.senado.leg.br/radio/1/noticia/2024/10/16/eduardo-campos-e-incluidono-livro-dos-herois-e-heroinas-da-patria' },
+            { label: 'Governo de Pernambuco — Galeria de Governadores', url: 'https://www.pe.gov.br/' }
         ]
     },
     {
@@ -805,8 +812,7 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: "Educador de impacto monumental e redator do célebre 'Manifesto dos Pioneiros da Educação Nova' em 1932. Autor da obra clássica 'A Cultura Brasileira' e cofundador da Universidade de São Paulo (USP) e membro da Academia Brasileira de Letras.",
         highlights: ['Manifesto dos Pioneiros (1932)', 'Autor de A Cultura Brasileira', 'Cofundador da USP'],
         references: [
-            { label: 'Wikipedia — Fernando de Azevedo', url: 'https://pt.wikipedia.org/wiki/Fernando_de_Azevedo' },
-            { label: 'Academia Brasileira de Letras — Fernando de Azevedo', url: 'https://www.academia.org.br/' }
+            { label: 'Academia Brasileira de Letras — Biografia de Fernando de Azevedo', url: 'https://www.academia.org.br/academicos/fernando-de-azevedo/biografia' }
         ]
     },
     {
@@ -820,8 +826,8 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: 'Intelectual erudito e dedicado pesquisador da formação cultural pernambucana e do pensamento luso-brasileiro. Foi presidente do Instituto Arqueológico, Histórico e Geográfico Pernambucano (IAHGP) e mestre de ensaios biográficos e historiográficos.',
         highlights: ['Presidente do IAHGP', 'Historiografia Pernambucana', 'Ensaísta e Biógrafo'],
         references: [
-            { label: 'Wikipedia — Luiz Delgado', url: 'https://pt.wikipedia.org/wiki/Luiz_Delgado' },
-            { label: 'IAHGP — Instituto Arqueológico, Histórico e Geográfico Pernambucano', url: 'https://www.iahgp.com.br/' }
+            { label: 'Jornal do Commercio (JC) — Luiz Delgado: Vida, Obra e Valores de um Grande Pernambucano', url: 'https://jc.uol.com.br/opiniao/artigo/2026/04/19/luiz-delgado-vida-obra-e-valores-deum-grande-pernambucano.html' },
+            { label: 'Literatura Brasileira UFSC — Catálogo de Autores: Luís Delgado (Luciano Mariz)', url: 'https://literaturabrasileira.ufsc.br/autores?id=293&locale=es' }
         ]
     },
     {
@@ -835,8 +841,8 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: "Poeta da terra e da geografia humana do Nordeste, destacou-se pela originalidade da poesia telúrica em livros como 'Elegias' e 'Canto ao Meio'. Presidiu o Diário de Pernambuco e ocupou a cadeira 26 da Academia Brasileira de Letras.",
         highlights: ['Membro da ABL', 'Poesia Telúrica Nordestina', 'Diretor do Diário de Pernambuco'],
         references: [
-            { label: 'Wikipedia — Mauro Mota', url: 'https://pt.wikipedia.org/wiki/Mauro_Mota' },
-            { label: 'Academia Brasileira de Letras — Cadeira 26', url: 'https://www.academia.org.br/' }
+            { label: 'Academia Brasileira de Letras — Biografia de Mauro Mota', url: 'https://www.academia.org.br/academicos/mauro-mota/biografia' },
+            { label: 'Comissão Estadual da Memória e Verdade / APEJE — Acervo Mauro Mota', url: 'https://www.comissaodaverdade.pe.gov.br/index.php/mauro-mota-mauro-ramos-da-mota-ealbuquerque-escritor-poeta-membro-da-academia-pernambucana-de-letras-e-daacademia-brasileira-de-letras-diretor-do-apeje-seu-acervo-contemcorrespondencias-producao-intelectual-propria-e-de-terceiros-fo' }
         ]
     },
     {
@@ -850,8 +856,7 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: "Irmão de João Cabral de Melo Neto e considerado o maior historiador do Brasil colonial e da presença holandesa em Pernambuco. Autor de obras-primas como 'Olinda Restaurada', 'O Negócio do Brasil' e 'Rubro Veio'.",
         highlights: ['Maior Historiador do Brasil Holandês', 'Autor de Olinda Restaurada', 'Membro da Academia Brasileira de Letras'],
         references: [
-            { label: 'Wikipedia — Evaldo Cabral de Mello', url: 'https://pt.wikipedia.org/wiki/Evaldo_Cabral_de_Mello' },
-            { label: 'Academia Brasileira de Letras — Evaldo Cabral de Mello', url: 'https://www.academia.org.br/academicos/evaldo-cabral-de-mello' }
+            { label: 'Academia Brasileira de Letras — Biografia de Evaldo Cabral de Mello', url: 'https://www.academia.org.br/academicos/evaldo-cabral-de-mello' }
         ]
     },
     {
@@ -971,8 +976,8 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: 'O homem que tornou possíveis as curvas de concreto de Oscar Niemeyer na construção dos monumentos de Brasília e da Pampulha. Paralelamente aos cálculos estruturais geniais, foi um dos maiores poetas e intelectuais da literatura brasileira moderna.',
         highlights: ['Engenheiro Calculista de Brasília', 'Gênio do Concreto Armado', 'Poeta da Geração Moderna'],
         references: [
-            { label: 'Wikipedia — Joaquim Cardozo', url: 'https://pt.wikipedia.org/wiki/Joaquim_Cardozo' },
-            { label: 'Fundação Joaquim Nabuco — Joaquim Cardozo', url: 'https://www.fundaj.gov.br/' }
+            { label: 'Jornal de Poesia — Poemas e Trajetória de Joaquim Cardozo', url: 'http://www.jornaldepoesia.jor.br/jcardoso4.html' },
+            { label: 'E-Biografia — Joaquim Cardozo (Engenheiro e Poeta)', url: 'https://www.ebiografia.com/joaquim_cardoso/' }
         ]
     },
     {
@@ -986,8 +991,8 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: 'Um dos maiores juristas da história do ocidente e principal redator do Código Civil Brasileiro de 1916. Formado na célebre Escola do Recife, aliou positivismo, rigor científico e humanismo para construir as bases do direito civil do país.',
         highlights: ['Autor do Código Civil de 1916', 'Expoente da Escola do Recife', 'Cofundador da ABL'],
         references: [
-            { label: 'Wikipedia — Clóvis Beviláqua', url: 'https://pt.wikipedia.org/wiki/Cl%C3%B3vis_Bevil%C3%A1qua' },
-            { label: 'Academia Brasileira de Letras — Fundadores', url: 'https://www.academia.org.br/' }
+            { label: 'Academia Brasileira de Letras — Biografia de Clóvis Beviláqua', url: 'https://www.academia.org.br/academicos/clovis-bevilaqua/biografia' },
+            { label: 'Faculdade de Direito do Recife — Galeria de Mestres', url: 'https://www.ufpe.br/fdr' }
         ]
     },
     {
@@ -1001,23 +1006,22 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: 'Pioneiro fundador do Direito do Trabalho no Brasil. Nascido em Bonito, liderou greves operárias históricas no Recife, redigiu os primeiros decretos de proteção social ao trabalhador nos anos 1930 e presidiu os primeiros tribunais trabalhistas.',
         highlights: ['Pai do Direito do Trabalho no Brasil', 'Liderança Sindical Histórica', 'Redação das Leis Trabalhistas'],
         references: [
-            { label: 'CPDOC / FGV — Joaquim Pimenta', url: 'https://cpdoc.fgv.br/' },
-            { label: 'Wikipedia — História do Direito do Trabalho no Brasil', url: 'https://pt.wikipedia.org/wiki/Hist%C3%B3ria_do_direito_do_trabalho_no_Brasil' }
+            { label: 'Academia Nacional de Direito do Trabalho (ANDT) — Joaquim Pimenta', url: 'https://andt.org.br/academicos/joaquim-pimenta/' },
+            { label: 'Repositório Institucional UFPE — Trajetória de Joaquim Pimenta', url: 'https://repositorio.ufpe.br/handle/123456789/63010' }
         ]
     },
-    {
-        id: 'jose-amaro-dos-santos',
-        name: 'José Amaro dos Santos',
-        profile: 'Líder Sindical Camponês e Mártir da Reforma Agrária',
-        region: 'Escada / Divisa com Agreste',
-        regionCategory: 'Agreste',
+        {
+        id: 'amaro-luis-de-carvalho',
+        name: 'Amaro Luís de Carvalho (Capivara)',
+        profile: 'Líder Sindical Camponês e Mártir da Luta pela Terra',
+        region: 'Barreiros / Mata Sul de Pernambuco',
+        regionCategory: 'Zona da Mata / RMR',
         category: 'Lideranças, História e Política',
-        photo: 'src/img/personalidades/jose-amaro-dos-santos.jpg',
-        actuation: 'Liderança emblemática das Ligas Camponesas em Pernambuco. Enfrentou a opressão latifundiária no campo, mobilizou milhares de trabalhadores rurais pelo direito à terra e à dignidade nas lavouras do interior pernambucano.',
-        highlights: ['Ligas Camponesas', 'Direitos dos Trabalhadores Rurais', 'Reforma Agrária'],
+        photo: 'src/img/personalidades/amaro-luis-de-carvalho.jpg',
+        actuation: 'Histórico líder camponês e presidente do Sindicato Rural de Barreiros (PE), militante político com destacada atuação na organização dos trabalhadores da cana-de-açúcar na Zona da Mata Sul. Preso e perseguido político durante a ditadura militar, foi assassinado por envenenamento na Casa de Detenção do Recife em agosto de 1971, às vésperas de concluir o cumprimento de sua pena, fato documentado pela Comissão Estadual da Memória e Verdade Dom Helder Câmara.',
+        highlights: ['Sindicato Rural de Barreiros', 'Mártir da Luta Camponesa', 'Comissão da Verdade PE'],
         references: [
-            { label: 'CPDOC / FGV — As Ligas Camponesas', url: 'https://cpdoc.fgv.br/producao/dossies/Jango/artigos/NaPresidenciaDeJK/As_Ligas_Camponesas' },
-            { label: 'Wikipedia — Ligas Camponesas', url: 'https://pt.wikipedia.org/wiki/Ligas_Camponesas' }
+            { label: 'Comissão Estadual da Memória e Verdade Dom Helder Câmara — Prontuário de Amaro Luiz de Carvalho (Capivara)', url: 'https://www.comissaodaverdade.pe.gov.br/index.php/prontuario-individual-amaro-luiz-de-carvalho-capivara' }
         ]
     },
 
@@ -1032,8 +1036,9 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: 'A figura mais emblemática do fenômeno do cangaço e do banditismo social no semiárido brasileiro. Comandou bandos armados pelos sertões nordestinos desafiando as forças policiais volantes e tornando-se um mito imortal do imaginário e da cultura popular.',
         highlights: ['Rei do Cangaço', 'Serra Talhada', 'Mito do Imaginário Sertanejo'],
         references: [
-            { label: 'Wikipedia — Lampião', url: 'https://pt.wikipedia.org/wiki/Lapi%C3%A3o' },
-            { label: 'Museu do Cangaço — Serra Talhada', url: 'https://serratalhada.pe.gov.br/' }
+            { label: 'Tribuna do Sertão — O Fim do Cangaço e a Morte de Virgulino Ferreira', url: 'https://www.tribunadosertao.com.br/variedades/2020/07/28/324873-o-dia-damorte-de-virgulino-ferreira-da-silva' },
+            { label: 'Opera Mundi — Memória e História do Cangaço', url: 'https://operamundi.uol.com.br/pensar-a-historia/128-anos-de-lampiao-o-rei-docangaco/' },
+            { label: 'E-Biografia — Lampião (O Rei do Cangaço)', url: 'https://www.ebiografia.com/lampiao/' }
         ]
     },
     {
@@ -1062,8 +1067,8 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: "Uma das maiores vozes do forró tradicional de todos os tempos. Com interpretações insuperáveis de 'Caboclo Sonhador', 'Tareco e Mariola' e 'Filho do Dono', é idolatrado no Sertão do Pajeú como o maior defensor do forró de sanfona, zabumba e triângulo.",
         highlights: ['Caboclo Sonhador', 'Guardião do Pé-de-Serra', 'Ícone dos Sertões'],
         references: [
-            { label: 'Wikipedia — Flávio José', url: 'https://pt.wikipedia.org/wiki/Fl%C3%A1vio_Jos%C3%A9' },
-            { label: 'Dicionário MPB — Flávio José', url: 'https://dicionariompb.com.br/' }
+            { label: 'Repórter Junino — Flávio José: O Rei do Xote', url: 'https://reporterjunino.com.br/2014/06/20/flavio-jose-o-rei-do-xote/' },
+            { label: 'Dicionário Cravo Albin da MPB — Flávio José', url: 'https://dicionariompb.com.br/' }
         ]
     },
     {
@@ -1077,8 +1082,9 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: "Nascido no berço dos poetas do Pajeú, é autor do clássico 'Caboclo Sonhador' (imortalizado por Flávio José) e de tantas outras obras fundamentais. Sua poesia combina o lirismo sertanejo, a poética das cantorias de viola e a essência do povo da caatinga.",
         highlights: ['Autor de Caboclo Sonhador', 'Poeta do Pajeú', 'Música Regional de Raiz'],
         references: [
-            { label: 'Wikipedia — Maciel Melo', url: 'https://pt.wikipedia.org/wiki/Maciel_Melo' },
-            { label: 'Dicionário MPB — Maciel Melo', url: 'https://dicionariompb.com.br/' }
+            { label: 'Mapa Cultural de Pernambuco — Maciel Melo', url: 'https://www.mapacultural.pe.gov.br/agente/599/' },
+            { label: 'Visite Brasília — Maciel Melo e a Força da Poesia Sertaneja', url: 'https://visitebrasilia.com.br/noticias/trio-nordestino-e-maciel-melo-no-clube-do-chorode-brasilia' },
+            { label: 'Canal Oficial — Maciel Melo no YouTube', url: 'https://www.youtube.com/channel/UCJTulguXZe7TOf2PI-hclbQ' }
         ]
     },
     {
@@ -1167,8 +1173,9 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: "Considerado o maior improvisador em decassílabos da história do Nordeste. Chamado de 'O Rei dos Trovadores', liderou a célebre dinastia dos irmãos Batista em São José do Egito, transformando o Sertão do Pajeú na capital mundial da poesia em verso improvisado.",
         highlights: ['O Louro do Pajeú', 'Rei dos Trovadores', 'Dinastia dos Irmãos Batista'],
         references: [
-            { label: 'Wikipedia — Lourival Batista', url: 'https://pt.wikipedia.org/wiki/Lourival_Batista' },
-            { label: 'Museu do Repente — São José do Egito', url: 'http://www.museurepente.com.br/' }
+            { label: 'Diário de Pernambuco — Centenário do Poeta Louro do Pajeú celebrado no Sertão', url: 'https://www.diariodepernambuco.com.br/noticia/viver/2015/01/centenario-dopoeta-louro-do-pajeu-e-celebrado-no-sertao.html' },
+            { label: 'Documentário — Louro do Pajeú: O Rei dos Trocadilhos', url: 'https://www.youtube.com/watch?v=JSHRdhEDScM' },
+            { label: 'Audiovisual — An Enchanted World: Lourival Batista, the Louro do Pajeú', url: 'https://www.youtube.com/watch?v=Xq9VwdWqsl0' }
         ]
     },
     {
@@ -1182,8 +1189,8 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: 'Um dos mais venerados e geniais repentistas do Brasil. Adotou Tabira como lar e encantou plateias em todo o país com sua métrica impecável, rimas ricas e imagens poéticas telúricas que pareciam brotar espontaneamente das pedras e riachos do sertão.',
         highlights: ['Mestre do Repente', 'Tabira e o Pajeú', 'Improviso Poético Genial'],
         references: [
-            { label: 'UFPE — Cantoria de Viola no Nordeste', url: 'https://www.ufpe.br/' },
-            { label: 'Discografia Brasileira — João Paraibano', url: 'https://www.discografiabrasileira.com.br/' }
+            { label: 'Audiovisual — João Paraibano e Sebastião Dias: Relíquia do Repente', url: 'https://www.youtube.com/watch?v=OEd8aasQqfE' },
+            { label: 'Paraíba Criativa — Biografia e Poesia de João Paraibano', url: 'https://paraibacriativa.com.br/artista/joao-paraibano/' }
         ]
     },
     {
@@ -1197,8 +1204,8 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: 'Reconhecido nacionalmente como um dos maiores repentistas em mourão e galope à beira-mar, Sebastião Dias uniu a vida pública à exaltação da cultura do Sertão do Pajeú, gravando discos históricos de cantoria de viola.',
         highlights: ['Mourão e Galope à Beira-Mar', 'Poeta e Gestor de Tabira', 'Cantoria de Viola'],
         references: [
-            { label: 'UFPE — Pesquisa sobre Repentistas do Pajeú', url: 'https://www.ufpe.br/' },
-            { label: 'Discografia Brasileira — Sebastião Dias', url: 'https://www.discografiabrasileira.com.br/' }
+            { label: 'Audiovisual — Sebastião Dias e João Paraibano: Duelo de Gigantes do Pajeú', url: 'https://www.youtube.com/watch?v=OEd8aasQqfE' },
+            { label: 'Repente e Cantoria do Pajeú — Sebastião Dias', url: 'https://cultura.pe.gov.br/' }
         ]
     },
     {
@@ -1227,8 +1234,8 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: "Um dos maiores nomes vivos da poesia popular e cantoria no Brasil. Criador do clássico verso 'Nordeste Independente' e pioneiro em levar a cantoria para os palcos acadêmicos e congressos internacionais de improviso.",
         highlights: ['Autor de Nordeste Independente', 'Mestre Supremo do Repente', 'Projeção Nacional da Poesia Sertaneja'],
         references: [
-            { label: 'Wikipedia — Ivanildo Vila Nova', url: 'https://pt.wikipedia.org/wiki/Ivanildo_Vila_Nova' },
-            { label: 'UFPE — Cantoria e Repente Nordestino', url: 'https://www.ufpe.br/' }
+            { label: 'Portal do Cordel / USP — Foto e Biografia de Ivanildo Vila Nova', url: 'https://usp.br/portaldocordel' },
+            { label: 'Poesia dos Brasis — Ivanildo Vila Nova e o Repente Nordestino', url: 'https://www.antoniomiranda.com.br/poesia_brasis/pernambuco/IVANILDO%20VILA%20NOVA.html' }
         ]
     },
     {
@@ -1257,7 +1264,8 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: 'Pioneiro da imprensa e do ensino secundário em Salgueiro, combateu o analfabetismo no Sertão Central e registrou minuciosamente as memórias e genealogias das famílias sertanejas.',
         highlights: ['Imprensa de Salgueiro', 'Educação Sertaneja', 'Memória e História Regional'],
         references: [
-            { label: 'Rede GN — Mariano Carvalho', url: 'https://redegn.com.br/' }
+            { label: 'Mariano Carvalho — Canal Oficial de Música e Poesia', url: 'https://www.youtube.com/channel/UCpZPjZ8vJ2uFVmjFGtaVu7g' },
+            { label: 'Acervo Cultural — Mariano Carvalho Cabral', url: 'https://www.instagram.com/marianocarvalhocabral/' }
         ]
     },
     {
@@ -1271,23 +1279,8 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: 'Mestre incontestável do artesanato em couro no Brasil, herdeiro da tradição do pai que confeccionou as sandálias de Lampião. Transformou a sela e o gibão do vaqueiro sertanejo em peças de alta arte, desfiladas no São Paulo Fashion Week e admiradas no mundo inteiro.',
         highlights: ['Mestre da Arte em Couro', 'Herdeiro do Design do Cangaço', 'Reconhecimento Internacional'],
         references: [
-            { label: 'Wikipedia — Espedito Seleiro', url: 'https://pt.wikipedia.org/wiki/Espedito_Seleiro' },
-            { label: 'Fundarpe — Patrimônio Vivo de Pernambuco', url: 'https://www.fundarpe.pe.gov.br/patrimonio-vivo' }
-        ]
-    },
-    {
-        id: 'graciliano-ramos',
-        name: 'Graciliano Ramos',
-        profile: 'Romancista, Cronista e Maior Escritor Regionalista do Brasil',
-        region: 'Sertão Nordestino / Travessia Sertaneja',
-        regionCategory: 'Sertão',
-        category: 'Literatura, Poesia, Educação e Ciências',
-        photo: 'src/img/personalidades/graciliano-ramos.jpg',
-        actuation: "Autor de obras-primas da literatura brasileira como 'Vidas Secas', 'São Bernardo' e 'Memórias do Cárcere'. Retratou a brutalidade da seca e o drama existencial da família de Fabiano com a mais contundente e enxuta prosa da língua portuguesa.",
-        highlights: ['Autor de Vidas Secas', 'Obra-prima do Regionalismo', 'Clássico da Literatura Brasileira'],
-        references: [
-            { label: 'Wikipedia — Graciliano Ramos', url: 'https://pt.wikipedia.org/wiki/Graciliano_Ramos' },
-            { label: 'Academia Brasileira de Letras — Graciliano Ramos', url: 'https://www.academia.org.br/' }
+            { label: 'Museu de Arte da UFC (MAUC) — Espedito Seleiro: Talento e Criatividade', url: 'https://mauc.ufc.br/pt/fica-a-dica/equipamentos/espedito-seleiro-talento-ecriatividade-em-tudo-o-que-faz/' },
+            { label: 'Secult-CE / IPHAN — Mestre da Cultura do Couro', url: 'https://www.secult.ce.gov.br/' }
         ]
     },
     {
@@ -1301,8 +1294,10 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: 'Discípulo direto de Mestre Vitalino e declarado Patrimônio Vivo de Pernambuco. Notabilizou-se por seu estilo minucioso no barro cozido e pintado, retratando com primor os bois enfeitados, cavalo-marinho e os retirantes do sertão.',
         highlights: ['Patrimônio Vivo de Pernambuco', 'Discípulo de Vitalino', 'Mestre Escultor do Barro'],
         references: [
-            { label: 'Fundarpe — Manuel Eudócio — Patrimônio Vivo de Pernambuco', url: 'https://www.fundarpe.pe.gov.br/patrimonio-vivo' },
-            { label: 'Catálogo das Artes — Manuel Eudócio', url: 'https://catalogodasartes.com.br/' }
+            { label: 'Museu Afro Brasil — Manuel Eudócio Rodrigues', url: 'https://museuafrobrasil.org.br/pessoas-grupos-instituicoes-organizacoes/manuel-eudocio-rodrigues/' },
+            { label: 'Museu do Pontal — Acervo Mestre Manuel Eudócio', url: 'https://museudopontal.org.br/acervo/manuel-eudocio/' },
+            { label: 'Folha de Pernambuco — Vida e Obra de Manuel Eudócio', url: 'https://www.folhape.com.br/cultura/vida-e-obra-de-manuel-eudocio-saotratadas-em-livro/124300/' },
+            { label: 'Galeria Pontes — Coleção Mestre Manuel Eudócio', url: 'https://www.galeriapontes.com.br' }
         ]
     },
     {
@@ -1331,8 +1326,8 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: "Um dos mais aplaudidos poetas e declamadores populares do Brasil. Nascido no celeiro poético de Carnaíba, compôs e imortalizou poemas como 'Briga na Procissão' e 'Um Conto de Réis', levando a magia do conto rimado e do cordel a teatros de todo o país.",
         highlights: ['Briga na Procissão', 'Mestre da Declamação', 'Poeta de Carnaíba no Pajeú'],
         references: [
-            { label: 'Secretaria de Cultura de Pernambuco — Chico Pedrosa', url: 'https://www.cultura.pe.gov.br/' },
-            { label: 'Blog Falando Francamente — Chico Pedrosa de Carnaíba', url: 'https://blogfalandofrancamente.com/' }
+            { label: 'Nill Júnior — Chico Pedrosa é Cidadão Pernambucano', url: 'https://nilljunior.com.br/chico-pedrosa-e-cidadao-pernambucano/' },
+            { label: 'Secretaria de Cultura de Pernambuco — Chico Pedrosa', url: 'https://www.cultura.pe.gov.br/' }
         ]
     },
     {
@@ -1361,8 +1356,8 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: "Conhecida nacionalmente como a 'Rainha do Coco', Selma começou cantando enquanto preparava tapiocas no Alto da Sé, em Olinda. Gravou clássicos que ganharam o Brasil e o mundo como 'A Rolinha', venceu o Prêmio Sharp de Música e levou o batuque do coco pernambucano aos palcos de festivais na Europa e nos Estados Unidos.",
         highlights: ['Rainha do Coco', 'Patrimônio Vivo de PE', 'Turnês Internacionais'],
         references: [
-            { label: 'Wikipedia — Selma do Coco', url: 'https://pt.wikipedia.org/wiki/Selma_do_Coco' },
-            { label: 'Fundarpe — Patrimônio Vivo de Pernambuco', url: 'https://www.fundarpe.pe.gov.br/patrimonio-vivo' }
+            { label: 'Rede Mulher 500 Anos — Biografia de Selma do Coco', url: 'http://www.mulher500.org.br/selma-do-coco-1935/' },
+            { label: 'Enciclopédia Nordeste — Selma do Coco: 50 Anos de Carreira', url: 'https://patativadoassare.wordpress.com/2016/07/25/enciclopedia-nordeste-selmado-coco-50-anos-de-carreira/' }
         ]
     },
     {
@@ -1376,8 +1371,9 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: 'Ialorixá do Terreiro Ilê Axé Oxum Karê, no bairro de Guadalupe em Olinda, foi a primeira mãe de santo a receber o título de Patrimônio Vivo de Pernambuco. Criadora da Sambada do Coco de Umbigada e comunicadora popular, uniu a tradição ancestral do tambor à apropriação de tecnologias livres pela juventude negra periférica.',
         highlights: ['Primeira Ialorixá Patrimônio Vivo', 'Coco de Umbigada', 'Comunicação Comunitária e Cultura Negra'],
         references: [
-            { label: 'Fundarpe — Mãe Beth de Oxum — Primeira Ialorixá Patrimônio Vivo de PE', url: 'https://www.fundarpe.pe.gov.br/patrimonio-vivo' },
-            { label: 'Diário de Pernambuco — Mãe Beth de Oxum', url: 'https://www.diariodepernambuco.com.br/' }
+            { label: 'Mapa Cultural de Pernambuco — Mãe Beth de Oxum', url: 'https://www.mapacultural.pe.gov.br/agente/21149/' },
+            { label: 'Série Desiguais (Ep. 1) — Mãe Beth de Oxum: Patrimônio Vivo', url: 'https://www.youtube.com/watch?v=q6fWnRSwuwY' },
+            { label: 'Ponto de Cultura Coco de Umbigada — Mãe Beth de Oxum', url: 'https://www.instagram.com/reel/DQaqdC4jDG8/' }
         ]
     },
     {
@@ -1391,8 +1387,9 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: 'Sacerdotisa de matriz africana e rainha mais longeva da história do maracatu de baque virado, reinando por mais de 40 anos à frente da tradicional Nação Porto Rico, sediada na comunidade do Pina. Foi a última majestade formalmente coroada na histórica Igreja do Rosário dos Homens Pretos do Recife, sendo um símbolo de dignidade e autoridade comunitária.',
         highlights: ['40 Anos Rainha da Nação Porto Rico', 'Igreja dos Homens Pretos', 'Guardiã do Pina'],
         references: [
-            { label: 'Wikipedia — Maracatu Nação Porto Rico', url: 'https://pt.wikipedia.org/wiki/Maracatu_Na%C3%A7%C3%A3o_Porto_Rico' },
-            { label: 'Prefeitura do Recife — Maracatu Porto Rico', url: 'https://www.recife.pe.gov.br/' }
+            { label: 'Maracatu Nação Porto Rico — História de Rainha Elda', url: 'https://nacaoportorico.maracatu.org.br/rainha-elda/' },
+            { label: 'Maracatu Nação Estrela Brilhante — História e Matriz', url: 'https://nacaoestrelabrilhante.maracatu.org.br/historia/' },
+            { label: 'Revista RLAGG / UEPG — Memória e Resistência das Rainhas de Maracatu', url: 'https://revistas.uepg.br/index.php/rlagg/article/download/23666/209209219928' }
         ]
     },
     {
@@ -1406,8 +1403,8 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: 'Cofundadora da sociedade abolicionista Ave Libertas em 1884 no Recife, composta exclusivamente por mulheres para comprar cartas de alforria e abrigar escravizados foragidos. Rompeu as barreiras patriarcais do século XIX ao discursar em palanques públicos e no Teatro Santa Isabel defendendo a abolição e a emancipação da mulher.',
         highlights: ['Fundadora da Ave Libertas', 'Pioneira Oradora Abolicionista', 'Precursora do Feminismo em PE'],
         references: [
-            { label: 'Fundação Joaquim Nabuco — Abolicionismo e a Ave Libertas', url: 'https://www.fundaj.gov.br/' },
-            { label: 'Biblioteca Nacional Digital — Hemeroteca', url: 'https://bndigital.bn.gov.br/' }
+            { label: 'Rede Mulher 500 Anos — Maria Amélia de Queiroz (Século XIX)', url: 'http://www.mulher500.org.br/maria-amelia-de-queiros-sec-xix/' },
+            { label: 'FACAPE — Coletivo Maria Amélia: discussões políticas e sociais', url: 'https://facape.otimizeit.com.br/coletivo-maria-amelia-espaco-para-discussoespoliticas-e-sociais-fora-da-sala-de-aula/' }
         ]
     },
     {
@@ -1451,8 +1448,8 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: 'Companheira de Cacique Chicão e mãe de Cacique Marcos, assumiu papel crucial na sustentação moral, espiritual e comunitária dos Xukuru do Ororubá após o assassinato do marido. Líder respeitada internacionalmente na defesa dos territórios originários e guardiã das sementes crioulas ancestrais e da medicina tradicional da mata.',
         highlights: ['Matriarca do Povo Xukuru', 'Guardiã das Sementes Crioulas', 'Liderança Feminina Indígena'],
         references: [
-            { label: 'ISA — Instituto Socioambiental — Povo Xukuru', url: 'https://www.socioambiental.org/pt-br/noticias-socioambientais/xukuru' },
-            { label: 'CIMI — Mulheres Indígenas de Pernambuco', url: 'https://cimi.org.br/' }
+            { label: 'Portal A12 — Lideranças Xukuru do Ororubá e a Luta por Direitos', url: 'https://www.a12.com/redacaoa12/igreja/lideranca-xukuru-do-ororuba-pedemrespeito-e-garantia-de-direitos-fundamentais' },
+            { label: 'Audiovisual — Dona Zenilda e a Resistência Xukuru da Serra do Ororubá', url: 'https://www.youtube.com/watch?v=4Me2hbgdB_c' }
         ]
     },
     {
@@ -1496,8 +1493,8 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: "Grande mestra artesã do Agreste pernambucano, célebre por suas monumentais 'cabeças de barro' e figuras humanas de impressionante expressividade e força telúrica. Integrante do polo ceramista do Rio Pedro de Souza em Belo Jardim, suas criações ganharam projeção em bienais e feiras de arte contemporânea do país.",
         highlights: ['Cabeças em Barro', 'Cerâmica de Belo Jardim', 'Arte Popular Contemporânea'],
         references: [
-            { label: 'Catálogo das Artes — Mestra Cida Lima', url: 'https://catalogodasartes.com.br/' },
-            { label: 'Fundarpe — Cerâmica do Agreste Pernambucano', url: 'https://www.fundarpe.pe.gov.br/' }
+            { label: 'Mapa Cultural de Pernambuco — Aparecida de Lima Silva (Mestra Cida Lima)', url: 'https://www.museusdepernambuco.pe.gov.br/agente/9182897/' },
+            { label: 'Manawa Design — Mestra Cida Lima e a Arte do Barro em Belo Jardim', url: 'https://www.manawadesign.com.br/pages/artista/cidalima' }
         ]
     },
     {
@@ -1541,8 +1538,8 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: 'Nascida na Aldeia Saco dos Barros no Sertão pernambucano, foi diplomada Patrimônio Vivo de Pernambuco por seus saberes milenares como raizeira, parteira e rezadeira do povo Pankararu. Trouxe ao mundo centenas de crianças indígenas pelas técnicas ancestrais de acolhimento e domina a farmacopeia sagrada da caatinga.',
         highlights: ['Patrimônio Vivo de Pernambuco', 'Medicina Tradicional Indígena', 'Parteira da Aldeia Saco dos Barros'],
         references: [
-            { label: 'Fundarpe — Dona Juliana Pankararu — Patrimônio Vivo de Pernambuco', url: 'https://www.fundarpe.pe.gov.br/patrimonio-vivo' },
-            { label: 'ISA — Povo Pankararu', url: 'https://www.socioambiental.org/pt-br/povos/pankararu' }
+            { label: 'Povo Pankararu — Registro e Memória de Dona Juliana Pankararu', url: 'https://www.instagram.com/reel/Dbx1-g9x2II/' },
+            { label: 'Conselho Indigenista Missionário (CIMI) — Povo Pankararu', url: 'https://cimi.org.br/' }
         ]
     },
     {
@@ -1556,8 +1553,8 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: 'Voz ancestral de liderança das Cantadeiras do Povo Pankararu, coletivo indígena titulado como Patrimônio Vivo de Pernambuco em 2023. Guardiã dos cantos sagrados entoados durante o ritual do Toré e das festividades tradicionais do Umbu, preserva a oralidade e a espiritualidade viva dos povos originários do São Francisco.',
         highlights: ['Cantadeiras Pankararu', 'Patrimônio Vivo de PE', 'Cantos Sagrados do Toré'],
         references: [
-            { label: 'Fundarpe — Cantadeiras Pankararu — Patrimônio Vivo 2023', url: 'https://www.fundarpe.pe.gov.br/patrimonio-vivo' },
-            { label: 'ISA — Povo Pankararu', url: 'https://www.socioambiental.org/pt-br/povos/pankararu' }
+            { label: 'Os Brasis e suas Memórias — Dona Hilda (Maria das Dores da Silva)', url: 'https://osbrasisesuasmemorias.com.br/dona-hilda/' },
+            { label: 'Fundarpe — Cantadeiras Pankararu — Patrimônio Vivo de Pernambuco', url: 'https://www.fundarpe.pe.gov.br/patrimonio-vivo' }
         ]
     },
     {
@@ -1571,8 +1568,8 @@ export const PERSONALITIES_DATA: GalleryPersonality[] = [
         actuation: 'Matriarca do tradicional grupo Samba de Coco Irmãs Lopes de Arcoverde, descendente da linhagem histórica que introduziu o coco na Capital do Samba de Coco. Fundadora do Museu Ivo Lopes, foi contemplada pelo Prêmio Funarte Mestras e Mestres das Artes por preservar toadas de trabalho, o pastoril e o pisado sincopado da dança sertaneja.',
         highlights: ['Samba de Coco Irmãs Lopes', 'Fundadora do Museu Ivo Lopes', 'Prêmio Mestras das Artes'],
         references: [
-            { label: 'Funarte — Prêmio Mestras e Mestres das Artes — Severina Lopes', url: 'https://www.funarte.gov.br/' },
-            { label: 'Wikipedia — Samba de Coco', url: 'https://pt.wikipedia.org/wiki/Coco_(g%C3%AAnero_musical)' }
+            { label: 'Rede das Artes / MinC — Mestra Severina Lopes da Silva', url: 'https://rededasartes.cultura.gov.br/agente/23506978/' },
+            { label: 'Spotify — Severina Lopes da Silva: Álbum Flor da Aurora', url: 'https://open.spotify.com/intl-pt/album/3h6SZy1hmqoO8zpEHhtaG7' }
         ]
     },
     {
