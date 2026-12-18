@@ -44,6 +44,13 @@ Entregue somente o conteúdo solicitado no formato pedido. Não explique program
 | Pergunta de quiz | `src/data/quizData.ts` | Criar uma atividade objetiva de revisão. |
 | Imagem | `public/imagens/` e referência no dado correspondente | Ilustrar artigo ou personalidade com acessibilidade e informação de origem. |
 
+### Galeria, calendário e vínculos
+
+- Diferencie as minibiografias de um artigo das fichas da galeria em `src/data/personalitiesData.ts`. Para a galeria siga `GalleryPersonality`, incluindo fontes em `references`. Use `photo: ''` se não houver retrato confirmado em `src/img/personalidades/`. Confira a legenda e os direitos de uso antes de atribuir uma foto.
+- Na cronologia, escreva datas no padrão `6 de Março de 1817`. Use apenas mês e ano ou apenas ano se faltar precisão. Confira as datas em fontes institucionais. Não invente um dia para preencher o calendário.
+- Em `src/data/calendarData.ts`, reserve `additional` para datas complementares. Registre a fonte consultada em `source`. Confira se o registro já aparece pela cronologia.
+- Para verbetes com relações automáticas use `entries`, com termo, categoria e definição. Use o modelo completo da seção 7 para vínculos manuais. Evite duplicações. Execute `npm test` após editar o acervo.
+
 ## 4. Como pedir um artigo novo
 
 ### Prompt para a IA

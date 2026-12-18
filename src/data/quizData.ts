@@ -44,8 +44,8 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   },
   {
     id: 5,
-    question: 'Qual importante líder cívico e religioso carmelita dirigiu o jornal "Typhis Pernambucano" e foi executado como mártir da Confederação do Equador em 1824?',
-    options: ['Frei Caneca', 'Padre Cícero', 'Zumbi dos Palmares', 'Chico Science'],
+    question: 'Qual importante líder cívico e religioso carmelita dirigiu o jornal "Typhis Pernambucano" e participou da Confederação do Equador em 1824?',
+    options: ['Frei Caneca', 'Joaquim Nabuco', 'Zumbi dos Palmares', 'Chico Science'],
     correctIndex: 0,
     explanation: 'Frei Caneca (Joaquim do Amor Divino Rabelo) foi o intelectual e líder da Confederação do Equador contra o absolutismo imperial de D. Pedro I.',
     dimension: 'politico',

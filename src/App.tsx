@@ -1,3 +1,4 @@
+import { AboutView } from './components/AboutView';
 import React, { useState } from 'react';
 import { Header } from './components/Header';
 import { InteractiveMap } from './components/InteractiveMap';
@@ -6,7 +7,7 @@ import { ArticleView } from './components/ArticleView';
 import { TimelineView } from './components/TimelineView';
 import { HypertextIndex } from './components/HypertextIndex';
 import { QuizSection } from './components/QuizSection';
-import { PersonalitiesView } from './components/PersonalitiesView';
+import { lazy, Suspense } from 'react';
 import { KeywordTooltipModal } from './components/KeywordTooltipModal';
 import { StudyGuideModal } from './components/StudyGuideModal';
 
@@ -16,8 +17,12 @@ import { TIMELINE_EVENTS } from './data/timelineEventsData';
 import { KEYWORDS_DICTIONARY } from './data/keywordsData';
 import { DIMENSIONS } from './data/dimensionsData';
 
+const PersonalitiesView = lazy(() => import('./components/PersonalitiesView').then(module => ({
+  default: module.PersonalitiesView,
+})));
+
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'map' | 'timeline' | 'articles' | 'keywords' | 'quiz' | 'personalities'>('map');
+  const [activeTab, setActiveTab] = useState<'map' | 'timeline' | 'articles' | 'keywords' | 'quiz' | 'personalities' | 'about'>('map');
   const [selectedDimension, setSelectedDimension] = useState<DimensionType | 'all'>('all');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -94,6 +99,7 @@ export default function App() {
 
       {/* Main View Area */}
       <main className={`flex-1 w-full ${activeTab === 'map' ? 'min-h-0 flex flex-col' : ''}`}>
+        {activeTab === 'about' && <AboutView />}
         {/* VIEW 1: Full-screen Interactive Horizontal Scroll Map */}
         {activeTab === 'map' && (
           <InteractiveMap
@@ -105,7 +111,7 @@ export default function App() {
           />
         )}
 
-        {/* VIEW 2: Chronological Timeline (30 Events) */}
+        {/* VIEW 2: Chronological Timeline */}
         {activeTab === 'timeline' && (
           <TimelineView
             onSelectEvent={(evt) => setSelectedEvent(evt)}
@@ -211,7 +217,9 @@ export default function App() {
 
         {/* VIEW 6: Personalities Gallery */}
         {activeTab === 'personalities' && (
-          <PersonalitiesView initialSearchQuery={searchQuery} />
+          <Suspense fallback={<p role="status">Carregando personalidades…</p>}>
+            <PersonalitiesView initialSearchQuery={searchQuery} />
+          </Suspense>
         )}
       </main>
 

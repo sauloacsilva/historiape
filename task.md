@@ -1,0 +1,69 @@
+# Progresso do Atlas
+
+## Lote 1 — Aplicação estática
+- [x] Retirar o assistente, as credenciais de exemplo e as dependências exclusivas.
+- [x] Conferir desenvolvimento, prévia e configuração de publicação.
+
+A aplicação usa Vite diretamente. A prévia serve o conteúdo estático de `dist/`. Foram retiradas as rotas do servidor, inclusive a antiga rota de diagnóstico, e as dependências exclusivas. O fluxo do Pages executa as verificações antes da compilação.
+
+## Lote 2 — Galeria
+- [x] Cruzar fotos e links das 46 páginas do PDF com os perfis.
+- [x] Importar correspondências seguras e identificar lacunas.
+
+Foram incorporadas 21 fotos faltantes. A página 5 separa Elda (Porto Rico) e a segunda foto, associada pelo link à Estrela Brilhante do Recife. Ao fim desse lote, quatro perfis usavam iniciais por falta de imagem identificada no documento.
+
+## Lote 3 — Conteúdo e navegação
+- [x] Corrigir contadores, vínculos e definições do glossário.
+- [x] Criar Sobre o Projeto com os créditos fornecidos.
+- [x] Integrar o calendário anual à cronologia com filtros e datas verificáveis.
+
+O calendário reúne 40 datas completas e 3 registros mensais. A cronologia e o guia contam os 31 eventos diretamente dos dados. O glossário cobre os termos dos artigos e da cronologia e mantém as Ligas Camponesas como verbete independente.
+
+## Lote 4 — Apresentação e entrega
+- [x] Avaliar o mapa de fundo no celular e no computador.
+- [x] Atualizar manual, orientações editoriais e README.
+- [x] Validar dados, tipos, build e navegação. Registrar pendências.
+
+O fundo `mapape.jpeg` foi adotado com opacidade de 45% e recorte proporcional. Ele acompanha a rolagem e serve como ilustração. Os cartões seguem a ordem regional e não indicam coordenadas geográficas. No celular, as setas laterais cobriam o texto e foram substituídas pela navegação já disponível por toque e pelos botões de região.
+
+## Verificações concluídas
+
+- [x] `npm run lint`, `npm test`, `npm run build` e `git diff --check`.
+- [x] Compilação com a base `/historiape/`, prévia local e testes no Chrome em 1366 × 768 e 390 × 844. Foram abertos o mapa, o calendário de dezembro, a data de Luiz Gonzaga, a ficha de Mestre Vitalino, o evento de Guaxenduba a partir do glossário e os créditos.
+- [x] Calendário e galeria carregados sob demanda. O JavaScript inicial ficou abaixo de 500 kB.
+- [x] Manuais e orientações atualizados. O PDF, o modelo HTML e o mapa originais foram preservados. Não houve publicação.
+
+## Critérios e fontes
+
+O calendário está na Linha do Tempo porque as duas visualizações compartilham dados e filtros. A agenda usa dia e mês para comparar épocas. Os eventos sem mês permanecem na cronologia. O modelo HTML orientou a seleção, com correções de datas baseadas em fontes como o [Arquivo Nacional sobre Paulo Freire](https://www.gov.br/memoriasreveladas/pt-br/centrais-de-conteudo/destaques/paulo-freire/aniversario-paulo-freire), o [Arquivo Nacional sobre Luiz Gonzaga](https://www.gov.br/memoriasreveladas/pt-br/centrais-de-conteudo/destaques/dia-nacional-do-forro) e o [Iphan sobre o frevo](https://bcr.iphan.gov.br/acoes-de-salvaguarda/reconhecimento-do-frevo-pela-unesco-como-patrimonio-cultural-imaterial-da-humanidade/). Para a ponte, foi mantido o ano de 1643 indicado pela [Fundaj](https://pesquisaescolar.fundaj.gov.br/pt-br/artigo/ponte-mauricio-de-nassau/), embora haja versões com 1644.
+
+O glossário passou de 14 para 116 verbetes. Os vínculos sem destino foram removidos ou redirecionados para um artigo pertinente. A galeria passou de 80 para 101 fotos em 105 fichas. O retrato de Elda foi corrigido. A [história da Estrela Brilhante do Recife](https://nacaoestrelabrilhante.maracatu.org.br/historia/) confirma a associação de Marivalda com essa nação.
+
+## Lote 5 — Exclusões indicadas no PDF
+
+- [x] Conferir as cinco marcações das páginas 14, 19, 39, 44 e 46.
+- [x] Remover Padre Cícero, Sivuca e Zezinha de Caruaru da galeria e do HTML de apoio, incluindo as referências das fichas e a imagem exclusiva de Sivuca.
+- [x] Remover os cinco nomes da lista de apoio. Graciliano Ramos e José Amaro dos Santos já estavam ausentes da galeria. Amaro Luís de Carvalho é outra pessoa e permanece cadastrado.
+- [x] Substituir a alternativa do quiz sem mudar a resposta correta. Preservar o PDF original e o histórico de auditoria.
+
+A galeria passou a ter 102 perfis e 100 fotos. Os testes de dados, a verificação de tipos e a compilação passaram. A busca na versão compilada confirmou a ausência dos cinco nomes.
+
+## Lote 6 — Retratos da galeria
+
+- [x] Vincular os retratos de João Pernambuco e Josildo Sá e preservar os arquivos originais em `atualizações/`.
+- [x] Conferir os arquivos gerados na compilação e executar os testes de dados e tipos. Os 102 perfis têm foto.
+
+## Lote 7 — Identificação, fontes e créditos
+
+- [x] Adicionar a fotografia de José Neilton, mantendo a biografia.
+- [x] Registrar a confirmação do retrato de Marivalda.
+- [x] Confirmar que o retrato Pankararu é de Hilda Bezerra Barros. Corrigir o perfil e registrar a distinção em relação a Dona Dida.
+- [x] Conferir os casos históricos descritos em [revisao-editorial.md](revisao-editorial.md) e acrescentar fontes aos 28 registros complementares do calendário.
+- [x] Consultar 274 links externos e substituir os oito que retornavam 404. O resultado por endereço está em [revisao-links.csv](revisao-links.csv).
+- [x] Avaliar a documentação disponível sobre créditos e direitos. Documentar as lacunas no relatório.
+- [x] Executar os testes de dados, a verificação de tipos e a compilação para GitHub Pages.
+
+## Pendências editoriais
+
+- [ ] Completar a conferência histórica do restante do acervo e verificar, em navegador, os 56 links cujo acesso automático foi inconclusivo.
+- [ ] Registrar, por arquivo, os créditos e a licença ou autorização de reutilização das imagens sem documentação confirmada.

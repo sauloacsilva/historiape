@@ -1,5 +1,7 @@
 # Auditoria de Referências — personalitiesData.ts
 
+> Registro histórico anterior à revisão do PDF de 46 páginas. A galeria atual contém 102 perfis. As fichas desta auditoria refletem a data da consulta e incluem nomes retirados da galeria. Consulte `task.md` para o andamento da revisão.
+
 > **Data da auditoria:** 26/10/2026
 > **Arquivo auditado:** `src/data/personalitiesData.ts`
 > **Total de personalidades:** 82

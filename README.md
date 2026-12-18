@@ -6,6 +6,9 @@ Uma plataforma educativa para explorar a História de Pernambuco de forma visual
 
 - **Mapa interativo:** apresenta regiões de Pernambuco, suas cidades, características históricas e acontecimentos em destaque.
 - **Linha do tempo:** organiza eventos por data, região e dimensões históricas.
+- **Calendário anual** disponível na Linha do Tempo, com agenda, grade mensal e filtros.
+- **Personalidades** com biografias, fotos e referências por região e categoria.
+- **Sobre** com os créditos da equipe.
 - **Artigos temáticos:** reúne contexto histórico, personalidades, legado cultural, patrimônios, referências e fontes de pesquisa.
 - **Palavras-chave:** permite navegar por conceitos, lugares, eventos, etnias e personalidades relacionados.
 - **Quiz:** oferece perguntas de revisão com explicação das respostas.
@@ -24,6 +27,8 @@ Os dados editoriais ficam concentrados em `src/data/`:
 
 | Arquivo | Conteúdo |
 | --- | --- |
+| `calendarData.ts` | Datas complementares e integração com a cronologia |
+| `personalitiesData.ts` | Galeria de personalidades |
 | `articlesData.ts` | Artigos do Atlas |
 | `timelineEventsData.ts` | Eventos da linha do tempo |
 | `regionsData.ts` | Regiões e informações do mapa |
@@ -33,6 +38,8 @@ Os dados editoriais ficam concentrados em `src/data/`:
 Há um manual completo, voltado também para pessoas sem experiência em programação, em [documentacao.md](documentacao.md). Ele explica como editar artigos, criar eventos, inserir imagens, testar e publicar as atualizações.
 
 ### Imagens
+
+Na galeria, use `src/img/personalidades/` e preencha `photo` com o caminho completo a partir da raiz do projeto. Sem retrato confirmado, deixe o campo vazio para usar iniciais. As instruções abaixo valem para os artigos.
 
 Imagens podem ser colocadas em `public/imagens/`. Para exibir uma imagem de destaque em um artigo, preencha `heroImageUrl`; para uma personalidade, use `imageUrl`. As imagens são exibidas sem moldura, sombra, linhas ou cantos arredondados.
 
@@ -46,10 +53,8 @@ heroImageUrl: '/imagens/nome-da-imagem.jpg',
 - React e TypeScript
 - Vite
 - Tailwind CSS
-- Express
 - Lucide (ícones)
 - GitHub Actions e GitHub Pages para publicação
-- Gemini API, opcionalmente, para o assistente educacional
 
 ## Como executar no computador
 
@@ -64,29 +69,19 @@ npm install
 npm run dev
 ```
 
-Após iniciar, abra no navegador o endereço mostrado no terminal.
+Abra o endereço indicado pelo Vite, normalmente http://localhost:3000. Após compilar, use `npm run preview` para testar a versão estática.
 
 ### Verificações
 
 ```bash
 npm run lint
+npm test
 npm run build
 ```
 
+- `npm test` confere vínculos, datas, identificadores e caminhos das fotos.
 - `npm run lint` verifica a estrutura e os tipos do projeto.
 - `npm run build` gera a versão estática pronta para publicação na pasta `dist/`.
-
-## Assistente de IA opcional
-
-O projeto possui uma integração opcional com o Gemini. Para ativá-la localmente, crie um arquivo `.env.local` na raiz do projeto e inclua:
-
-```text
-GEMINI_API_KEY="sua-chave-aqui"
-```
-
-Sem a chave, o restante do Atlas funciona normalmente; apenas o assistente de IA fica em modo offline.
-
-> Nunca publique sua chave de API nem a inclua em commits.
 
 ## Publicação
 

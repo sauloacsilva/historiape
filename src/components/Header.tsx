@@ -9,8 +9,8 @@ import { KEYWORDS_DICTIONARY } from '../data/keywordsData';
 import { PERSONALITIES_DATA } from '../data/personalitiesData';
 
 interface HeaderProps {
-  activeTab: 'map' | 'timeline' | 'articles' | 'keywords' | 'quiz' | 'personalities';
-  setActiveTab: (tab: 'map' | 'timeline' | 'articles' | 'keywords' | 'quiz' | 'personalities') => void;
+  activeTab: 'map' | 'timeline' | 'articles' | 'keywords' | 'quiz' | 'personalities' | 'about';
+  setActiveTab: (tab: 'map' | 'timeline' | 'articles' | 'keywords' | 'quiz' | 'personalities' | 'about') => void;
   selectedDimension: DimensionType | 'all';
   setSelectedDimension: (dim: DimensionType | 'all') => void;
   searchQuery: string;
@@ -172,7 +172,7 @@ export const Header: React.FC<HeaderProps> = ({
                   setIsSearchOpen(true);
                 }}
                 onFocus={() => setIsSearchOpen(true)}
-                className="pl-8 pr-8 py-1.5 text-xs rounded-full bg-[#F3EFE6] border border-[#E2DBD0] text-[#2C3531] focus:outline-none focus:ring-2 focus:ring-[#8B5E3C]/40 w-32 xs:w-44 sm:w-56 md:w-72 transition-all font-medium"
+                className="pl-8 pr-8 py-1.5 text-xs rounded-full bg-[#F3EFE6] border border-[#E2DBD0] text-[#2C3531] focus:outline-none focus:ring-2 focus:ring-[#8B5E3C]/40 w-[min(49vw,14rem)] sm:w-56 md:w-72 transition-all font-medium"
               />
               {searchQuery && (
                 <button
@@ -364,6 +364,10 @@ export const Header: React.FC<HeaderProps> = ({
             )}
           </div>
 
+          <button onClick={() => setActiveTab('about')} aria-label="Sobre o projeto"
+            className="cursor-pointer text-xs text-[#8B5E3C] font-bold hover:underline px-1">
+            Sobre
+          </button>
           {/* Printable Study Guide Button */}
           <button
             onClick={onOpenStudyGuide}

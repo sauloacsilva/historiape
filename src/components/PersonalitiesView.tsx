@@ -7,7 +7,7 @@ interface PersonalitiesViewProps {
   initialSearchQuery?: string;
 }
 
-const localImages = import.meta.glob<{ default: string }>('../img/personalidades/*.{jpg,jpeg,png,webp}', { eager: true });
+const localImages = import.meta.glob<{ default: string }>('../img/personalidades/*.{jpg,jpeg,png,webp,avif}', { eager: true });
 
 export const getPersonalityPhotoUrl = (photoPath: string): string => {
   if (!photoPath) return '';
@@ -232,7 +232,7 @@ export const PersonalitiesView: React.FC<PersonalitiesViewProps> = ({
       {filteredPersonalities.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {filteredPersonalities.map((p) => {
-            const hasError = imageErrors[p.id];
+            const hasError = !p.photo || imageErrors[p.id];
             const initials = getInitials(p.name);
             const badge = getCategoryBadge(p.category);
 
@@ -248,7 +248,7 @@ export const PersonalitiesView: React.FC<PersonalitiesViewProps> = ({
                     <div className="relative shrink-0">
                       {!hasError ? (
                         <img
-                          src={getPersonalityPhotoUrl(p.photo)}
+                          loading="lazy" src={getPersonalityPhotoUrl(p.photo)}
                           alt={p.name}
                           onError={() => handleImageError(p.id)}
                           className="w-16 h-16 rounded-2xl object-cover border border-[#E2DBD0] shadow-xs bg-[#F3EFE6]"
@@ -349,7 +349,7 @@ export const PersonalitiesView: React.FC<PersonalitiesViewProps> = ({
             {/* Modal Header */}
             <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 pb-5 border-b border-[#EFEADF]">
               <div className="relative shrink-0">
-                {!imageErrors[activeModalItem.id] ? (
+                {activeModalItem.photo && !imageErrors[activeModalItem.id] ? (
                   <img
                     src={getPersonalityPhotoUrl(activeModalItem.photo)}
                     alt={activeModalItem.name}

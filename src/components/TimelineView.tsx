@@ -1,8 +1,11 @@
+import { lazy, Suspense } from 'react';
 import React, { useState } from 'react';
 import { TIMELINE_EVENTS } from '../data/timelineEventsData';
 import { TimelineEvent, DimensionType } from '../types';
 import { DIMENSIONS } from '../data/dimensionsData';
 import { Clock, Filter, ArrowUpRight, ChevronDown, ChevronUp, Sparkles, Navigation } from 'lucide-react';
+
+const HistoricalCalendar = lazy(() => import('./HistoricalCalendar'));
 
 interface TimelineViewProps {
   onSelectEvent: (event: TimelineEvent) => void;
@@ -19,6 +22,7 @@ export const TimelineView: React.FC<TimelineViewProps> = ({
   onKeywordClick,
   searchQuery = '',
 }) => {
+  const [calendar, setCalendar] = useState(false);
   const [expandedEventId, setExpandedEventId] = useState<number | null>(null);
 
   const query = searchQuery.trim().toLowerCase();
@@ -40,23 +44,30 @@ export const TimelineView: React.FC<TimelineViewProps> = ({
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-8 space-y-8 animate-fade-in">
-      {/* Title Header */}
+      <nav className="flex gap-2" aria-label="Visualização da história">
+        {['Linha do tempo', 'Calendário anual'].map((label, i) => (
+          <button key={label} aria-pressed={calendar === (i === 1)} onClick={() => setCalendar(i === 1)}
+            className="cursor-pointer rounded-full px-4 py-2 text-sm font-bold bg-[#F3EFE6] aria-pressed:bg-[#8B5E3C] aria-pressed:text-white">
+            {label}
+          </button>
+        ))}
+      </nav>
       <div className="bg-[#FDFBF7] p-6 rounded-3xl border border-[#E2DBD0] shadow-sm flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 mb-1">
+          {!calendar && <div className="flex items-center gap-2 mb-1">
             <span className="px-3 py-1 rounded-full bg-[#FEF3C7] text-[#92400E] text-xs font-bold flex items-center gap-1">
               <Clock className="w-3.5 h-3.5" />
               <span>Cronologia Expandida (1500 - 1848)</span>
             </span>
             <span className="text-xs text-[#8C857B] font-semibold">
-              {filteredEvents.length} de 30 Eventos
+              {filteredEvents.length} de {TIMELINE_EVENTS.length} eventos
             </span>
-          </div>
+          </div>}
           <h1 className="text-2xl font-black text-[#2C3531]">
-            Linha do Tempo da História de Pernambuco
+            {calendar ? 'Calendário histórico de Pernambuco' : 'Linha do Tempo da História de Pernambuco'}
           </h1>
           <p className="text-xs text-[#5C5549]">
-            Exibindo as relações de causa e consequência (progressividade) entre cada período histórico.
+            {calendar ? 'Explore cada mês e use a busca ou as dimensões para filtrar as datas.' : 'Explore as causas e consequências dos acontecimentos de cada período.'}
           </p>
         </div>
 
@@ -92,7 +103,11 @@ export const TimelineView: React.FC<TimelineViewProps> = ({
         </div>
       </div>
 
-      {/* Vertical Timeline Track */}
+      {calendar ? (
+        <Suspense fallback={<p role="status">Carregando calendário…</p>}>
+          <HistoricalCalendar query={query} dimension={selectedDimension} onSelectEvent={onSelectEvent} />
+        </Suspense>
+      ) : (
       <div className="relative border-l-2 border-[#8B5E3C]/30 ml-4 sm:ml-8 pl-6 sm:pl-8 space-y-6">
         {filteredEvents.map((evt) => {
           const isExpanded = expandedEventId === evt.id;
@@ -212,6 +227,7 @@ export const TimelineView: React.FC<TimelineViewProps> = ({
           );
         })}
       </div>
+      )}
     </div>
   );
 };

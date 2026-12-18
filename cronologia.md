@@ -1,4 +1,4 @@
-1. **26 de janeiro de 1500**: O navegador espanhol **Vicente Yáñez Pinzón desembarca no Cabo de Santo Agostinho**, sendo esta considerada a mais antiga viagem comprovada ao território brasileiro.
+1. **26 de janeiro de 1500**: A expedição de **Vicente Yáñez Pinzón** alcança o litoral sul-americano. O Cabo de Santo Agostinho é uma das hipóteses para o local de desembarque.
 2. **1501**: O território de Pernambuco é explorado pela **expedição de Gonçalo Coelho**, que possivelmente criou feitorias ao longo da costa.
 3. **1516**: É construído na Feitoria de Itamaracá o **primeiro engenho de açúcar** da América portuguesa.
 4. **1526**: Registram-se os primeiros direitos sobre o **açúcar de Pernambuco** na Alfândega de Lisboa.

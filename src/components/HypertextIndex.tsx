@@ -17,7 +17,7 @@ export const HypertextIndex: React.FC<HypertextIndexProps> = ({
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
-  const keywordsList = Object.values(KEYWORDS_DICTIONARY);
+  const keywordsList = Object.values(KEYWORDS_DICTIONARY).sort((a, b) => a.term.localeCompare(b.term, 'pt-BR'));
 
   const filteredKeywords = keywordsList.filter((kw) => {
     const matchesSearch =
@@ -61,7 +61,7 @@ export const HypertextIndex: React.FC<HypertextIndexProps> = ({
         {/* Category Filter Chips */}
         <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pt-2 border-t border-[#EFEADF]">
           <span className="text-[11px] font-bold text-[#8C857B] uppercase mr-1">Categoria:</span>
-          {['all', 'conceito', 'evento', 'personalidade', 'lugar'].map((cat) => (
+          {['all', 'conceito', 'evento', 'personalidade', 'lugar', 'etnia'].map((cat) => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}

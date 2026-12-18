@@ -79,7 +79,7 @@ export const StudyGuideModal: React.FC<StudyGuideModalProps> = ({ isOpen, onClos
           {/* Timeline Table */}
           <div>
             <h2 className="text-sm font-bold text-[#2C3531] mb-2 uppercase tracking-wider">
-              2. Cronologia Básica dos 30 Eventos (1500 - 1848):
+              2. Cronologia Básica dos {TIMELINE_EVENTS.length} Eventos (1500 - 1848):
             </h2>
             <div className="border border-[#E2DBD0] rounded-xl overflow-hidden text-xs">
               <table className="w-full text-left border-collapse">

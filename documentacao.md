@@ -41,10 +41,18 @@ Depois de qualquer alteração, confira se o texto aparece completo entre as asp
 | Regiões apresentadas no mapa | `src/data/regionsData.ts` |
 | Palavras-chave e definições | `src/data/keywordsData.ts` |
 | Perguntas e respostas do quiz | `src/data/quizData.ts` |
+| Galeria de personalidades | `src/data/personalitiesData.ts` |
+| Calendário histórico | `src/data/calendarData.ts` |
 | Nomes e cores das dimensões históricas | `src/data/dimensionsData.ts` |
 | Aparência e estrutura do site | `src/components/` e `src/index.css` |
 
-Para atualizar o conteúdo editorial, normalmente você só precisará dos cinco primeiros arquivos da tabela.
+Para atualizar o conteúdo editorial, normalmente você só precisará dos arquivos em `src/data/`.
+
+### Galeria de personalidades
+
+A galeria usa `src/data/personalitiesData.ts`. Ela é independente das minibiografias dos artigos. Copie uma ficha existente, use um identificador único e confira nome, região, categoria, atuação e destaques. Cadastre os links em `references`, com um título informativo em `label` e o endereço completo em `url`. Abra cada página e confirme se trata da pessoa indicada.
+
+Guarde a foto em `src/img/personalidades/`. Exemplo de preenchimento de `photo` com caminho relativo à raiz do projeto — `'src/img/personalidades/capiba.jpg'`. Se faltar uma foto identificada, use `photo: ''` para mostrar iniciais. Verifique a legenda, o crédito e a autorização de uso. O mapa de fundo fica em `src/img/mapape.jpeg`. Os créditos da equipe são editados em `src/components/AboutView.tsx`.
 
 ## 4. Como editar um artigo existente
 
@@ -237,6 +245,14 @@ Ao criar um evento:
 
 Para o evento também aparecer como destaque na região do mapa, abra `src/data/regionsData.ts`, localize a região correspondente e inclua o número do evento em `featuredEvents`. Exemplo: `featuredEvents: [1, 2, 99]`.
 
+### Calendário anual
+
+Na Linha do Tempo, escolha **Calendário anual**. A grade usa o ano atual para os dias da semana. Os cartões indicam o ano histórico. Os números nos meses acompanham a busca e os filtros. Clique em uma data destacada para filtrar a agenda e em **Ver mês inteiro** para voltar.
+
+Eventos com `dateStr` como `'6 de Março de 1817'` entram automaticamente. Use `'Novembro de 1614'` se só conhecer o mês. O evento aparecerá na agenda sem ocupar um dia da grade. Anos isolados e intervalos ficam na cronologia. Mantenha o campo `year` coerente com a data.
+
+Para aniversários e outras efemérides ausentes da cronologia, edite `additional` em `src/data/calendarData.ts`. Copie um registro e preencha `month` (1 a 12), `day`, `year`, `title`, `summary`, `dimensions` e `source` com a página de referência. Não duplique uma data da cronologia. A agenda é ordenada automaticamente.
+
 ## 7. Como atualizar regiões do mapa
 
 Abra `src/data/regionsData.ts`. Cada região contém o nome, cidades, papel histórico, base econômica, raízes étnicas, destaques culturais e eventos relacionados.
@@ -373,6 +389,7 @@ Para uma conferência automática da estrutura, execute:
 
 ```text
 npm run lint
+npm test
 ```
 
 Para gerar a versão que será publicada, execute:
@@ -407,7 +424,6 @@ O projeto usa as seguintes tecnologias:
 | **Vite** | Monta a versão rápida do site para teste e publicação. |
 | **Node.js** | Ambiente usado no computador/servidor para executar as ferramentas do projeto. |
 | **GitHub Actions e GitHub Pages** | Automatizam a geração e publicação do site. |
-| **Express e Gemini (opcionais)** | Base para um servidor e assistente de IA; o assistente depende de uma chave `GEMINI_API_KEY`. |
 
 Para quem atualiza apenas textos, é suficiente saber que os dados estão em `src/data`. Não é necessário editar React, CSS, servidor ou configurações de publicação.
 
@@ -436,6 +452,9 @@ Com essa rotina, as atualizações editoriais podem ser feitas com segurança, m
 | `src/data/keywordsData.ts` | Guarda o dicionário de palavras-chave, suas definições e as ligações com artigos e eventos. |
 | `src/data/quizData.ts` | Guarda as perguntas, alternativas, respostas corretas e explicações do quiz. |
 | `src/data/dimensionsData.ts` | Define as seis dimensões históricas usadas nos filtros e etiquetas: econômica, social, étnica, política, cultural e logística. |
+| `src/data/personalitiesData.ts` | Contém as fichas da galeria e suas referências. |
+| `src/data/calendarData.ts` | Reúne as datas anuais e os acontecimentos da cronologia. |
+| `src/components/AboutView.tsx` | Apresenta a equipe e os objetivos do Atlas. |
 | `src/types.ts` | Define o modelo de organização dos dados. Ajuda o site a saber quais informações cada artigo, evento ou região precisa ter. |
 | `src/App.tsx` | Coordena as áreas principais do site e a navegação entre mapa, linha do tempo, artigos, índice e quiz. |
 | `src/components/` | Reúne as telas e partes visuais do site, como cabeçalho, mapa, artigo, quiz e janelas de informação. |
@@ -449,9 +468,11 @@ Com essa rotina, as atualizações editoriais podem ser feitas com segurança, m
 | `index.html` | É a página-base carregada pelo navegador antes do conteúdo interativo aparecer. |
 | `package.json` | Lista as ferramentas usadas no projeto e os comandos de teste, montagem e execução. |
 | `vite.config.ts` | Configura a geração do site e o endereço correto para a publicação no GitHub Pages. |
-| `server.ts` | Possui um servidor local e a integração opcional com o assistente de IA Gemini. Não é usado pelo GitHub Pages na versão estática publicada. |
-| `.env.example` | Mostra o modelo das configurações privadas necessárias para o assistente de IA, sem guardar uma chave real. |
 | `.github/workflows/deploy-pages.yml` | Automatiza a geração e a publicação do site no GitHub Pages sempre que há uma atualização na ramificação `main`. |
 | `README.md` | Contém instruções técnicas iniciais para instalar e executar o projeto localmente. |
 | `cronologia.md` | Material de referência histórica usado como apoio para a organização do conteúdo. |
 | `documentacao.md` | Este manual de atualização editorial e de entendimento do projeto. |
+
+## 16. Conferência automática do acervo
+
+Use `npm test` para detectar termos ausentes, IDs repetidos, destinos inválidos, fotos locais ausentes e datas impossíveis. Depois rode `npm run lint` e `npm run build`. Use `npm run preview` e confira no celular e no computador. A validação técnica não confirma fatos históricos, licenças nem a disponibilidade das páginas externas.

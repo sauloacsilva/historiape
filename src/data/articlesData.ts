@@ -3,7 +3,7 @@ import { Article } from '../types';
 export const ARTICLES_DATA: Article[] = [
   {
     id: 'capitania-e-açucar',
-    title: 'A Nova Lusitânia e a Ciclo do Açúcar (1534 - 1630)',
+    title: 'A Nova Lusitânia e o Ciclo do Açúcar (1534 - 1630)',
     subtitle: 'Da Carta de Doação ao auge da agroindústria açucareira colonial',
     period: 'Colônia / Século XVI e XVII',
     century: 'Séc. XVI - XVII',
