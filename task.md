@@ -115,6 +115,12 @@ A galeria passou a ter 102 perfis e 100 fotos. Os testes de dados, a verificaç�
 - [x] Aplicar marcadores temáticos e legenda a todas as 185 localidades.
 - [x] Abrir as referências externas em nova aba e separar as palavras da dica por espaços.
 
+## Lote 15 — Sorteio por dificuldade
+
+- [x] Disponibilizar o modo Livre para sortear qualquer município. Dividir Fácil, Médio e Difícil por terços populacionais de cada mesorregião.
+- [x] Manter a ficha de Noronha na exploração e incluir o distrito apenas no sorteio estadual Livre, mediante a opção da interface.
+- [x] Remover a forca e preservar as pistas de território, povoamento, cultura, economia e população.
+
 ## Pendências editoriais
 
 - [ ] Completar a conferência histórica do restante do acervo e verificar, em navegador, os 56 links cujo acesso automático foi inconclusivo.

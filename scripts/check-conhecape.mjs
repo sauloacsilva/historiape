@@ -7,7 +7,7 @@ import { profiles } from '../public/conhecape/fichas-municipais.js';
 import assert from 'node:assert/strict';
 import { municipalities } from '../public/conhecape/municipios.js';
 import { stories } from '../public/conhecape/historias.js';
-import { boardDiameter, challengePool, letterHint, distance, feedback, normalize, pickPlace, placeSearchNames, shuffledLetterPositions, regionOf } from '../public/conhecape/mecanica.js';
+import { boardDiameter, challengePool, distance, feedback, normalize, pickPlace, placeSearchNames, regionOf } from '../public/conhecape/mecanica.js';
 
 assert.equal(municipalities.length, 185);
 assert.equal(municipalities.filter(place => place.district).length, 1);
@@ -54,18 +54,22 @@ for (const [region, count] of counts) assert(count > 300 && count < 750, region 
 
 
 const agresteEasy = challengePool(municipalities, 'easy', '2603');
-assert.equal(agresteEasy.length, 25);
+assert.equal(agresteEasy.length, 24);
 assert(agresteEasy.every(place => place.region === 2603));
-assert.equal(challengePool(municipalities, 'hard').length, 185);
-assert.equal(letterHint('São Bento', 'medium', 1, []), '');
-const chosen = shuffledLetterPositions('São Bento', () => 0);
-assert.equal(new Set(chosen).size, 8);
-assert(!chosen.includes(3));
-assert(!letterHint('São Bento', 'easy', 3, chosen).startsWith('S'));
-assert.equal(letterHint('São Bento', 'easy', 3, chosen), letterHint('São Bento', 'easy', 3, chosen));
-assert.equal(letterHint('São Bento', 'hard', 6), '');
-const spaced = letterHint('São Bento', 'easy', 1, chosen);
-assert(!spaced.includes('/') && spaced.includes('   '));
+const levels = ['easy','medium','hard'];
+assert.equal(challengePool(municipalities, 'free').length, 185);
+assert.equal(challengePool(municipalities, 'free', 'noronha').length, 185);
+const statewide = levels.flatMap(level => challengePool(municipalities, level));
+assert.equal(statewide.length, 184);
+assert.equal(new Set(statewide.map(place => place.id)).size, 184);
+for (const region of ['2601','2602','2603','2604','2605']) {
+  const [large, average, small] = levels.map(level => challengePool(municipalities, level, region));
+  assert(large.length && average.length && small.length);
+  assert(Math.min(...large.map(place => place.population)) >= Math.max(...average.map(place => place.population)));
+  assert(Math.min(...average.map(place => place.population)) >= Math.max(...small.map(place => place.population)));
+  const recentSmall = small.map(place => place.id);
+  assert.equal(pickPlace(small, recentSmall, () => 0).id, recentSmall[0]);
+}
 
 for (const place of municipalities) {
   const profile = municipalProfile(place);

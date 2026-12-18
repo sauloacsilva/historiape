@@ -3,7 +3,7 @@ import { stories } from './historias.js';
 import { municipalProfile, renderMunicipalProfile } from './perfil.js';
 import { boardDiameter, distance, feedback, normalize, placeSearchNames, pickPlace, populationBand, regionOf, regions } from './mecanica.js';
 import { createStudy } from './estudo.js';
-import { challengePool, difficultyNames, letterHint, shuffledLetterPositions } from './mecanica.js';
+import { challengePool, difficultyNames } from './mecanica.js';
 import { createMap } from './mapa.js';
 
 const select = id => document.getElementById(id);
@@ -45,10 +45,11 @@ function persist() {
     : 'O armazenamento está indisponível. O progresso fica nesta aba enquanto ela estiver aberta.';
 }
 
-function startRound(level = 'easy', region = '') {
-  const eligible = challengePool(includeIsland || region === 'noronha' ? municipalities : mainland, level, region);
+function startRound(level = 'free', region = '') {
+  const scope = region === 'noronha' ? '' : region;
+  const eligible = challengePool(includeIsland ? municipalities : mainland, level, scope);
   const target = pickPlace(eligible, stats.recent);
-  round = { target: target.id, tries: [], hints: 0, outcome: null, level, region, letterOrder: shuffledLetterPositions(target.name) };
+  round = { target: target.id, tries: [], hints: 0, outcome: null, level, region: scope };
   stats.recent = [...stats.recent.filter(id => id !== target.id), target.id].slice(-24);
   persist();
 }
@@ -57,7 +58,7 @@ const study = createStudy(municipalities);
 function hasRound() { return placesById.has(round?.target); }
 select('resume').hidden = !hasRound();
 const targetPlace = () => placesById.get(round?.target);
-if (hasRound() && !Array.isArray(round.letterOrder)) round.letterOrder = shuffledLetterPositions(targetPlace().name);
+if (hasRound() && round.region === 'noronha') round.region = '';
 const search = select('search');
 const options = select('options');
 select('island').checked = includeIsland;
@@ -177,7 +178,7 @@ function adjacent(place) {
 
 function cluesFor(place) {
   const story = stories[place.id] || {};
-  const neighbor = adjacent(place)[0];
+  const [neighbor, anotherNeighbor] = adjacent(place);
   const profile = municipalProfile(place);
   const near = round.level === 'easy' ? 2 : 4;
   const porte = round.level === 'easy' ? 4 : 2;
@@ -189,7 +190,7 @@ function cluesFor(place) {
     ['Vizinhos', [neighbor ? 'Faz limite com ' + neighbor.name + ' em Pernambuco.' : 'Está no mar, sem fronteira terrestre com município pernambucano.', story.route].filter(Boolean).join(' '), near],
     [story.culture || profile.cultureHint ? 'Cultura e tradições' : 'Economia local', story.culture || profile.cultureHint || profile.hint, 5],
     ['Marcos históricos', story.landmark ?? 'Pista de orientação alternativa. ' + (neighbor ? 'A sede fica a cerca de ' + Math.round(distance(place.point, neighbor.point)) + ' km da sede de ' + neighbor.name + ', em linha reta.' : 'A área está a nordeste da costa pernambucana.'), 5],
-    ['Símbolos e identidade', (story.identity ? story.identity + ' ' : '') + 'O nome começa com “' + place.name[0] + '” e tem ' + place.name.split(/\s+/).length + ' palavra(s).', 6],
+    ['Pista final', (story.identity ? story.identity + ' ' : '') + (anotherNeighbor ? 'Também faz limite com ' + anotherNeighbor.name + '.' : '') + ' O Censo 2022 registrou ' + formatter.format(place.population) + ' habitantes.', 6],
   ];
 }
 
@@ -242,9 +243,6 @@ function render() {
   if (!hasRound()) return;
   const level = round.level ?? 'medium';
   select('round-label').textContent = difficultyNames[level] + ' · ' + (regions[round.region] ?? 'Desafio estadual');
-  const pattern = letterHint(targetPlace().name, level, round.hints, round.letterOrder);
-  select('letters').hidden = !pattern || Boolean(round.outcome);
-  select('letters').textContent = pattern ? 'Nome: ' + pattern : '';
   renderGuesses();
   renderClues();
   renderResult();
@@ -293,7 +291,7 @@ select('next-hint').addEventListener('click', () => {
 select('island').addEventListener('change', event => {
   includeIsland = event.target.checked;
   persist();
-  setMessage('Opção salva para a próxima rodada. O autocompletar continua cobrindo todo Pernambuco.');
+  setMessage('Opção salva para a próxima rodada Livre no desafio estadual. O autocompletar continua cobrindo todo Pernambuco.');
 });
 select('focus').addEventListener('click', event => {
   focused = !focused;
@@ -322,18 +320,26 @@ function showStudy(place) {
   select('challenge').hidden = true;
   select('study').hidden = false;
   if (place) study.open(regionOf(place), place.id);
+  describeDifficulty();
   select(place ? 'study-name' : 'study-title').focus();
 }
 
 const difficulty = select('difficulty');
 function describeDifficulty() {
-  select('difficulty-guide').textContent = {
-    easy: 'Municípios mais populosos de cada região. O formato do nome aparece de início e duas letras são liberadas aos poucos.',
-    medium: 'Municípios grandes e médios. O formato do nome aparece na segunda pista e uma letra na quarta.',
-    hard: 'Todo o território é jogável. A pista de inicial fica para o fim.'
+  const islandSelected = select('study-region').value === 'noronha';
+  const guide = {
+    free: 'Sorteia qualquer município. Fernando de Noronha pode aparecer no desafio estadual se a opção estiver marcada.',
+    easy: 'Sorteia entre os municípios mais populosos de cada mesorregião e antecipa a pista de vizinhança.',
+    medium: 'Sorteia entre os municípios de população intermediária de cada mesorregião.',
+    hard: 'Sorteia entre os municípios menos populosos de cada mesorregião.'
   }[difficulty.value];
+  select('start-region').hidden = islandSelected;
+  select('difficulty-guide').textContent = islandSelected
+    ? 'Fernando de Noronha é um distrito estadual. Você pode estudar sua ficha aqui e jogar o desafio estadual. ' + guide
+    : guide;
 }
 difficulty.addEventListener('change', describeDifficulty);
+select('study-region').addEventListener('change', describeDifficulty);
 describeDifficulty();
 select('start-region').addEventListener('click', () => startChallenge(difficulty.value, select('study-region').value));
 select('start-state').addEventListener('click', () => startChallenge(difficulty.value, ''));

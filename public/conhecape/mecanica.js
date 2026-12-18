@@ -42,8 +42,9 @@ export function boardDiameter(places) {
 }
 
 export function pickPlace(places, recent, random = Math.random) {
-  const eligible = places.filter(place => !recent.includes(place.id));
-  const draw = eligible.length ? eligible : places.filter(place => place.id !== recent.at(-1));
+  const candidates = new Set(places.map(place => place.id));
+  const latestInPool = recent.filter(id => candidates.has(id)).slice(-Math.min(24, Math.max(1, places.length - 1)));
+  const draw = places.filter(place => !latestInPool.includes(place.id));
   const groups = new Map();
   for (const place of draw.length ? draw : places) {
     const key = regionOf(place);
@@ -73,38 +74,25 @@ export function populationBand(n) {
   return '500 mil ou mais';
 }
 
-export const difficultyNames = { easy: 'Fácil', medium: 'Médio', hard: 'Difícil' };
+export const difficultyNames = { free: 'Livre', easy: 'Fácil', medium: 'Médio', hard: 'Difícil' };
 
-export function challengePool(places, level, region) {
+export function challengePool(places, level = 'free', region = '') {
   const groups = new Map();
+  const mainlandRegion = region === 'noronha' ? '' : region;
   for (const place of places) {
+    if (mainlandRegion && regionOf(place) !== mainlandRegion) continue;
+    if (place.district && level !== 'free') continue;
     const key = regionOf(place);
-    if (region && key !== region) continue;
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(place);
   }
   return [...groups.values()].flatMap(group => {
-    const ordered = group.slice().sort((a, b) => b.population - a.population);
-    const fraction = level === 'easy' ? .35 : level === 'medium' ? .65 : 1;
-    return ordered.slice(0, Math.ceil(ordered.length * fraction));
+    if (level === 'free') return group;
+    const ranked = group.slice().sort((a, b) => b.population - a.population || a.id.localeCompare(b.id));
+    const top = Math.ceil(ranked.length / 3);
+    const middle = Math.ceil(ranked.length * 2 / 3);
+    if (level === 'easy') return ranked.slice(0, top);
+    if (level === 'medium') return ranked.slice(top, middle);
+    return ranked.slice(middle);
   });
-}
-
-export function shuffledLetterPositions(name, random = Math.random) {
-  const indices = [...name].flatMap((letter, index) => /\p{L}/u.test(letter) ? [index] : []);
-  for (let i = indices.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [indices[i], indices[j]] = [indices[j], indices[i]];
-  }
-  return indices;
-}
-
-export function letterHint(name, level, hints, order) {
-  if (level === 'hard' || (level === 'medium' && hints < 2)) return '';
-  const reveal = level === 'easy' ? (hints >= 3 ? 2 : Number(hints >= 1)) : Number(hints >= 4);
-  const positions = new Set(order.slice(0, reveal));
-  return [...name].map((letter, index) => {
-    if (!/\p{L}/u.test(letter)) return letter === ' ' ? '   ' : letter;
-    return positions.has(index) ? letter.toLocaleUpperCase('pt-BR') : '_';
-  }).join(' ');
 }

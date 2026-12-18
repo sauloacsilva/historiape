@@ -123,7 +123,6 @@ summary { cursor: pointer; font-weight: 750; }
 .study-card, .result { border-left:4px solid #ac4927; }
 .study-card { padding:16px; background:#faf7ee; border-radius:12px; align-self:start; }
 .study-card h2 { margin-bottom:9px; }
-.letters { background:#f2eee3; padding:10px; border-radius:9px; letter-spacing:.10em; line-height:1.7; white-space:pre-wrap; font-weight:800; overflow-wrap:anywhere; }
 @media(max-width:720px) { .study-grid {grid-template-columns:minmax(0,1fr);} }
 
 .active-clue { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:8px 0 12px; padding:11px; border-left:4px solid #ac4927; border-radius:8px; background:#f6eddc; }

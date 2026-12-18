@@ -13,7 +13,7 @@
   <header class="topbar">
     <div class="shell topbar-inner">
       <a class="back" href="../">← Voltar ao Atlas</a>
-      <label class="option"><input id="island" type="checkbox" checked> Incluir Noronha nos sorteios</label>
+      <label class="option"><input id="island" type="checkbox" checked> Incluir Noronha no modo Livre</label>
     </div>
   </header>
   <main class="shell">
@@ -31,7 +31,7 @@
       <p class="small">Escolha uma mesorregião histórica do IBGE e abra uma ficha pelo mapa ou pela lista.</p>
       <div class="study-controls">
         <label>Mesorregião <select id="study-region"></select></label>
-        <label>Dificuldade <select id="difficulty"><option value="easy">Fácil</option><option value="medium">Médio</option><option value="hard">Difícil</option></select></label>
+        <label>Dificuldade <select id="difficulty"><option value="free">Livre</option><option value="easy">Fácil</option><option value="medium">Médio</option><option value="hard">Difícil</option></select></label>
         <button id="start-region" class="primary">Desafiar nesta região</button>
         <button id="start-state" class="quiet">Desafio estadual</button>
         <button id="resume" class="quiet" hidden>Retomar rodada</button>
@@ -79,7 +79,6 @@
           <div><p class="eyebrow">SEIS TENTATIVAS</p><h2 id="guesses-title">Seu palpite</h2></div>
           <span id="counter" class="count">0 / 6</span>
         </div>
-        <p id="letters" class="letters" aria-live="polite" hidden></p>
         <form id="guess-form" autocomplete="off">
           <label class="sr-only" for="search">Nome do município ou distrito estadual</label>
           <div class="search-row">
