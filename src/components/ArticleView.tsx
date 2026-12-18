@@ -12,6 +12,11 @@ interface ArticleViewProps {
   allArticles: Article[];
 }
 
+function articleImageUrl(src: string) {
+  if (!src.startsWith('/imagens/')) return src;
+  return import.meta.env.BASE_URL + src.slice(1);
+}
+
 export const ArticleView: React.FC<ArticleViewProps> = ({
   article,
   onBack,
@@ -89,11 +94,22 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
       </div>
 
       {article.heroImageUrl && (
-        <img
-          src={article.heroImageUrl}
-          alt={article.heroImageDescription}
-          className="block w-full h-auto max-h-[560px] object-cover"
-        />
+        <figure>
+          <img
+            src={articleImageUrl(article.heroImageUrl)}
+            alt={article.heroImageDescription}
+            className="block w-full h-auto max-h-[560px] object-cover"
+          />
+          {article.heroImageCredit && (
+            <figcaption className="pt-2 text-xs leading-relaxed text-[#5C5549]">
+              {article.heroImageCredit.description}{' '}
+              <a href={article.heroImageCredit.sourceUrl} target="_blank" rel="noreferrer"
+                className="underline underline-offset-2">
+                {article.heroImageCredit.sourceLabel}
+              </a>
+            </figcaption>
+          )}
+        </figure>
       )}
 
       {/* SECTION 1: Contexto Histórico & Relações de Progressividade */}
@@ -116,9 +132,15 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* Antecedentes */}
           <div className="p-5 rounded-2xl bg-[#F3EFE6] border border-[#E2DBD0]">
-            <span className="px-2.5 py-0.5 rounded-md bg-[#E2DBD0] text-[10px] font-black text-[#5C5549] uppercase block mb-2 w-fit">
-              1. Antecedentes (Causas)
-            </span>
+            <h3 className="flex items-center gap-2 mb-3">
+              {article.contextIcons && (
+                <img src={articleImageUrl(article.contextIcons.antecedentes)} alt=""
+                  width={36} height={36} className="shrink-0" />
+              )}
+              <span className="px-2.5 py-0.5 rounded-md bg-[#E2DBD0] text-[10px] font-black text-[#5C5549] uppercase inline-block">
+                1. Antecedentes (Causas)
+              </span>
+            </h3>
             <p className="text-xs text-[#2C3531] leading-relaxed">
               {article.contextoHistorico.antecedentes}
             </p>
@@ -126,9 +148,15 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
 
           {/* Desenvolvimento */}
           <div className="p-5 rounded-2xl bg-[#FEF3C7] border border-[#FCD34D]">
-            <span className="px-2.5 py-0.5 rounded-md bg-[#FCD34D] text-[10px] font-black text-[#92400E] uppercase block mb-2 w-fit">
-              2. O Evento / Período
-            </span>
+            <h3 className="flex items-center gap-2 mb-3">
+              {article.contextIcons && (
+                <img src={articleImageUrl(article.contextIcons.desenvolvimento)} alt=""
+                  width={36} height={36} className="shrink-0" />
+              )}
+              <span className="px-2.5 py-0.5 rounded-md bg-[#FCD34D] text-[10px] font-black text-[#92400E] uppercase inline-block">
+                2. O Evento / Período
+              </span>
+            </h3>
             <p className="text-xs text-[#2C3531] leading-relaxed">
               {article.contextoHistorico.desenvolvimento}
             </p>
@@ -136,9 +164,15 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
 
           {/* Desdobramentos */}
           <div className="p-5 rounded-2xl bg-[#DBEAFE] border border-[#BFDBFE]">
-            <span className="px-2.5 py-0.5 rounded-md bg-[#BFDBFE] text-[10px] font-black text-[#1E40AF] uppercase block mb-2 w-fit">
-              3. Desdobramentos (Impactos)
-            </span>
+            <h3 className="flex items-center gap-2 mb-3">
+              {article.contextIcons && (
+                <img src={articleImageUrl(article.contextIcons.desdobramentos)} alt=""
+                  width={36} height={36} className="shrink-0" />
+              )}
+              <span className="px-2.5 py-0.5 rounded-md bg-[#BFDBFE] text-[10px] font-black text-[#1E40AF] uppercase inline-block">
+                3. Desdobramentos (Impactos)
+              </span>
+            </h3>
             <p className="text-xs text-[#2C3531] leading-relaxed">
               {article.contextoHistorico.desdobramentos}
             </p>

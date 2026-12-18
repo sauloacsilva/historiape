@@ -63,6 +63,13 @@ A galeria passou a ter 102 perfis e 100 fotos. Os testes de dados, a verificaç�
 - [x] Avaliar a documentação disponível sobre créditos e direitos. Documentar as lacunas no relatório.
 - [x] Executar os testes de dados, a verificação de tipos e a compilação para GitHub Pages.
 
+## Lote 8 — Ilustrações dos artigos
+
+- [x] Planejar seis capas e dezoito ícones para o contexto histórico. Registrar conceitos, referências e critérios no [plano de ilustrações](plano-ilustracoes-artigos.md).
+- [x] Produzir e testar o piloto do Brasil Holandês. Comparadas duas capas, com a vista lateral escolhida. Capa, crédito e três ícones conferidos na compilação para o Pages, a 1366 e 390 px de largura.
+- [x] Produzir e revisar cinco capas em aquarela e quinze ícones temáticos, seguindo o piloto e documentando as referências.
+- [x] Integrar as imagens e validar os seis artigos na compilação para o Pages. Capas, legendas e ícones carregaram em 1366 e 390 px de largura.
+
 ## Pendências editoriais
 
 - [ ] Completar a conferência histórica do restante do acervo e verificar, em navegador, os 56 links cujo acesso automático foi inconclusivo.

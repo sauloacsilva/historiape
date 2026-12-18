@@ -10,7 +10,18 @@ export const ARTICLES_DATA: Article[] = [
     dimensions: ['economico', 'social', 'logistico', 'etnico'],
     regionIds: ['rmr', 'zona-da-mata'],
     keywords: ['Capitania Hereditária', 'Açúcar', 'Duarte Coelho', 'Cabo de Santo Agostinho', 'Olinda', 'Igarassu'],
-    heroImageDescription: 'Engenho de açúcar colonial com moenda movida a água e a Casa-Grande de Olinda.',
+    heroImageDescription: 'Engenho colonial de telhado de barro à beira de um riacho, com canavial e vegetação ao redor.',
+    heroImageUrl: '/imagens/ciclo-acucar/capa.webp',
+    heroImageCredit: {
+      description: 'Aquarela gerada por IA. A cartografia colonial orienta a paisagem do litoral pernambucano.',
+      sourceLabel: 'Mapa colonial de Pernambuco e Itamaracá',
+      sourceUrl: 'https://www.atlasofmutualheritage.nl/page/1791/map-of-pernambuco-and-tamarica',
+    },
+    contextIcons: {
+      antecedentes: '/imagens/ciclo-acucar/feitoria.svg',
+      desenvolvimento: '/imagens/ciclo-acucar/carta-selada.svg',
+      desdobramentos: '/imagens/ciclo-acucar/porto.svg',
+    },
 
     contextoHistorico: {
       antecedentes: 'Antes da doação das Capitanias Hereditárias em 1534, o litoral de Pernambuco era habitado por povos Caetés e Tabajaras e explorado por franceses e portugueses através do escambo do pau-brasil (feitorias de Itamaracá de 1516 e Igarassu). O rei D. João III precisava povoar e proteger o território de invasões estrangeiras.',
@@ -85,7 +96,18 @@ export const ARTICLES_DATA: Article[] = [
     dimensions: ['politico', 'cultural', 'logistico', 'etnico', 'economico'],
     regionIds: ['rmr'],
     keywords: ['Maurício de Nassau', 'Kahal Zur Israel', 'Cidade Maurícia', 'Insurreição Pernambucana', 'Ponte Maurício de Nassau'],
-    heroImageDescription: 'Recife no século XVII com suas pontes de madeira, o Palácio Friburgo e navios holandeses ancorados.',
+    heroImageDescription: 'Ilustração de uma ponte de madeira sobre o Capibaribe, com telhados e vegetação ao fundo.',
+    heroImageUrl: '/imagens/brasil-holandes/capa.webp',
+    heroImageCredit: {
+      description: 'Ilustração contemporânea gerada por IA, com referência na cartografia do Recife neerlandês.',
+      sourceLabel: 'Mapa histórico de Mauritsstad e Recife, Atlas Vingboons (1665)',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Recife-Map1665-Ponte.jpg',
+    },
+    contextIcons: {
+      antecedentes: '/imagens/brasil-holandes/veleiro.svg',
+      desenvolvimento: '/imagens/brasil-holandes/ponte.svg',
+      desdobramentos: '/imagens/brasil-holandes/capitulacao.svg',
+    },
 
     contextoHistorico: {
       antecedentes: 'No contexto da União Ibérica (1580-1640), a Espanha proibiu o comércio entre os produtores pernambucanos e a Holanda. Em resposta, a Companhia das Índias Ocidentais (WIC) financiou uma poderosa frota militar para conquistar a capitania produtora de açúcar.',
@@ -154,7 +176,18 @@ export const ARTICLES_DATA: Article[] = [
     dimensions: ['etnico', 'social', 'politico', 'cultural'],
     regionIds: ['zona-da-mata', 'agreste', 'sertao-central-pajeu'],
     keywords: ['Quilombo dos Palmares', 'Zumbi dos Palmares', 'Senzala', 'Maracatu', 'Caetés', 'Xukuru'],
-    heroImageDescription: 'Serra da Barriga e guerreiros do Quilombo dos Palmares defendendo o mocambo.',
+    heroImageDescription: 'Perfil da Serra da Barriga coberto de mata, com camadas de vegetação sob um céu claro.',
+    heroImageUrl: '/imagens/palmares/capa.webp',
+    heroImageCredit: {
+      description: 'Aquarela gerada por IA. A Serra da Barriga remete a Palmares. O artigo também aborda histórias próprias de povos indígenas.',
+      sourceLabel: 'Dossiê da Serra da Barriga, Fundação Cultural Palmares',
+      sourceUrl: 'https://www.gov.br/palmares/pt-br/midias/dossieserradabarriga.pdf',
+    },
+    contextIcons: {
+      antecedentes: '/imagens/palmares/rota-atlantica.svg',
+      desenvolvimento: '/imagens/palmares/serra-e-caminho.svg',
+      desdobramentos: '/imagens/palmares/comunidades.svg',
+    },
 
     contextoHistorico: {
       antecedentes: 'A implantação da monocultura da cana-de-açúcar baseou-se na subjugação violenta dos povos originários (Caetés e Tabajaras) e no tráfico transatlântico de milhões de africanos escravizados (predominantemente dos povos Banto, Nagô e Jeje).',
@@ -222,7 +255,18 @@ export const ARTICLES_DATA: Article[] = [
     dimensions: ['politico', 'social', 'cultural', 'economico'],
     regionIds: ['rmr', 'agreste', 'sertao-central-pajeu'],
     keywords: ['Revolução de 1817', 'Frei Caneca', 'Confederação do Equador', 'Revolução Praieira', 'Manifesto ao Mundo', 'Convenção de Beberibe'],
-    heroImageDescription: 'Bandeira da Revolução de 1817 hasteada no Recife enquanto patriotas proclamam a República.',
+    heroImageDescription: 'Folha de papel envelhecido sobre uma mesa clara de madeira, iluminada de lado.',
+    heroImageUrl: '/imagens/revolucoes-pernambucanas/capa.webp',
+    heroImageCredit: {
+      description: 'Aquarela gerada por IA. A folha representa a circulação de manifestos políticos no século XIX.',
+      sourceLabel: 'Manifesto ao Mundo, Biblioteca Digital do Senado',
+      sourceUrl: 'https://www2.senado.leg.br/bdsf/bitstream/handle/id/81923/Volume2.pdf#page=190',
+    },
+    contextIcons: {
+      antecedentes: '/imagens/revolucoes-pernambucanas/folhetos.svg',
+      desenvolvimento: '/imagens/revolucoes-pernambucanas/prelo.svg',
+      desdobramentos: '/imagens/revolucoes-pernambucanas/arquivo.svg',
+    },
 
     contextoHistorico: {
       antecedentes: 'Durante o século XVIII e início do XIX, as ideias do Iluminismo Europeu e das Revoluções Francesa e Americana circularam ativamente em Pernambuco através de sociedades secretas como o Areópago de Itambé e a Conspiração dos Suassunas (1801). O descontentamento com a transferência da Corte Portuguesa para o Rio de Janeiro em 1808 (com a criação de pesados impostos cobrados no Nordeste para bancar o luxo do Rio) gerou um forte sentimento libertário e de autonomia estadual.',
@@ -291,7 +335,18 @@ export const ARTICLES_DATA: Article[] = [
     dimensions: ['cultural', 'economico', 'social', 'logistico'],
     regionIds: ['sertao-central-pajeu', 'sertao-sao-francisco', 'agreste'],
     keywords: ['Cangaço', 'Lampião', 'Luiz Gonzaga', 'Exu', 'Vaqueiro', 'Pajeú', 'Salgueiro'],
-    heroImageDescription: 'Vaqueiro de couraça no Sertão do Pajeú e Luiz Gonzaga tocando sua sanfona branca.',
+    heroImageDescription: 'Trilha de terra entre cercas e vegetação de caatinga, com um vaqueiro montado ao longe.',
+    heroImageUrl: '/imagens/caminhos-do-sertao/capa.webp',
+    heroImageCredit: {
+      description: 'Aquarela gerada por IA. A trilha evoca os caminhos do gado e a paisagem do Sertão pernambucano.',
+      sourceLabel: 'Vaqueiro do Nordeste Brasileiro, Fundaj',
+      sourceUrl: 'https://pesquisaescolar.fundaj.gov.br/pt-br/artigo/vaqueiro-do-nordeste-brasileiro/',
+    },
+    contextIcons: {
+      antecedentes: '/imagens/caminhos-do-sertao/trilha-do-gado.svg',
+      desenvolvimento: '/imagens/caminhos-do-sertao/gibao.svg',
+      desdobramentos: '/imagens/caminhos-do-sertao/sanfona.svg',
+    },
 
     contextoHistorico: {
       antecedentes: 'A partir do final do século XVII, a Carta Régia de 1701 proibiu a criação de gado a menos de 10 léguas do litoral para proteger os canaviais da Zona da Mata. Isso empurrou a expansão pecuária em direção ao Agreste e Sertão, abrindo as "Estradas do Boi" ao longo dos rios Capibaribe, Pajeú e São Francisco.',
@@ -360,7 +415,18 @@ export const ARTICLES_DATA: Article[] = [
     dimensions: ['cultural', 'logistico', 'economico', 'social'],
     regionIds: ['rmr', 'agreste', 'sertao-sao-francisco'],
     keywords: ['Manguebeat', 'Frevo', 'Maracatu', 'Caruaru', 'Suape'],
-    heroImageDescription: 'Caranguejo com cérebro (símbolo do Manguebeat) com fundo de manguezal e antenas parabólicas.',
+    heroImageDescription: 'Antena parabólica à beira do manguezal, com raízes expostas e o Recife ao longe.',
+    heroImageUrl: '/imagens/manguebeat/capa.webp',
+    heroImageCredit: {
+      description: 'Aquarela gerada por IA. A cena interpreta a imagem da parabólica no mangue, associada ao manifesto do Manguebeat.',
+      sourceLabel: 'Acervo Chico Science, Frei Caneca FM',
+      sourceUrl: 'https://freicanecafm.recife.pe.gov.br/tbt101-goretti-franca-moderniza-o-passado-com-o-acervo-chico-science/',
+    },
+    contextIcons: {
+      antecedentes: '/imagens/manguebeat/alfaia.svg',
+      desenvolvimento: '/imagens/manguebeat/parabolica.svg',
+      desdobramentos: '/imagens/manguebeat/ondas-sonoras.svg',
+    },
 
     contextoHistorico: {
       antecedentes: 'No início dos anos 1990, o Recife enfrentava grave crise socioeconômica, figurando entre as cidades com pior qualidade de vida do mundo segundo a ONU. Porém, a efervescência de manifestações tradicionais (Frevo, Maracatu de Baque Virado, Ciranda de Lia de Itamaracá, Cavalo-Marinho) garantia uma caixa de ressonância cultural única.',

@@ -62,6 +62,12 @@ export interface Article {
   keywords: string[];
   heroImageDescription: string;
   heroImageUrl?: string;
+  heroImageCredit?: { description: string; sourceLabel: string; sourceUrl: string };
+  contextIcons?: {
+    antecedentes: string;
+    desenvolvimento: string;
+    desdobramentos: string;
+  };
   
   // Required Structure
   contextoHistorico: {
