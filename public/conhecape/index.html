@@ -26,6 +26,45 @@
       <div class="coverage"><strong>184 municípios</strong><span>+ Fernando de Noronha, distrito estadual</span></div>
     </div>
 
+    <section id="study" class="panel" aria-labelledby="study-title">
+      <h2 id="study-title" tabindex="-1">Explore Pernambuco</h2>
+      <p class="small">Escolha uma mesorregião histórica do IBGE e abra uma ficha pelo mapa ou pela lista.</p>
+      <div class="study-controls">
+        <label>Mesorregião <select id="study-region"></select></label>
+        <label>Dificuldade <select id="difficulty"><option value="easy">Fácil</option><option value="medium">Médio</option><option value="hard">Difícil</option></select></label>
+        <button id="start-region" class="primary">Desafiar nesta região</button>
+        <button id="start-state" class="quiet">Desafio estadual</button>
+        <button id="resume" class="quiet" hidden>Retomar rodada</button>
+      </div>
+      <p id="difficulty-guide" class="small"></p>
+      <div class="study-grid">
+        <div>
+          <div class="map-frame"><svg id="study-map" role="img" aria-label="Mapa da região. O teclado pode acessar os municípios pela lista."></svg></div>
+          <ul id="study-legend" class="study-legend" aria-label="Legenda do mapa por tema"></ul>
+          <label class="study-marker-toggle"><input type="checkbox" id="study-show-markers" checked> Mostrar símbolos no mapa</label>
+          <label>Buscar na região <input id="study-search" type="search"></label>
+          <ul id="study-list" class="study-list" aria-label="Localidades da região"></ul>
+        </div>
+        <article class="study-card">
+          <p class="eyebrow">FICHA DE ESTUDO</p>
+          <h2 id="study-name" tabindex="-1"></h2>
+          <p id="study-meta" class="small"></p>
+          <p id="study-intro" class="profile-intro"></p><p id="study-geography" class="small"></p>
+          <h3 class="profile-label">Como surgiu</h3><p id="study-dates"></p><p id="study-summary"></p>
+          <h3 class="profile-label">Como as pessoas trabalham</h3><p id="study-economy"></p>
+          <div id="study-life-block" hidden><h3 class="profile-label">O que conhecer</h3><p id="study-life"></p></div>
+          <h3 class="profile-label">Retrato cultural de 2014</h3><p id="study-culture"></p>
+          <p id="study-neighbors" class="small"></p>
+          <div class="debate"><h3>Para debater em sala</h3><p id="study-question"></p></div>
+          <ul id="study-sources" class="source-list"></ul>
+          <details id="study-details" class="profile-details"><summary>Ver datas, números e outras fontes</summary>
+            <p id="study-technical" class="small"></p><div id="study-heritage-block" hidden><h3 class="profile-label">Bens na lista federal de tombamento</h3><ul id="study-heritage" class="source-list"></ul></div><ul id="study-technical-sources" class="source-list"></ul>
+          </details>
+        </article>
+      </div>
+    </section>
+    <div id="challenge" hidden>
+    <div class="study-controls"><button id="back-study" class="quiet">← Explorar mesorregiões</button><strong id="round-label"></strong></div>
     <div class="game">
       <section class="panel territory" aria-labelledby="map-title">
         <div class="panel-top">
@@ -40,6 +79,7 @@
           <div><p class="eyebrow">SEIS TENTATIVAS</p><h2 id="guesses-title">Seu palpite</h2></div>
           <span id="counter" class="count">0 / 6</span>
         </div>
+        <p id="letters" class="letters" aria-live="polite" hidden></p>
         <form id="guess-form" autocomplete="off">
           <label class="sr-only" for="search">Nome do município ou distrito estadual</label>
           <div class="search-row">
@@ -51,6 +91,10 @@
           </div>
           <p id="feedback" class="message" role="status">Escolha um nome da lista ou digite o nome completo.</p>
         </form>
+        <aside class="active-clue" aria-label="Dica da vez">
+          <div><h3 id="active-clue-title">Dica inicial</h3><p id="active-clue-text" aria-live="polite"></p></div>
+          <button class="quiet" id="next-hint" type="button">Próxima dica</button>
+        </aside>
         <div class="table-wrap">
           <table><caption class="sr-only">Resultado dos seis palpites</caption>
             <thead><tr><th>Palpite</th><th>Distância</th><th>Direção</th><th>Proximidade</th></tr></thead>
@@ -63,8 +107,7 @@
 
     <section class="panel clues" aria-labelledby="clues-title">
       <div class="panel-top">
-        <div><p class="eyebrow">PISTAS DA RODADA</p><h2 id="clues-title">O que já sabemos</h2></div>
-        <button class="quiet" id="next-hint" type="button">Próxima dica</button>
+        <div><p class="eyebrow">PISTAS DA RODADA</p><h2 id="clues-title">Histórico de dicas</h2></div>
       </div>
       <p class="small">Cada erro libera uma pista. Em sala, também dá para antecipar pistas sem gastar tentativas.</p>
       <div id="clues" class="clue-grid" aria-live="polite"></div>
@@ -74,12 +117,22 @@
       <p id="outcome" class="eyebrow"></p>
       <h2 id="result-title"></h2>
       <p id="result-meta" class="small"></p>
-      <p id="result-summary"></p>
-      <div class="debate"><h3>Para debater em sala</h3><p id="result-question"></p></div>
-      <ul id="result-sources" class="source-list"></ul>
+          <p id="result-intro" class="profile-intro"></p><p id="result-geography" class="small"></p>
+          <h3 class="profile-label">Como surgiu</h3><p id="result-dates"></p><p id="result-summary"></p>
+          <h3 class="profile-label">Como as pessoas trabalham</h3><p id="result-economy"></p>
+          <div id="result-life-block" hidden><h3 class="profile-label">O que conhecer</h3><p id="result-life"></p></div>
+          <h3 class="profile-label">Retrato cultural de 2014</h3><p id="result-culture"></p>
+
+          <div class="debate"><h3>Para debater em sala</h3><p id="result-question"></p></div>
+          <ul id="result-sources" class="source-list"></ul>
+          <details id="result-details" class="profile-details"><summary>Ver datas, números e outras fontes</summary>
+            <p id="result-technical" class="small"></p><div id="result-heritage-block" hidden><h3 class="profile-label">Bens na lista federal de tombamento</h3><ul id="result-heritage" class="source-list"></ul></div><ul id="result-technical-sources" class="source-list"></ul>
+          </details>
       <button id="new-round" type="button" class="primary">Jogar outra rodada</button>
+      <button id="open-card" class="quiet">Abrir ficha de estudo</button>
     </section>
 
+    </div>
     <section class="panel stats" aria-labelledby="stats-title">
       <h2 id="stats-title">Seu progresso</h2>
       <div class="stat-grid">
@@ -96,11 +149,11 @@
         <p>O sorteio usa as cinco mesorregiões da classificação histórica do IBGE. O interior tem peso maior e as localidades recentes saem temporariamente do sorteio. Fernando de Noronha é sorteado separadamente, como distrito estadual. A opção de inclusão se aplica à próxima rodada.</p>
         <p>A contagem de vizinhos usa segmentos de fronteira compartilhados na malha simplificada de Pernambuco. Vizinhos em outros estados ficam fora da lista. O recorte de Noronha é ampliado separadamente e não compartilha a escala do continente.</p>
         <ul class="source-list">
-          <li><a href="https://servicodados.ibge.gov.br/api/docs/malhas?versao=3">IBGE • API de Malhas</a></li>
-          <li><a href="https://servicodados.ibge.gov.br/api/v1/localidades/estados/26/municipios">IBGE • Localidades de Pernambuco</a></li>
-          <li><a href="https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/localidades/Localidades_do_Brasil/2022/">IBGE • Coordenadas das Localidades do Brasil 2022</a></li>
-          <li><a href="https://sidra.ibge.gov.br/tabela/4714">SIDRA • População residente, Censo 2022</a></li>
-          <li><a href="https://www.ibge.gov.br/geociencias/organizacao-do-territorio/divisao-regional/15778-divisoes-regionais-do-brasil.html">IBGE • Divisões regionais do Brasil</a></li>
+          <li><a target="_blank" rel="noopener noreferrer" href="https://servicodados.ibge.gov.br/api/docs/malhas?versao=3">IBGE • API de Malhas</a></li>
+          <li><a target="_blank" rel="noopener noreferrer" href="https://servicodados.ibge.gov.br/api/v1/localidades/estados/26/municipios">IBGE • Localidades de Pernambuco</a></li>
+          <li><a target="_blank" rel="noopener noreferrer" href="https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/localidades/Localidades_do_Brasil/2022/">IBGE • Coordenadas das Localidades do Brasil 2022</a></li>
+          <li><a target="_blank" rel="noopener noreferrer" href="https://sidra.ibge.gov.br/tabela/4714">SIDRA • População residente, Censo 2022</a></li>
+          <li><a target="_blank" rel="noopener noreferrer" href="https://www.ibge.gov.br/geociencias/organizacao-do-territorio/divisao-regional/15778-divisoes-regionais-do-brasil.html">IBGE • Divisões regionais do Brasil</a></li>
         </ul>
       </details>
     </footer>

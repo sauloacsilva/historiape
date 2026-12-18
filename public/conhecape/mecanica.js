@@ -1,3 +1,5 @@
+import { municipalAliases } from './perfis-editoriais.js';
+
 export const regions = {
   2601: 'Sertão Pernambucano',
   2602: 'São Francisco Pernambucano',
@@ -9,6 +11,7 @@ export const regions = {
 
 export const regionOf = place => place.district ? 'noronha' : String(place.region);
 export const normalize = value => value.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-BR').trim();
+export const placeSearchNames = place => [place.name, ...(municipalAliases[place.id] ?? [])].map(normalize);
 const radians = degrees => degrees * Math.PI / 180;
 const directions = [['N', 'Norte', '↑'], ['NE', 'Nordeste', '↗'], ['L', 'Leste', '→'], ['SE', 'Sudeste', '↘'], ['S', 'Sul', '↓'], ['SO', 'Sudoeste', '↙'], ['O', 'Oeste', '←'], ['NO', 'Noroeste', '↖']];
 
@@ -68,4 +71,40 @@ export function populationBand(n) {
   if (n < 100_000) return 'De 50 mil a menos de 100 mil';
   if (n < 500_000) return 'De 100 mil a menos de 500 mil';
   return '500 mil ou mais';
+}
+
+export const difficultyNames = { easy: 'Fácil', medium: 'Médio', hard: 'Difícil' };
+
+export function challengePool(places, level, region) {
+  const groups = new Map();
+  for (const place of places) {
+    const key = regionOf(place);
+    if (region && key !== region) continue;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(place);
+  }
+  return [...groups.values()].flatMap(group => {
+    const ordered = group.slice().sort((a, b) => b.population - a.population);
+    const fraction = level === 'easy' ? .35 : level === 'medium' ? .65 : 1;
+    return ordered.slice(0, Math.ceil(ordered.length * fraction));
+  });
+}
+
+export function shuffledLetterPositions(name, random = Math.random) {
+  const indices = [...name].flatMap((letter, index) => /\p{L}/u.test(letter) ? [index] : []);
+  for (let i = indices.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [indices[i], indices[j]] = [indices[j], indices[i]];
+  }
+  return indices;
+}
+
+export function letterHint(name, level, hints, order) {
+  if (level === 'hard' || (level === 'medium' && hints < 2)) return '';
+  const reveal = level === 'easy' ? (hints >= 3 ? 2 : Number(hints >= 1)) : Number(hints >= 4);
+  const positions = new Set(order.slice(0, reveal));
+  return [...name].map((letter, index) => {
+    if (!/\p{L}/u.test(letter)) return letter === ' ' ? '   ' : letter;
+    return positions.has(index) ? letter.toLocaleUpperCase('pt-BR') : '_';
+  }).join(' ');
 }

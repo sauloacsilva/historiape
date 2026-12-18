@@ -55,7 +55,7 @@ export function createMap(canvas, places, getState) {
     if (!context) return;
     const {target, focused} = getState();
     const {width, height} = canvas.getBoundingClientRect();
-    if (!width || !height) return;
+    if (!target || !width || !height) return;
     const ratio = Math.min(devicePixelRatio || 1, 2);
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);

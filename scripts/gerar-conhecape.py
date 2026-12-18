@@ -54,7 +54,7 @@ for place in sorted(places, key=lambda p: p['id']):
     output.append(dict(
         id=code, name=place['nome'], district=district,
         region=place['microrregiao']['mesorregiao']['id'],
-        immediate=place['regiao-imediata']['nome'],
+        immediate=place['regiao-imediata']['nome'].replace(' ¿ ', ' – '),
         point=coordinates[code], population=population[code],
         neighbors=sorted(neighbors[code]), polygons=polygons[code],
     ))

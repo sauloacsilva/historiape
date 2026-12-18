@@ -1,11 +1,14 @@
 import { municipalities } from './municipios.js';
-import { regionalStories, stories } from './historias.js';
-import { boardDiameter, distance, feedback, normalize, pickPlace, populationBand, regionOf, regions } from './mecanica.js';
+import { stories } from './historias.js';
+import { municipalProfile, renderMunicipalProfile } from './perfil.js';
+import { boardDiameter, distance, feedback, normalize, placeSearchNames, pickPlace, populationBand, regionOf, regions } from './mecanica.js';
+import { createStudy } from './estudo.js';
+import { challengePool, difficultyNames, letterHint, shuffledLetterPositions } from './mecanica.js';
 import { createMap } from './mapa.js';
 
 const select = id => document.getElementById(id);
 const placesById = new Map(municipalities.map(place => [place.id, place]));
-const searchIndex = municipalities.map(place => ({ place, name: normalize(place.name) }))
+const searchIndex = municipalities.map(place => ({ place, names: placeSearchNames(place) }))
   .sort((a, b) => a.place.name.localeCompare(b.place.name, 'pt-BR'));
 const formatter = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
 const STORAGE = 'conhecape:v1';
@@ -42,16 +45,19 @@ function persist() {
     : 'O armazenamento está indisponível. O progresso fica nesta aba enquanto ela estiver aberta.';
 }
 
-function startRound() {
-  const eligible = includeIsland ? municipalities : mainland;
+function startRound(level = 'easy', region = '') {
+  const eligible = challengePool(includeIsland || region === 'noronha' ? municipalities : mainland, level, region);
   const target = pickPlace(eligible, stats.recent);
-  round = { target: target.id, tries: [], hints: 0, outcome: null };
+  round = { target: target.id, tries: [], hints: 0, outcome: null, level, region, letterOrder: shuffledLetterPositions(target.name) };
   stats.recent = [...stats.recent.filter(id => id !== target.id), target.id].slice(-24);
   persist();
 }
 
-if (!placesById.has(round?.target)) startRound();
-const targetPlace = () => placesById.get(round.target);
+const study = createStudy(municipalities);
+function hasRound() { return placesById.has(round?.target); }
+select('resume').hidden = !hasRound();
+const targetPlace = () => placesById.get(round?.target);
+if (hasRound() && !Array.isArray(round.letterOrder)) round.letterOrder = shuffledLetterPositions(targetPlace().name);
 const search = select('search');
 const options = select('options');
 select('island').checked = includeIsland;
@@ -71,8 +77,8 @@ function hideOptions() {
 function showOptions() {
   const query = normalize(search.value);
   if (!query) return hideOptions();
-  const available = searchIndex.filter(({place, name}) => name.includes(query) && !round.tries.includes(place.id));
-  suggestions = available.sort((a, b) => Number(b.name.startsWith(query)) - Number(a.name.startsWith(query)))
+  const available = searchIndex.filter(({place, names}) => names.some(name => name.includes(query)) && !round.tries.includes(place.id));
+  suggestions = available.sort((a, b) => Number(b.names.some(name => name.startsWith(query))) - Number(a.names.some(name => name.startsWith(query))))
     .slice(0, 8).map(item => item.place);
   activeSuggestion = -1;
   options.replaceChildren();
@@ -172,13 +178,16 @@ function adjacent(place) {
 function cluesFor(place) {
   const story = stories[place.id] || {};
   const neighbor = adjacent(place)[0];
+  const profile = municipalProfile(place);
+  const near = round.level === 'easy' ? 2 : 4;
+  const porte = round.level === 'easy' ? 4 : 2;
   return [
     ['Território', 'Observe a forma do território destacado. Você pode aproximar o mapa.', 0],
     ['Rota e orientação', [place.district ? 'Área insular do estado.' : 'Mesorregião histórica: ' + regions[place.region] + '.', orientation(place)].join(' '), 1],
-    ['População e porte', populationBand(place.population) + ' habitantes no Censo 2022.', 2],
-    ['Origem e fundação', story.period ?? 'Pista geográfica alternativa. A sede fica perto de ' + formatter.format(Math.abs(place.point[0])) + '° de longitude oeste.', 3],
-    ['Vizinhos', [neighbor ? 'Faz limite com ' + neighbor.name + ' em Pernambuco.' : 'Está no mar, sem fronteira terrestre com município pernambucano.', story.route].filter(Boolean).join(' '), 4],
-    ['Cultura e tradições', story.culture ?? 'Pista geográfica alternativa. ' + (place.district ? 'O território é insular.' : 'Tem ' + place.neighbors.length + ' vizinho(s) na malha pernambucana do jogo.'), 5],
+    ['População e porte', populationBand(place.population) + ' habitantes no Censo 2022.', porte],
+    ['Origem e fundação', story.period ?? 'Um dos marcos da formação administrativa ocorreu em ' + profile.year + '.', 3],
+    ['Vizinhos', [neighbor ? 'Faz limite com ' + neighbor.name + ' em Pernambuco.' : 'Está no mar, sem fronteira terrestre com município pernambucano.', story.route].filter(Boolean).join(' '), near],
+    [story.culture || profile.cultureHint ? 'Cultura e tradições' : 'Economia local', story.culture || profile.cultureHint || profile.hint, 5],
     ['Marcos históricos', story.landmark ?? 'Pista de orientação alternativa. ' + (neighbor ? 'A sede fica a cerca de ' + Math.round(distance(place.point, neighbor.point)) + ' km da sede de ' + neighbor.name + ', em linha reta.' : 'A área está a nordeste da costa pernambucana.'), 5],
     ['Símbolos e identidade', (story.identity ? story.identity + ' ' : '') + 'O nome começa com “' + place.name[0] + '” e tem ' + place.name.split(/\s+/).length + ' palavra(s).', 6],
   ];
@@ -187,14 +196,17 @@ function cluesFor(place) {
 function renderClues() {
   const clues = select('clues');
   clues.replaceChildren();
-  for (const [title, text, stage] of cluesFor(targetPlace())) {
-    const visible = stage <= round.hints || Boolean(round.outcome);
+  const revealed = cluesFor(targetPlace()).filter(([, , stage]) => stage <= round.hints || Boolean(round.outcome)).reverse();
+  const latest = revealed.filter(([, , stage]) => stage === revealed[0][2]);
+  select('active-clue-title').textContent = latest.map(([title]) => title).join(' e ');
+  select('active-clue-text').textContent = latest.map(([, text]) => text).join(' ');
+  for (const [title, text] of revealed) {
     const card = document.createElement('div');
-    card.className = visible ? 'clue' : 'clue locked';
+    card.className = 'clue';
     const heading = document.createElement('h3');
     heading.textContent = title;
     const content = document.createElement('p');
-    content.textContent = visible ? text : 'Pista ' + stage + ' · aguardando';
+    content.textContent = text;
     card.append(heading, content);
     clues.append(card);
   }
@@ -218,34 +230,23 @@ function renderResult() {
   select('guess-button').disabled = Boolean(round.outcome);
   if (!round.outcome) return;
   const place = targetPlace();
-  const story = stories[place.id];
-  const regional = regionalStories[place.region];
+  const profile = municipalProfile(place);
   select('outcome').textContent = round.outcome === 'won' ? 'VOCÊ ACERTOU' : 'FIM DAS TENTATIVAS';
   select('result-title').textContent = place.name;
   select('result-meta').textContent = regions[regionOf(place)] + ' · ' + formatter.format(place.population) + ' habitantes (Censo 2022)';
-  select('result-summary').textContent = story?.summary ??
-    place.name + ' integra a região geográfica imediata de ' + place.immediate + '. Contexto histórico regional: ' + regional[0];
-  select('result-question').textContent = story?.question ??
-    'Qual pista foi mais útil? Use o mapa e compare a localização deste município com a de um vizinho. Que fonte você buscaria para conhecer sua formação histórica?';
-  const sources = select('result-sources');
-  sources.replaceChildren();
-  const profileSlug = normalize(place.name).replace(/[^a-z0-9]+/g, '-');
-  for (const [label, url] of story?.sources ?? [['IBGE • Perfil do município', 'https://www.ibge.gov.br/cidades-e-estados/pe/' + profileSlug + '.html'], [regional[1], regional[2]]]) {
-    const item = document.createElement('li');
-    const link = document.createElement('a');
-    link.href = url;
-    link.textContent = label;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    item.append(link);
-    sources.append(item);
-  }
+  renderMunicipalProfile('result', profile);
 }
 
 function render() {
+  renderStats();
+  if (!hasRound()) return;
+  const level = round.level ?? 'medium';
+  select('round-label').textContent = difficultyNames[level] + ' · ' + (regions[round.region] ?? 'Desafio estadual');
+  const pattern = letterHint(targetPlace().name, level, round.hints, round.letterOrder);
+  select('letters').hidden = !pattern || Boolean(round.outcome);
+  select('letters').textContent = pattern ? 'Nome: ' + pattern : '';
   renderGuesses();
   renderClues();
-  renderStats();
   renderResult();
   draw();
 }
@@ -253,7 +254,7 @@ function render() {
 select('guess-form').addEventListener('submit', event => {
   event.preventDefault();
   if (round.outcome) return;
-  const guess = searchIndex.find(item => item.name === normalize(search.value))?.place;
+  const guess = searchIndex.find(item => item.names.includes(normalize(search.value)))?.place;
   if (!guess) return setMessage('Escolha um nome válido nas sugestões.');
   if (round.tries.includes(guess.id)) return setMessage('Você já tentou esse lugar. O palpite não foi contado.');
   round.tries.push(guess.id);
@@ -287,7 +288,7 @@ select('next-hint').addEventListener('click', () => {
   if (round.outcome || round.hints >= MAX_HINTS) return;
   round.hints++;
   persist();
-  renderClues();
+  render();
 });
 select('island').addEventListener('change', event => {
   includeIsland = event.target.checked;
@@ -300,15 +301,45 @@ select('focus').addEventListener('click', event => {
   event.target.textContent = focused ? 'Ver todo o estado' : 'Aproximar alvo';
   draw();
 });
-select('new-round').addEventListener('click', () => {
-  startRound();
+function showChallenge() {
+  select('study').hidden = true;
+  select('challenge').hidden = false;
   focused = false;
   select('focus').setAttribute('aria-pressed', 'false');
   select('focus').textContent = 'Aproximar alvo';
-  setMessage('Nova rodada. Escolha um nome para começar.');
+  setMessage('Escolha um nome para jogar.');
   render();
-  search.focus();
-});
+  if (!round.outcome) search.focus();
+}
 
+function startChallenge(level, region) {
+  startRound(level, region);
+  select('resume').hidden = false;
+  showChallenge();
+}
+
+function showStudy(place) {
+  select('challenge').hidden = true;
+  select('study').hidden = false;
+  if (place) study.open(regionOf(place), place.id);
+  select(place ? 'study-name' : 'study-title').focus();
+}
+
+const difficulty = select('difficulty');
+function describeDifficulty() {
+  select('difficulty-guide').textContent = {
+    easy: 'Municípios mais populosos de cada região. O formato do nome aparece de início e duas letras são liberadas aos poucos.',
+    medium: 'Municípios grandes e médios. O formato do nome aparece na segunda pista e uma letra na quarta.',
+    hard: 'Todo o território é jogável. A pista de inicial fica para o fim.'
+  }[difficulty.value];
+}
+difficulty.addEventListener('change', describeDifficulty);
+describeDifficulty();
+select('start-region').addEventListener('click', () => startChallenge(difficulty.value, select('study-region').value));
+select('start-state').addEventListener('click', () => startChallenge(difficulty.value, ''));
+select('resume').addEventListener('click', showChallenge);
+select('back-study').addEventListener('click', () => showStudy());
+select('open-card').addEventListener('click', () => showStudy(targetPlace()));
+select('new-round').addEventListener('click', () => startChallenge(round.level ?? 'medium', round.region ?? ''));
 persist();
 render();

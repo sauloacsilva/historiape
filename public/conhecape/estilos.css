@@ -108,3 +108,34 @@ summary { cursor: pointer; font-weight: 750; }
   .back, .option { font-size: .75rem; }
   .primary, .quiet { padding-inline: 7px; font-size: .76rem; }
 }
+
+.study-controls { display:flex; flex-wrap:wrap; align-items:end; gap:9px; margin-block:12px; }
+.study-controls label { display:grid; gap:4px; font-size:.85rem; font-weight:700; }
+.study-controls select, #study-search { min-height:42px; max-width:100%; border:1px solid #a8b1a3; border-radius:9px; padding:8px; background:white; color:var(--ink); font:inherit; }
+.study-grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:16px; }
+#study-map { display:block; width:100%; aspect-ratio:2/1; }
+#study-map path { fill:#cad9c5; stroke:#668473; stroke-width:1; cursor:pointer; }
+#study-map path:hover, #study-map path.selected { fill:#ac4927; }
+#study-map text { font:bold 13px system-ui; fill:#243a30; pointer-events:none; paint-order:stroke; stroke:white; stroke-width:3px; }
+.study-list { list-style:none; padding:0; max-height:180px; overflow:auto; margin:8px 0 0; }
+.study-list button { width:100%; text-align:left; min-height:38px; border:0; border-bottom:1px solid var(--border); background:none; color:var(--ink); }
+.study-list button:hover, .study-list button[aria-pressed=true] { background:#e5eddf; }
+.study-card, .result { border-left:4px solid #ac4927; }
+.study-card { padding:16px; background:#faf7ee; border-radius:12px; align-self:start; }
+.study-card h2 { margin-bottom:9px; }
+.letters { background:#f2eee3; padding:10px; border-radius:9px; letter-spacing:.10em; line-height:1.7; white-space:pre-wrap; font-weight:800; overflow-wrap:anywhere; }
+@media(max-width:720px) { .study-grid {grid-template-columns:minmax(0,1fr);} }
+
+.active-clue { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:8px 0 12px; padding:11px; border-left:4px solid #ac4927; border-radius:8px; background:#f6eddc; }
+.active-clue h3 { margin:0 0 3px; font-size:.88rem; }
+.active-clue p { margin:0; font-size:.82rem; line-height:1.45; }
+.active-clue button { flex-shrink:0; }
+@media(max-width:410px) { .active-clue { flex-wrap:wrap; } }
+.profile-label { font-size:.84rem; margin:12px 0 4px; color:var(--green-dark); }
+.profile-intro { font-weight:650; line-height:1.45; }
+.profile-details { border-top:1px solid var(--border); padding-top:10px; margin-top:10px; font-size:.82rem; color:var(--muted); }
+
+.study-legend { display:flex; gap:5px 13px; flex-wrap:wrap; list-style:none; padding:0; margin:9px 0 5px; font-size:.76rem; color:var(--muted); }
+.study-legend span, .study-symbol { font-weight:850; margin-right:3px; }
+.study-marker-toggle { display:block; margin:7px 0 12px; font-size:.8rem; color:var(--muted); }
+.study-symbol { display:inline-block; width:16px; }

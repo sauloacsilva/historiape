@@ -1,7 +1,13 @@
+import { markerFor, markerThemes } from '../public/conhecape/marcadores.js';
+import { editorialProfiles } from '../public/conhecape/perfis-editoriais.js';
+import { cultureSurvey } from '../public/conhecape/cultura-munic.js';
+import { heritage } from '../public/conhecape/patrimonio.js';
+import { municipalProfile } from '../public/conhecape/perfil.js';
+import { profiles } from '../public/conhecape/fichas-municipais.js';
 import assert from 'node:assert/strict';
 import { municipalities } from '../public/conhecape/municipios.js';
 import { stories } from '../public/conhecape/historias.js';
-import { boardDiameter, distance, feedback, normalize, pickPlace, regionOf } from '../public/conhecape/mecanica.js';
+import { boardDiameter, challengePool, letterHint, distance, feedback, normalize, pickPlace, placeSearchNames, shuffledLetterPositions, regionOf } from '../public/conhecape/mecanica.js';
 
 assert.equal(municipalities.length, 185);
 assert.equal(municipalities.filter(place => place.district).length, 1);
@@ -10,6 +16,9 @@ assert.equal(byId.size, municipalities.length);
 for (const place of municipalities) {
   assert(place.point[0] >= -42 && place.point[0] <= -32 && place.point[1] >= -10 && place.point[1] <= -3);
   assert(place.population > 0 && place.polygons.length);
+  assert(!/[¿�]/u.test(place.name + place.immediate + JSON.stringify(profiles[place.id])));
+  assert(profiles[place.id].dates.length && profiles[place.id].economy.length === 4);
+  assert(Math.abs(profiles[place.id].economy.reduce((total, [, share]) => total + share, 0) - 100) < .3);
   assert(place.neighbors.length || place.district);
   for (const id of place.neighbors) assert(byId.get(id).neighbors.includes(place.id));
 }
@@ -42,4 +51,48 @@ for (let index = 0; index < 2500; index++) {
 }
 assert.equal(counts.size, 5);
 for (const [region, count] of counts) assert(count > 300 && count < 750, region + ': ' + count);
-console.log('ConheçaPE: 185 localidades, fronteiras simétricas, 12 fichas e sorteio balanceado.');
+
+
+const agresteEasy = challengePool(municipalities, 'easy', '2603');
+assert.equal(agresteEasy.length, 25);
+assert(agresteEasy.every(place => place.region === 2603));
+assert.equal(challengePool(municipalities, 'hard').length, 185);
+assert.equal(letterHint('São Bento', 'medium', 1, []), '');
+const chosen = shuffledLetterPositions('São Bento', () => 0);
+assert.equal(new Set(chosen).size, 8);
+assert(!chosen.includes(3));
+assert(!letterHint('São Bento', 'easy', 3, chosen).startsWith('S'));
+assert.equal(letterHint('São Bento', 'easy', 3, chosen), letterHint('São Bento', 'easy', 3, chosen));
+assert.equal(letterHint('São Bento', 'hard', 6), '');
+const spaced = letterHint('São Bento', 'easy', 1, chosen);
+assert(!spaced.includes('/') && spaced.includes('   '));
+
+for (const place of municipalities) {
+  const profile = municipalProfile(place);
+  assert(profile.intro && profile.dates && profile.history && profile.economy);
+  assert(!profile.economy.includes('%') && profile.technical.includes('%'));
+  assert(profile.sources.length <= 3 && profile.technicalSources.length >= 3);
+}
+const saoCaitano = byId.get('2613107');
+assert(placeSearchNames(saoCaitano).includes('sao caetano'));
+assert.match(municipalProfile(saoCaitano).dates, /1838.*1928.*1929/);
+assert.match(municipalProfile(saoCaitano).geography, /Maniçoba.*Tapiraim/);
+assert.match(municipalProfile(saoCaitano).localLife, /Pedra do Cachorro/);
+
+assert.equal(Object.keys(cultureSurvey).length, 185);
+assert.equal(Object.keys(heritage).length, 15);
+assert.equal(Object.values(heritage).flat().length, 87);
+for (const place of municipalities) {
+  const record = cultureSurvey[place.id];
+  assert(Object.values(record).some(items => items.length));
+  assert(municipalProfile(place).cultureSnapshot);
+  assert(Object.hasOwn(markerThemes, markerFor(place)));
+  assert.equal(profiles[place.id].herds.length > 0, true);
+}
+assert.equal(Object.values(profiles).filter(profile => profile.permanentCrops.length > 0).length, 146);
+assert.deepEqual(profiles['2602803'].dates.map(([,year]) => year), [1854,1855,1871,1893]);
+assert.match(municipalProfile(saoCaitano).localLife, /Fundação Música e Vida/);
+assert(municipalProfile(byId.get('2609600')).heritage.length > 1);
+
+const namedProfiles = new Set([...Object.keys(editorialProfiles), ...Object.keys(stories)]);
+console.log('ConheçaPE: 185 fichas, ' + namedProfiles.size + ' perfis com texto temático, 87 bens tombados e sorteio validado.');

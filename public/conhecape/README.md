@@ -2,6 +2,12 @@
 
 Jogo do Atlas para estudantes de 11 a 15 anos, em HTML, CSS e JavaScript puro. O jogo tem interface e materiais próprios. Abra **ConheçaPE** no cabeçalho do Atlas. O endereço local é `/conhecape/index.html` e a versão compilada para o GitHub Pages usa `/historiape/conhecape/index.html`. O caminho inclui o arquivo HTML para o servidor de desenvolvimento do Atlas servir a página estática do jogo.
 
+## Exploração e dificuldade
+
+A tela inicial traz mapas em SVG das cinco mesorregiões históricas e do distrito estadual. Cada localidade tem um marcador temático no mapa e na lista. São usados temas pesquisados individualmente quando disponíveis e indicadores de patrimônio, economia, cultura ou formação territorial para os demais. A legenda explica os temas e a opção Mostrar símbolos no mapa deixa livre a visualização dos limites. A ficha abre pelo mapa ou pela lista e também aparece como opção depois da rodada. O desafio estadual mantém os pesos regionais. O desafio por região usa somente a área selecionada.
+
+O nível Fácil usa os 35% mais populosos de cada região, com letras nas pistas 1 e 3. O Médio usa os 65% mais populosos, mostra o formato do nome na pista 2 e uma letra na pista 4. O Difícil inclui todas as localidades e mantém a inicial na pista forte final. As porcentagens são arredondadas para cima por região e calculadas usando o Censo de 2022.
+
 ## Como usar em sala
 
 A tela apresenta a silhueta estadual com um território destacado. O estudante busca um nome com ou sem acentos e faz até seis palpites. A seta indica para onde ir a partir do palpite. Incentive a turma a explicar por que muda o palpite com base na distância, na orientação e na posição do território. **Próxima dica** abre uma pista sem usar uma tentativa. O quadro final inclui uma pergunta para debate e links de consulta.
@@ -9,8 +15,8 @@ A tela apresenta a silhueta estadual com um território destacado. O estudante b
 - **Cobertura** — 184 municípios e Fernando de Noronha, distrito estadual. Noronha pode ser excluído de novos sorteios, mas continua disponível no autocompletar. O encaixe insular usa escala independente para preservar a leitura do continente.
 - **Sorteio** — primeiro seleciona uma região histórica e depois um município dessa região. Pesos iniciais de 1,30 no Sertão, 1,25 no São Francisco, 1,20 no Agreste, 1 na Mata, 0,85 na Metropolitana do Recife e 0,45 para Noronha. A frequência regional nas seis rodadas anteriores reduz o peso. Os últimos 24 alvos ficam fora do sorteio enquanto há alternativas.
 - **Feedback** — distância geodésica aproximada pela fórmula de Haversine entre as coordenadas das sedes. O rumo inicial é agrupado em oito direções. A proximidade é linear, de 100% no alvo a 0% na maior distância entre as 185 localidades da base, com teto de 99% para qualquer palpite incorreto. As distâncias não representam tempos de viagem.
-- **Pistas** — Território começa aberto. Os erros liberam Rota e Orientação, População e Porte, Origem e Fundação, Vizinhos, Cultura e Tradições junto a Marcos Históricos, e por fim Símbolos e Identidade. O feedback da tabela aparece desde o primeiro palpite. Os símbolos são textuais onde há fonte, e a pista forte de inicial funciona em todo o acervo.
-- **Fichas** — 12 localidades com textos editoriais e referências, distribuídas pelas cinco mesorregiões e pelo distrito. Para as demais, o jogo usa pistas territoriais, vizinhos e população, e o quadro final traz um contexto histórico regional identificado e aponta para o perfil do IBGE. As pistas de origem, cultura e símbolos sem ficha não atribuem tradições ou datas ao município. A distinção entre história e geografia está indicada nas pistas alternativas.
+- **Pistas** — A mais recente aparece abaixo da busca, com as anteriores no histórico. No Fácil, um vizinho aparece na segunda pista. Os outros níveis mantêm essa pista para o quarto estágio. A origem, a economia e os marcos municipais ajudam a variar as pistas quando faltam fichas culturais. A posição das letras é sorteada no início de cada rodada e preservada ao recarregar.
+- **Fichas** — Todas as 185 localidades têm dados próprios de formação e economia. Os anos preservam o tipo de registro da fonte, como fundação, criação, emancipação ou instalação. O texto histórico resume a trajetória administrativa e inclui marcos e relatos locais quando identificados. O acervo cultural escrito para o jogo continua concentrado nas localidades já pesquisadas em profundidade.
 - **Progresso** — a partida, o histórico de alvos e as estatísticas ficam no `localStorage` do navegador. Novas regiões são descobertas quando há acerto. Noronha aparece separadamente, fora do total de cinco mesorregiões. A taxa considera todas as rodadas concluídas.
 
 ## Fontes e atualização da base
@@ -31,3 +37,21 @@ Para regenerar a base, obtenha os arquivos acima, incluindo o [JSON da populaç�
 python3 scripts/gerar-conhecape.py municipios.json malha.geojson populacao.json Localidades_UFs_gpkg.zip
 npm test
 ```
+
+### Fichas históricas e econômicas
+
+As 185 fichas usam os perfis individuais do [Portal de Municípios da Condepe/Fidem](https://cf.pe.gov.br/municipios). A economia compara o valor adicionado dos quatro setores em 2021, [SIDRA 5938](https://sidra.ibge.gov.br/tabela/5938). Em 180 localidades, há exemplos das lavouras temporárias de maior valor registrado em 2023, [SIDRA 1612](https://sidra.ibge.gov.br/tabela/1612). Esses exemplos não medem o emprego nem abrangem as lavouras permanentes e a pecuária.
+
+Para reproduzir a extração, salve os perfis HTML em UTF-8 numa pasta, com o nome de cada arquivo igual ao identificador do perfil na URL. Baixe os JSONs [PIB de 2021](https://apisidra.ibge.gov.br/values/t/5938/n6/in%20n3%2026/v/all/p/2021) e [lavouras temporárias de 2023](https://apisidra.ibge.gov.br/values/t/1612/n6/in%20n3%2026/v/215/p/2023/c81/all). Baixe também o [JSON de distritos do IBGE](https://servicodados.ibge.gov.br/api/v1/localidades/estados/26/distritos). Baixe também as [lavouras permanentes](https://apisidra.ibge.gov.br/values/t/1613/n6/in%20n3%2026/v/215/p/2023/c82/all) e os [rebanhos](https://apisidra.ibge.gov.br/values/t/3939/n6/in%20n3%2026/v/105/p/2023/c79/all). Com Beautiful Soup 4 disponível, execute `python3 scripts/gerar-fichas-conhecape.py perfis pib.json lavouras.json distritos.json permanentes.json rebanhos.json`.
+
+### Fichas para estudantes
+
+A ficha abre com um resumo, os dados do lugar, a história e uma explicação breve da economia. O bloco **O que conhecer** aparece quando o Atlas tem fatos culturais ou lugares com referências. Até três links ficam na leitura principal. Os percentuais e as fontes estatísticas aparecem em **Ver datas, números e outras fontes**. As fichas incluem área territorial registrada no portal da Condepe/Fidem e a lista de distritos do IBGE, quando existem além da sede.
+
+A busca aceita São Caitano e São Caetano, com ou sem acentos, tanto no estudo quanto nos palpites. Consulte o [relatório de pendências](../../relatorio-pendencias-fichas-conhecape.md) para saber quais temas ainda precisam de verificação individual.
+
+### Cultura e patrimônio
+
+O **Retrato cultural de 2014** apresenta as respostas positivas do suplemento de cultura da MUNIC para artesanato, grupos e equipamentos. Os dados descrevem o ano do levantamento. A ausência de um item na seleção não indica que ele nunca existiu. Regere `cultura-munic.js` com `python3 scripts/gerar-cultura-conhecape.py base_cultura_MUNIC_ods_2014.zip`. [Arquivo original do IBGE](https://ftp.ibge.gov.br/Perfil_Municipios/Cultura_2014/)
+
+O quadro de tombamento usa a lista federal do Iphan de maio de 2026. A extração inclui os registros classificados como **TOMBADO** que puderam ser associados a uma localidade de Pernambuco. A listagem não indica horário nem autorização de visita. Regere `patrimonio.js` com `python3 scripts/gerar-patrimonio-conhecape.py 2026_05_IPHAN_T.xlsx`. [Planilha oficial do Iphan](https://www.gov.br/iphan/pt-br/patrimonio-cultural/patrimonio-material/bens-tombados/2026_05_iphan_t.xlsx)

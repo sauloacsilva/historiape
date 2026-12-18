@@ -80,6 +80,41 @@ A galeria passou a ter 102 perfis e 100 fotos. Os testes de dados, a verificaç�
 
 - [x] Corrigir o acesso local no Vite. Os links do cabeçalho apontam para `conhecape/index.html` para abrir a página estática do jogo.
 
+## Lote 10 — Exploração no ConheçaPE
+
+- [x] Integrar os mapas SVG, a busca regional e as fichas de estudo.
+- [x] Adicionar ícones temáticos piloto para Caruaru, Garanhuns e Bezerros.
+- [x] Conectar desafios estaduais e regionais, com três níveis e revelação gradual de letras.
+- [x] Ampliar os marcadores temáticos às cinco mesorregiões e a Fernando de Noronha.
+- [ ] Testar com turmas e desenvolver o passaporte de exploração.
+
+## Lote 11 — Dicas e fichas municipais do ConheçaPE
+
+- [x] Destacar a dica da vez na área de palpite. Aproximar a pista de vizinhança no Fácil.
+- [x] Sortear e salvar as posições das letras reveladas em cada rodada.
+- [x] Cruzar os 185 perfis da Condepe/Fidem com os indicadores municipais do SIDRA. Mostrar os marcos de formação, a trajetória local, os setores da economia e os exemplos de lavouras temporárias disponíveis.
+- [x] Corrigir o separador corrompido em 18 registros do IBGE. Testar as fichas e a retomada da rodada em computador e celular.
+
+## Lote 12 — Fichas em linguagem escolar
+
+- [x] Simplificar a leitura das 185 fichas e mover estatísticas detalhadas para uma seção expansível.
+- [x] Conferir São Caitano como modelo e ampliar o conteúdo temático de dez localidades com fontes institucionais.
+- [x] Testar a busca pelas duas grafias e a ficha no computador e no celular.
+- [ ] Avançar na pesquisa individual indicada no [relatório de pendências](relatorio-pendencias-fichas-conhecape.md).
+
+## Lote 13 — Complementos culturais e econômicos
+
+- [x] Cruzar o suplemento municipal de cultura do IBGE com as 185 fichas. Identificar 2014 na tela e montar uma planilha por localidade.
+- [x] Importar 87 bens tombados com vínculo identificado na planilha oficial do Iphan. Ampliar as referências temáticas e os dados de lavouras permanentes e rebanhos.
+- [x] Confirmar as referências sobre o Museu Histórico e a Fundação Música e Vida de São Caetano. Conferir a divergência de datas de Buíque nas fontes municipais e do IBGE.
+- [x] Preparar roteiro de teste em sala no [relatório de pendências](relatorio-pendencias-fichas-conhecape.md).
+- [ ] Aplicar o roteiro com estudantes e aprofundar as fichas sem texto temático individual.
+
+## Lote 14 — Mapas regionais e navegação
+
+- [x] Aplicar marcadores temáticos e legenda a todas as 185 localidades.
+- [x] Abrir as referências externas em nova aba e separar as palavras da dica por espaços.
+
 ## Pendências editoriais
 
 - [ ] Completar a conferência histórica do restante do acervo e verificar, em navegador, os 56 links cujo acesso automático foi inconclusivo.
