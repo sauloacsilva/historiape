@@ -537,6 +537,11 @@ export const Header: React.FC<HeaderProps> = ({
             <Award className="w-4 h-4 text-[#F59E0B]" />
             <span>Desafio/Quiz</span>
           </button>
+          <a href={import.meta.env.BASE_URL + 'conhecape/index.html'}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[#E2ECE0] text-[#2D5A27] hover:bg-[#CFE1CD] whitespace-nowrap">
+            <MapPin className="w-4 h-4" aria-hidden="true" />
+            ConheçaPE
+          </a>
         </div>
 
         {/* Dimension Filter Quick Chips */}
@@ -586,7 +591,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
-            className={`flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[10px] font-bold transition-all cursor-pointer relative ${activeTab === tab ? activeColor : 'text-[#8C857B] hover:text-[#2C3531]'
+            className={`flex flex-col items-center gap-0.5 px-1 sm:px-3 py-1 rounded-xl text-[10px] font-bold transition-all cursor-pointer relative ${activeTab === tab ? activeColor : 'text-[#8C857B] hover:text-[#2C3531]'
               }`}
           >
             {icon}
@@ -596,6 +601,11 @@ export const Header: React.FC<HeaderProps> = ({
             )}
           </button>
         ))}
+        <a href={import.meta.env.BASE_URL + 'conhecape/index.html'}
+          className="flex flex-col items-center gap-0.5 px-1 sm:px-3 py-1 rounded-xl text-[10px] font-bold text-[#2D5A27] bg-[#E2ECE0]">
+          <MapPin className="w-5 h-5" aria-hidden="true" />
+          <span>ConheçaPE</span>
+        </a>
       </div>
     </header>
   );

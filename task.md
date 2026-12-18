@@ -70,6 +70,16 @@ A galeria passou a ter 102 perfis e 100 fotos. Os testes de dados, a verificaç�
 - [x] Produzir e revisar cinco capas em aquarela e quinze ícones temáticos, seguindo o piloto e documentando as referências.
 - [x] Integrar as imagens e validar os seis artigos na compilação para o Pages. Capas, legendas e ícones carregaram em 1366 e 390 px de largura.
 
+## Lote 9 — ConheçaPE
+
+- [x] Estruturar a base do IBGE com os 184 municípios e o distrito estadual de Fernando de Noronha, malha simplificada, sedes, população do Censo 2022 e vizinhança pernambucana.
+- [x] Implementar o jogo autônomo em HTML, CSS e JavaScript com mapa, foco opcional, busca, seis tentativas, pistas graduais, sorteio sem repetição recente e progresso local.
+- [x] Produzir 12 fichas históricas com fontes e perguntas, uma por local selecionado, com cobertura nas cinco mesorregiões e no distrito. Os demais municípios usam pistas geográficas e apresentam contexto histórico regional no resultado.
+- [x] Integrar o acesso pelo cabeçalho e documentar o [funcionamento e as fontes](public/conhecape/README.md).
+- [x] Testar base, sorteio, feedback, fluxo de vitória e derrota, teclado, toque, persistência e navegação responsiva na compilação para GitHub Pages.
+
+- [x] Corrigir o acesso local no Vite. Os links do cabeçalho apontam para `conhecape/index.html` para abrir a página estática do jogo.
+
 ## Pendências editoriais
 
 - [ ] Completar a conferência histórica do restante do acervo e verificar, em navegador, os 56 links cujo acesso automático foi inconclusivo.

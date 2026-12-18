@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore os municípios de Pernambuco em seis tentativas.">
+  <meta name="theme-color" content="#f9f6ee">
+  <title>ConheçaPE • Atlas de História de Pernambuco</title>
+  <link rel="stylesheet" href="./estilos.css">
+  <script type="module" src="./jogo.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="back" href="../">← Voltar ao Atlas</a>
+      <label class="option"><input id="island" type="checkbox" checked> Incluir Noronha nos sorteios</label>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="intro">
+      <div>
+        <p class="eyebrow">HISTÓRIA E GEOGRAFIA DE PERNAMBUCO</p>
+        <h1>Conheça<span>PE</span></h1>
+        <p>Qual lugar de Pernambuco está destacado? Explore o mapa e descubra o lugar em até seis tentativas.</p>
+      </div>
+      <div class="coverage"><strong>184 municípios</strong><span>+ Fernando de Noronha, distrito estadual</span></div>
+    </div>
+
+    <div class="game">
+      <section class="panel territory" aria-labelledby="map-title">
+        <div class="panel-top">
+          <div><p class="eyebrow">TERRITÓRIO</p><h2 id="map-title">Encontre no mapa</h2></div>
+          <button class="quiet" id="focus" type="button" aria-pressed="false">Aproximar alvo</button>
+        </div>
+        <div class="map-frame"><canvas id="map" role="img" aria-label="Mapa de Pernambuco com o território secreto em destaque. Consulte as pistas textuais para orientar o palpite."></canvas></div>
+        <div class="legend"><span><i></i> Território secreto</span><span>Malha municipal do IBGE</span></div>
+      </section>
+      <section class="panel guesses" aria-labelledby="guesses-title">
+        <div class="panel-top">
+          <div><p class="eyebrow">SEIS TENTATIVAS</p><h2 id="guesses-title">Seu palpite</h2></div>
+          <span id="counter" class="count">0 / 6</span>
+        </div>
+        <form id="guess-form" autocomplete="off">
+          <label class="sr-only" for="search">Nome do município ou distrito estadual</label>
+          <div class="search-row">
+            <div class="search-wrap">
+              <input id="search" type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="options" placeholder="Digite um município" required>
+              <ul id="options" role="listbox" hidden></ul>
+            </div>
+            <button class="primary" id="guess-button" type="submit">Adivinhar</button>
+          </div>
+          <p id="feedback" class="message" role="status">Escolha um nome da lista ou digite o nome completo.</p>
+        </form>
+        <div class="table-wrap">
+          <table><caption class="sr-only">Resultado dos seis palpites</caption>
+            <thead><tr><th>Palpite</th><th>Distância</th><th>Direção</th><th>Proximidade</th></tr></thead>
+            <tbody id="guesses"></tbody>
+          </table>
+        </div>
+        <p class="small">A seta aponta do lugar escolhido para o alvo. A distância é em linha reta entre sedes. A proximidade compara essa distância com a maior distância da base estadual.</p>
+      </section>
+    </div>
+
+    <section class="panel clues" aria-labelledby="clues-title">
+      <div class="panel-top">
+        <div><p class="eyebrow">PISTAS DA RODADA</p><h2 id="clues-title">O que já sabemos</h2></div>
+        <button class="quiet" id="next-hint" type="button">Próxima dica</button>
+      </div>
+      <p class="small">Cada erro libera uma pista. Em sala, também dá para antecipar pistas sem gastar tentativas.</p>
+      <div id="clues" class="clue-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="result" class="panel result" aria-labelledby="result-title" tabindex="-1" hidden>
+      <p id="outcome" class="eyebrow"></p>
+      <h2 id="result-title"></h2>
+      <p id="result-meta" class="small"></p>
+      <p id="result-summary"></p>
+      <div class="debate"><h3>Para debater em sala</h3><p id="result-question"></p></div>
+      <ul id="result-sources" class="source-list"></ul>
+      <button id="new-round" type="button" class="primary">Jogar outra rodada</button>
+    </section>
+
+    <section class="panel stats" aria-labelledby="stats-title">
+      <h2 id="stats-title">Seu progresso</h2>
+      <div class="stat-grid">
+        <div><strong id="streak">0</strong><span>Acertos seguidos</span></div>
+        <div><strong id="rate">—</strong><span>Taxa de acerto</span></div>
+        <div><strong id="discovered">0 / 5</strong><span>Mesorregiões descobertas</span></div>
+      </div>
+      <p id="region-progress" class="small">Acerte um município para marcar uma região como descoberta.</p>
+      <p id="storage-status" class="small"></p>
+    </section>
+    <footer>
+      <details>
+        <summary>Fontes e critérios</summary>
+        <p>O sorteio usa as cinco mesorregiões da classificação histórica do IBGE. O interior tem peso maior e as localidades recentes saem temporariamente do sorteio. Fernando de Noronha é sorteado separadamente, como distrito estadual. A opção de inclusão se aplica à próxima rodada.</p>
+        <p>A contagem de vizinhos usa segmentos de fronteira compartilhados na malha simplificada de Pernambuco. Vizinhos em outros estados ficam fora da lista. O recorte de Noronha é ampliado separadamente e não compartilha a escala do continente.</p>
+        <ul class="source-list">
+          <li><a href="https://servicodados.ibge.gov.br/api/docs/malhas?versao=3">IBGE • API de Malhas</a></li>
+          <li><a href="https://servicodados.ibge.gov.br/api/v1/localidades/estados/26/municipios">IBGE • Localidades de Pernambuco</a></li>
+          <li><a href="https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/localidades/Localidades_do_Brasil/2022/">IBGE • Coordenadas das Localidades do Brasil 2022</a></li>
+          <li><a href="https://sidra.ibge.gov.br/tabela/4714">SIDRA • População residente, Censo 2022</a></li>
+          <li><a href="https://www.ibge.gov.br/geociencias/organizacao-do-territorio/divisao-regional/15778-divisoes-regionais-do-brasil.html">IBGE • Divisões regionais do Brasil</a></li>
+        </ul>
+      </details>
+    </footer>
+    <noscript>Ative o JavaScript do navegador para jogar o ConheçaPE.</noscript>
+  </main>
+</body>
+</html>
