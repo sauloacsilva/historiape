@@ -1,4 +1,28 @@
-export function createMap(canvas, places, getState) {
+const zoomSteps = [1, 1.6, 2.5, 4, 6];
+
+export function createZoomControls(element, onChange) {
+  const reset = element.querySelector('[data-reset]');
+  const out = element.querySelector('[data-out]');
+  const label = element.querySelector('[data-level]');
+  const zoomIn = element.querySelector('[data-in]');
+  let level = 0;
+
+  function setLevel(next) {
+    level = next;
+    label.value = `${level + 1} de ${zoomSteps.length}`;
+    reset.disabled = out.disabled = level === 0;
+    zoomIn.disabled = level === zoomSteps.length - 1;
+    onChange(level / (zoomSteps.length - 1), zoomSteps[level]);
+  }
+
+  reset.addEventListener('click', () => setLevel(0));
+  out.addEventListener('click', () => setLevel(level - 1));
+  zoomIn.addEventListener('click', () => setLevel(level + 1));
+  setLevel(0);
+  return () => setLevel(0);
+}
+
+export function createMap(canvas, places, getTarget) {
   const context = canvas.getContext('2d');
   const mainland = places.filter(place => !place.district);
   const island = places.find(place => place.district);
@@ -16,6 +40,7 @@ export function createMap(canvas, places, getState) {
 
   const mainlandBounds = bounds(mainland);
   const islandBounds = bounds([island]);
+  let zoom = 0;
 
   function paint(items, extent, rect, target) {
     const [left, bottom, right, top] = extent;
@@ -53,7 +78,7 @@ export function createMap(canvas, places, getState) {
 
   function draw() {
     if (!context) return;
-    const {target, focused} = getState();
+    const target = getTarget();
     const {width, height} = canvas.getBoundingClientRect();
     if (!target || !width || !height) return;
     const ratio = Math.min(devicePixelRatio || 1, 2);
@@ -62,20 +87,33 @@ export function createMap(canvas, places, getState) {
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
     context.fillStyle = '#edf1e8';
     context.fillRect(0, 0, width, height);
-    if (focused) {
+    if (zoom > 0) {
       const extent = bounds([target]);
-      const padX = Math.max((extent[2] - extent[0]) * .3, .015);
-      const padY = Math.max((extent[3] - extent[1]) * .3, .015);
+      const targetWidth = extent[2] - extent[0];
+      const targetHeight = extent[3] - extent[1];
+      const fitWidth = targetWidth + 2 * Math.max(targetWidth * .3, .015);
+      const fitHeight = targetHeight + 2 * Math.max(targetHeight * .3, .015);
+      const baseWidth = target.district ? fitWidth * 6 : mainlandBounds[2] - mainlandBounds[0];
+      const baseHeight = target.district ? fitHeight * 6 : mainlandBounds[3] - mainlandBounds[1];
+      const halfWidth = baseWidth * (fitWidth / baseWidth) ** zoom / 2;
+      const halfHeight = baseHeight * (fitHeight / baseHeight) ** zoom / 2;
+      const x = (extent[0] + extent[2]) / 2;
+      const y = (extent[1] + extent[3]) / 2;
+      context.save();
+      context.beginPath();
+      context.rect(7, 28, width - 14, height - 35);
+      context.clip();
       paint(target.district ? [island] : mainland,
-        [extent[0] - padX, extent[1] - padY, extent[2] + padX, extent[3] + padY],
-        [10, 9, width - 20, height - 18], target);
+        [x - halfWidth, y - halfHeight, x + halfWidth, y + halfHeight],
+        [7, 28, width - 14, height - 35], target);
+      context.restore();
     } else {
       const insetWidth = width < 420 ? 87 : 110;
       const insetHeight = width < 420 ? 63 : 78;
       const top = 10;
       const left = width - insetWidth - 10;
       const mapTop = top + insetHeight + 5;
-      paint(mainland, mainlandBounds, [12, mapTop, width - 24, height - mapTop - 7], target);
+      paint(mainland, mainlandBounds, [7, mapTop, width - 14, height - mapTop - 7], target);
       context.fillStyle = '#f8faf3';
       context.fillRect(left, top, insetWidth, insetHeight);
       context.strokeStyle = '#8c9f90';
@@ -99,5 +137,11 @@ export function createMap(canvas, places, getState) {
   }
 
   new ResizeObserver(draw).observe(canvas);
-  return draw;
+  return {
+    draw,
+    setZoom(value) {
+      zoom = value;
+      draw();
+    },
+  };
 }

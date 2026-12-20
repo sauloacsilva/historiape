@@ -4,7 +4,7 @@ import { municipalProfile, renderMunicipalProfile } from './perfil.js';
 import { boardDiameter, distance, feedback, normalize, placeSearchNames, pickPlace, populationBand, regionOf, regions } from './mecanica.js';
 import { createStudy } from './estudo.js';
 import { challengePool, difficultyNames } from './mecanica.js';
-import { createMap } from './mapa.js';
+import { createMap, createZoomControls } from './mapa.js';
 
 const select = id => document.getElementById(id);
 const placesById = new Map(municipalities.map(place => [place.id, place]));
@@ -29,7 +29,6 @@ try {
 let stats = { ...baseStats, ...saved?.stats };
 let round = saved?.round;
 let includeIsland = saved?.includeIsland !== false;
-let focused = false;
 let activeSuggestion = -1;
 let suggestions = [];
 
@@ -62,7 +61,8 @@ if (hasRound() && round.region === 'noronha') round.region = '';
 const search = select('search');
 const options = select('options');
 select('island').checked = includeIsland;
-const draw = createMap(select('map'), municipalities, () => ({ target: targetPlace(), focused }));
+const map = createMap(select('map'), municipalities, targetPlace);
+const resetZoom = createZoomControls(select('challenge-zoom'), level => map.setZoom(level));
 
 function setMessage(text) {
   select('feedback').textContent = text;
@@ -246,7 +246,7 @@ function render() {
   renderGuesses();
   renderClues();
   renderResult();
-  draw();
+  map.draw();
 }
 
 select('guess-form').addEventListener('submit', event => {
@@ -293,21 +293,14 @@ select('island').addEventListener('change', event => {
   persist();
   setMessage('Opção salva para a próxima rodada Livre no desafio estadual. O autocompletar continua cobrindo todo Pernambuco.');
 });
-select('focus').addEventListener('click', event => {
-  focused = !focused;
-  event.target.setAttribute('aria-pressed', String(focused));
-  event.target.textContent = focused ? 'Ver todo o estado' : 'Aproximar alvo';
-  draw();
-});
 function showChallenge() {
   select('study').hidden = true;
   select('challenge').hidden = false;
-  focused = false;
-  select('focus').setAttribute('aria-pressed', 'false');
-  select('focus').textContent = 'Aproximar alvo';
+  resetZoom();
   setMessage('Escolha um nome para jogar.');
   render();
-  if (!round.outcome) search.focus();
+  select('back-study').focus();
+  select('back-study').scrollIntoView({ block: 'start' });
 }
 
 function startChallenge(level, region) {

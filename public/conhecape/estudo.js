@@ -1,5 +1,6 @@
 import { markerFor, markerThemes } from './marcadores.js';
 import { normalize, placeSearchNames, regionOf, regions } from './mecanica.js';
+import { createZoomControls } from './mapa.js';
 import { municipalProfile, renderMunicipalProfile } from './perfil.js';
 
 const el = id => document.getElementById(id);
@@ -12,6 +13,24 @@ export function createStudy(places) {
   const query = el('study-search');
   const toggle = el('study-show-markers');
   const legend = el('study-legend');
+  const map = el('study-map');
+  let selected;
+  let project;
+  let zoom = 1;
+  let viewHeight = 300;
+
+  function updateView() {
+    const width = 600 / zoom;
+    const height = viewHeight / zoom;
+    const [x, y] = zoom > 1 && project && selected ? project(selected.point) : [300, viewHeight / 2];
+    map.setAttribute('viewBox', [x - width / 2, y - height / 2, width, height].join(' '));
+    map.style.setProperty('--marker-scale', 1 / zoom);
+  }
+
+  const resetZoom = createZoomControls(el('study-zoom'), (_, scale) => {
+    zoom = scale;
+    updateView();
+  });
   for (const theme of Object.values(markerThemes)) {
     const item = document.createElement('li');
     const symbol = document.createElement('span');
@@ -21,12 +40,12 @@ export function createStudy(places) {
     item.append(symbol, ' ' + theme.label);
     legend.append(item);
   }
-  let selected;
   for (const [id, name] of Object.entries(regions)) region.add(new Option(name, id));
 
   function show(place, focus = false) {
     if (!place) return;
     selected = place;
+    updateView();
     el('study-name').textContent = place.name;
     el('study-meta').textContent = regions[regionOf(place)] + ' · ' + place.population.toLocaleString('pt-BR') + ' habitantes (Censo 2022)';
     const profile = municipalProfile(place);
@@ -72,35 +91,36 @@ export function createStudy(places) {
   }
 
   function renderMap(items) {
-    const map = el('study-map');
     map.replaceChildren();
-    map.setAttribute('viewBox', '0 0 600 300');
+    if (map.clientWidth) viewHeight = 600 * map.clientHeight / map.clientWidth;
     const points = items.flatMap(place => place.polygons.flat(2));
     const xs = points.map(point => point[0]);
     const ys = points.map(point => point[1]);
     const minX = Math.min(...xs), maxX = Math.max(...xs);
     const minY = Math.min(...ys), maxY = Math.max(...ys);
-    const scale = Math.min(560 / (maxX - minX), 268 / (maxY - minY));
-    const xy = ([x,y]) => [
+    const scale = Math.min(560 / (maxX - minX), (viewHeight - 32) / (maxY - minY));
+    project = ([x,y]) => [
       300 + (x - (minX + maxX) / 2) * scale,
-      150 - (y - (minY + maxY) / 2) * scale,
+      viewHeight / 2 - (y - (minY + maxY) / 2) * scale,
     ];
     for (const place of items) {
       const path = document.createElementNS(svg, 'path');
       path.dataset.place = place.id;
       path.setAttribute('fill-rule', 'evenodd');
       const rings = place.polygons.flat().map(ring =>
-        'M' + ring.map(point => xy(point).map(n => n.toFixed(1)).join(',')).join('L') + 'Z');
+        'M' + ring.map(point => project(point).map(n => n.toFixed(1)).join(',')).join('L') + 'Z');
       path.setAttribute('d', rings.join(' '));
+      path.classList.toggle('selected', place.id === selected?.id);
       path.addEventListener('click', () => show(place, true));
       map.append(path);
     }
+    updateView();
     if (!toggle.checked) return;
     const markerLayer = document.createElementNS(svg, 'g');
     markerLayer.setAttribute('aria-hidden', 'true');
     markerLayer.classList.add('study-map-markers');
     for (const place of items) {
-      const [x,y] = xy(place.point);
+      const [x,y] = project(place.point);
       const theme = markerThemes[markerFor(place)];
       const marker = document.createElementNS(svg,'text');
       marker.setAttribute('x',x);
@@ -120,16 +140,15 @@ export function createStudy(places) {
     renderMap(items);
     renderList(items);
     show(items.find(place => place.id === placeId) ?? items.reduce((a,b)=>a.population>b.population?a:b));
+    resetZoom();
   }
 
   region.addEventListener('change', () => open(region.value));
-  toggle.addEventListener('change', () => {
-    renderMap(localPlaces());
-    for (const path of el('study-map').querySelectorAll('path')) {
-      path.classList.toggle('selected', path.dataset.place === selected?.id);
-    }
-  });
+  toggle.addEventListener('change', () => renderMap(localPlaces()));
   query.addEventListener('input', () => renderList(localPlaces()));
   open();
+  new ResizeObserver(() => {
+    if (map.clientWidth) renderMap(localPlaces());
+  }).observe(map);
   return {open};
 }

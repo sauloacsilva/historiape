@@ -39,6 +39,12 @@
       <p id="difficulty-guide" class="small"></p>
       <div class="study-grid">
         <div>
+          <div class="map-controls" id="study-zoom" role="group" aria-label="Zoom do mapa de estudo">
+            <button class="quiet" data-reset type="button">Visão geral</button>
+            <button class="quiet" data-out type="button" aria-label="Diminuir zoom do estudo">−</button>
+            <output data-level aria-live="polite">1 de 5</output>
+            <button class="quiet" data-in type="button" aria-label="Aumentar zoom do estudo">+</button>
+          </div>
           <div class="map-frame"><svg id="study-map" role="img" aria-label="Mapa da região. O teclado pode acessar os municípios pela lista."></svg></div>
           <ul id="study-legend" class="study-legend" aria-label="Legenda do mapa por tema"></ul>
           <label class="study-marker-toggle"><input type="checkbox" id="study-show-markers" checked> Mostrar símbolos no mapa</label>
@@ -69,7 +75,12 @@
       <section class="panel territory" aria-labelledby="map-title">
         <div class="panel-top">
           <div><p class="eyebrow">TERRITÓRIO</p><h2 id="map-title">Encontre no mapa</h2></div>
-          <button class="quiet" id="focus" type="button" aria-pressed="false">Aproximar alvo</button>
+        </div>
+        <div class="map-controls" id="challenge-zoom" role="group" aria-label="Zoom do mapa do desafio">
+          <button class="quiet" data-reset type="button">Visão geral</button>
+          <button class="quiet" data-out type="button" aria-label="Diminuir zoom do desafio">−</button>
+          <output data-level aria-live="polite">1 de 5</output>
+          <button class="quiet" data-in type="button" aria-label="Aumentar zoom do desafio">+</button>
         </div>
         <div class="map-frame"><canvas id="map" role="img" aria-label="Mapa de Pernambuco com o território secreto em destaque. Consulte as pistas textuais para orientar o palpite."></canvas></div>
         <div class="legend"><span><i></i> Território secreto</span><span>Malha municipal do IBGE</span></div>
