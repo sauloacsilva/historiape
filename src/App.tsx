@@ -1,5 +1,6 @@
 import { AboutView } from './components/AboutView';
 import React, { useState } from 'react';
+import { MapPin } from 'lucide-react';
 import { Header } from './components/Header';
 import { InteractiveMap } from './components/InteractiveMap';
 import { RegionCardDrawer } from './components/RegionCardDrawer';
@@ -98,17 +99,26 @@ export default function App() {
       />
 
       {/* Main View Area */}
-      <main className={`flex-1 w-full ${activeTab === 'map' ? 'min-h-0 flex flex-col' : ''}`}>
+      <main className={`flex-1 w-full ${activeTab === 'map' ? 'relative min-h-0 flex flex-col' : ''}`}>
         {activeTab === 'about' && <AboutView />}
         {/* VIEW 1: Full-screen Interactive Horizontal Scroll Map */}
         {activeTab === 'map' && (
-          <InteractiveMap
-            selectedRegion={selectedRegion}
-            onSelectRegion={(region) => setSelectedRegion(region)}
-            onSelectEvent={(evt) => setSelectedEvent(evt)}
-            selectedDimension={selectedDimension}
-            searchQuery={searchQuery}
-          />
+          <>
+            <InteractiveMap
+              selectedRegion={selectedRegion}
+              onSelectRegion={(region) => setSelectedRegion(region)}
+              onSelectEvent={(evt) => setSelectedEvent(evt)}
+              selectedDimension={selectedDimension}
+              searchQuery={searchQuery}
+            />
+            <a
+              href={import.meta.env.BASE_URL + 'mapa-historico/index.html'}
+              className="absolute right-4 bottom-4 z-30 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#2D5A27] px-4 py-2 text-sm font-bold text-white shadow-lg transition-colors hover:bg-[#234820] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2D5A27] sm:right-6 sm:bottom-6"
+            >
+              <MapPin className="h-5 w-5" aria-hidden="true" />
+              Abrir Mapa
+            </a>
+          </>
         )}
 
         {/* VIEW 2: Chronological Timeline */}

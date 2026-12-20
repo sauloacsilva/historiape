@@ -5,6 +5,7 @@ Uma plataforma educativa para explorar a História de Pernambuco de forma visual
 ## O que o projeto oferece
 
 - **Mapa interativo:** apresenta regiões de Pernambuco, suas cidades, características históricas e acontecimentos em destaque.
+- **Mapa histórico e turístico:** reúne lugares de Pernambuco com fichas e fontes. Acesse pelo botão **Abrir Mapa** na tela inicial.
 - **Linha do tempo:** organiza eventos por data, região e dimensões históricas.
 - **ConheçaPE** desafia a turma a reconhecer as 185 localidades jogáveis com mapa, seis palpites e pistas graduais. Consulte a [documentação do jogo](public/conhecape/README.md).
 - **Calendário anual** disponível na Linha do Tempo, com agenda, grade mensal e filtros.

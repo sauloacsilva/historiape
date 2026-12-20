@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Mapa histórico de Pernambuco</title>
+  <link rel="stylesheet" href="./leaflet/leaflet.css">
+  <link rel="stylesheet" href="./estilos.css">
+  <script defer src="./leaflet/leaflet.js"></script>
+  <script type="module" src="./mapa.js"></script>
+</head>
+<body>
+  <header>
+    <a class="voltar-atlas" href="../index.html">← Voltar para o Atlas</a>
+    <h1>Mapa histórico de Pernambuco</h1>
+    <p>Explore os municípios e consulte as fontes dos lugares mapeados.</p>
+  </header>
+  <main>
+    <section class="cartografia" aria-label="Mapa de Pernambuco">
+      <div class="barra">
+        <button id="continente" type="button">Continente</button>
+        <button id="noronha" type="button">Fernando de Noronha</button>
+      </div>
+      <div id="mapa" aria-label="Mapa interativo"></div>
+      <p id="aviso" role="status" hidden></p>
+      <p class="creditos">Malha territorial <a href="https://servicodados.ibge.gov.br/api/docs/malhas?versao=3" target="_blank" rel="noopener">IBGE</a> · Base cartográfica © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contribuidores do OpenStreetMap</a></p>
+    </section>
+    <section id="catalogo" class="catalogo" aria-labelledby="titulo-lugares">
+      <h2 id="titulo-lugares">Lugares com fonte</h2>
+      <div class="filtros">
+        <label>Buscar lugar <input id="busca" type="search" placeholder="Nome ou endereço"></label>
+        <label>Município ou distrito <select id="localidade"><option value="">Todo Pernambuco</option></select></label>
+        <label>Categoria <select id="categoria"><option value="">Todas</option></select></label>
+      </div>
+      <p id="total" role="status"></p>
+      <ul id="lugares"></ul>
+    </section>
+    <aside id="ficha" class="catalogo" aria-labelledby="titulo-ficha" hidden>
+      <button id="voltar-lugares" type="button">Voltar aos lugares</button>
+      <div id="conteudo-ficha"></div>
+    </aside>
+  </main>
+  <noscript>Ative o JavaScript para consultar o mapa e suas fontes.</noscript>
+</body>
+</html>
