@@ -11,6 +11,8 @@ const normalize = value => value.normalize('NFD').replace(/\p{M}/gu, '').toLower
 const svgNamespace = 'http://www.w3.org/2000/svg';
 const markerSize = 30;
 const symbols = {
+  'Lugar de memória': ['#fbe6c5', '#744321', 'M5 21h14M7 18h10L15 7H9L7 18ZM9 7l3-5 3 5M11 11h2'],
+  'Território tradicional': ['#d6efe7', '#20594f', 'M2 20h20M3 16l5-7 4 5 4-7 5 9M9 5a2 2 0 1 1-4 0 2 2 0 1 1 4 0'],
   'Conjunto histórico': ['#f9e6cf', '#714318', 'M2 20h20M4 20V8l4-3 4 3v12m0 0V5l4-3 4 3v15M7 11h2m-2 4h2m6-7h2m-2 4h2m-2 4h2'],
   'Cultura': ['#e5e6fa', '#4c4782', 'M9 18V6l11-3v12M9 9l11-3M9 18a3 2.5 0 1 1-6 0 3 2.5 0 1 1 6 0Zm11-3a3 2.5 0 1 1-6 0 3 2.5 0 1 1 6 0Z'],
   'Engenho': ['#f1e0cc', '#603d24', 'M3 21V9l9-6 9 6v12H3m5 0v-7h8v7M10 9h4'],
@@ -25,9 +27,13 @@ const symbols = {
   'Turismo': ['#d9eff1', '#245e64', 'M2 13a10 10 0 0 1 20 0H2Zm10 0v7m-7 1h14M7 13c0-5 2-8 5-10 3 2 5 5 5 10'],
 };
 
+function municipalityIds(place) {
+  return [place.ibge, ...(place.alsoIbge ?? [])];
+}
+
 function territorialPlaces(territory) {
   const ids = new Set(territory.map(feature => feature.id));
-  return places.filter(place => ids.has(place.ibge));
+  return places.filter(place => municipalityIds(place).some(id => ids.has(id)));
 }
 
 function element(tag, text, parent) {
@@ -63,6 +69,7 @@ async function start() {
   if (!response.ok) throw new Error('Falha ao carregar a malha territorial');
   const { features } = await response.json();
   const municipalities = new Map(features.map(feature => [feature.id, feature]));
+  const townNames = place => municipalityIds(place).map(id => municipalities.get(id).properties.name).join(' / ');
   const card = get('ficha');
   const catalog = get('catalogo');
   let cardTrigger;
@@ -76,7 +83,7 @@ async function start() {
       heading.id = 'titulo-ficha';
       heading.tabIndex = -1;
     }
-    const town = municipalities.get(place.ibge).properties.name;
+    const town = townNames(place);
     element('p', place.category, container);
     const address = [place.address, town, place.postalCode].filter(Boolean).join(' · ');
     element('p', address, container);
@@ -128,9 +135,9 @@ async function start() {
 
   function render() {
     const visible = places.filter(place => {
-      const town = municipalities.get(place.ibge).properties.name;
+      const town = townNames(place);
       const query = normalize(`${place.name} ${town} ${place.address} ${place.postalCode ?? ''}`);
-      return (!locality.value || place.ibge === locality.value)
+      return (!locality.value || municipalityIds(place).includes(locality.value))
         && (!category.value || place.category === category.value)
         && query.includes(normalize(search.value));
     });

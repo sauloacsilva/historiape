@@ -300,8 +300,7 @@ export const ARTICLES_DATA: Article[] = [
       patrimonioEMuseus: [
         'Bandeira de Pernambuco (Criada em 1817 e oficializada como símbolo estadual)',
         'Praça da República e Palácio do Campo das Princesas (Recife)',
-        'Muro do Cemitério de Santo Amaro / Local do Fuzilamento de Frei Caneca',
-        'Forte das Cinco Pontas (Local de Prisão dos Revolucionários de 1824)'
+        'Forte das Cinco Pontas (prisão de revolucionários de 1824 e local do fuzilamento de Frei Caneca em 1825)'
       ],
       legadoSocialECultural: 'A forte identidade cívica dos pernambucanos, o orgulho da sua bandeira republicana de 1817 e a tradição do jornalismo combativo originaram-se nestas revoluções.',
       referenciasVisuaisEBibliograficas: [
@@ -312,6 +311,12 @@ export const ARTICLES_DATA: Article[] = [
     },
 
     linksExternos: [
+      {
+        title: 'O republicano Frei Caneca',
+        source: 'Senado Federal',
+        url: 'https://www12.senado.leg.br/noticias/materias/2004/10/26/o-republicano-frei-caneca',
+        type: 'artigo'
+      },
       {
         title: 'Biblioteca Nacional - Documentos Históricos da Revolução de 1817',
         source: 'Biblioteca Nacional',

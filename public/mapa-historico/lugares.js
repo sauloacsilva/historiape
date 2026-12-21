@@ -15,6 +15,7 @@ export const places = [
     point: [-3.83786, -32.4102], precision: 'Referência no forte',
     sources: [
       ['Administração de Fernando de Noronha', 'https://www.noronha.pe.gov.br/concessao-para-administracao-do-forte-dos-remedios-e-assinada-com-o-valor-de-238-mil-mensais/'],
+      ['OpenStreetMap', 'https://www.openstreetmap.org/way/30687867'],
     ],
   },
   {
@@ -75,7 +76,7 @@ export const places = [
     id: 'theatro-guarany', ibge: '2615706', name: 'Theatro Cinema Guarany',
     category: 'Teatro',
     address: 'Praça Carolino Campos, Rua Manoel Pereira Lima, 265, Centro',
-    point: [-7.837342501935376, -38.10375094413758], precision: 'Edifício',
+    point: [-7.83715803548109, -38.103844821453094], precision: 'Edifício',
     sources: [
       ['Visite Museus (Ibram)', 'https://visite.museus.gov.br/instituicoes/theatro-cinema-guarany/'],
       ['Serviço de visitação (Gov.br)', 'https://www.gov.br/pt-br/servicos-estaduais/servico_estadual?id=14429'],
@@ -134,10 +135,10 @@ export const places = [
     ],
   },
   {
-    id: 'porto-de-galinhas', ibge: '2607208', name: 'Praia de Porto de Galinhas',
+    id: 'porto-de-galinhas', ibge: '2607208', name: 'Praia e piscinas naturais de Porto de Galinhas',
     category: 'Turismo',
-    address: 'Praia central de Porto de Galinhas',
-    point: [-8.5006, -35.0018], precision: 'Referência na praia',
+    address: 'Porto de Galinhas',
+    point: [-8.50635052092547, -34.998053312301636], precision: 'Referência nas piscinas naturais',
     sources: [
       ['Prefeitura de Ipojuca', 'https://ipojuca.pe.gov.br/visite-ipojuca/porto-de-galinhas/'],
       ['Vídeo em 360°', 'https://www.youtube.com/watch?v=dUhn-JSn7yc'],
@@ -146,8 +147,8 @@ export const places = [
   {
     id: 'parque-dos-guararapes', ibge: '2607901', name: 'Parque Histórico Nacional dos Guararapes',
     category: 'Local de batalha',
-    address: 'Mirante Henrique Dias, Montes Guararapes',
-    point: [-8.14884, -34.92854], precision: 'Mirante Henrique Dias',
+    address: 'Montes Guararapes',
+    point: [-8.150303452764431, -34.92523670196533], precision: 'Referência no parque',
     sources: [
       ['Prefeitura de Jaboatão', 'https://viver.jaboatao.pe.gov.br/turismo/onde-ir/pontos-turisticos/monte-guararapes'],
       ['Portaria do Iphan', 'https://www.gov.br/iphan/pt-br/centrais-de-conteudo/legislacao/atos-normativos/2019/portaria-no-8-de-11-de-janeiro-de-2019'],
@@ -157,7 +158,7 @@ export const places = [
     id: 'centro-historico-olinda', ibge: '2609600', name: 'Centro Histórico de Olinda',
     category: 'Conjunto histórico',
     address: 'Sítio Histórico de Olinda',
-    point: [-8.013333333333334, -34.845], precision: 'Ponto de referência da UNESCO',
+    point: [-8.014421390531796, -34.84990954399109], precision: 'Referência no sítio histórico',
     sources: [
       ['Prefeitura de Olinda', 'https://olinda.pe.gov.br/pagina/olinda-turismo'],
       ['Roteiro do Iphan', 'https://bibliotecadigital.iphan.gov.br/items/e5c3782e-6cd2-44f2-b9e7-486503ce329f'],
@@ -202,7 +203,7 @@ export const places = [
     id: 'engenho-massangana', ibge: '2602902', name: 'Engenho Massangana',
     category: 'Engenho',
     address: 'Rodovia PE-060, km 10',
-    point: [-8.357278, -35.018753], precision: 'Acesso pela PE-060',
+    point: [-8.357710674055658, -35.01771750922876], precision: 'Referência no engenho',
     sources: [
       ['Fundação Joaquim Nabuco', 'https://pesquisaescolar.fundaj.gov.br/pt-br/artigo/engenho-massangana/'],
       ['Visitação no Gov.br', 'https://www.gov.br/pt-br/servicos/visitar-as-exposicoes-do-museu-do-homem-do-nordeste-e-engenho-massangana'],
@@ -255,7 +256,7 @@ export const places = [
     id: 'casa-museu-mestre-vitalino', ibge: '2604106', name: 'Casa-Museu Mestre Vitalino',
     category: 'Museu',
     address: 'Rua Mestre Vitalino, Alto do Moura',
-    point: [-8.29074140810137, -36.02892987870435], precision: 'Edifício do museu',
+    point: [-8.291232429314519, -36.02962553501129], precision: 'Edifício do museu',
     sources: [
       ['Prefeitura de Caruaru', 'https://www.conheca.caruaru.pe.gov.br/o-que-fazer/museus'],
       ['Visite Museus (Ibram)', 'https://visite.museus.gov.br/instituicoes/casa-museu-mestre-vitalino/'],
@@ -352,7 +353,7 @@ export const places = [
     id: 'engenho-jundia-grande', ibge: '2605202', name: 'Engenho Jundiá Grande',
     category: 'Engenho',
     address: 'Localidade do Engenho Jundiá Grande, zona rural',
-    point: [-8.33666, -35.30055], precision: 'Referência na localidade',
+    point: [-8.337027629718342, -35.301432609558105], precision: 'Referência no engenho',
     sources: [
       ['Revista Continente (CEPE)', 'https://revistacontinente.com.br/secoes/memoria/casaroes-de-engenhos-fizeram-historia-em-escada'],
       ['Fundação Joaquim Nabuco', 'https://pesquisaescolar.fundaj.gov.br/pt-br/artigo/cicero-dias/'],
@@ -384,11 +385,11 @@ export const places = [
     id: 'igreja-do-monte-olinda', ibge: '2609600', name: 'Igreja de Nossa Senhora do Monte',
     category: 'Patrimônio religioso',
     address: 'Sítio Histórico de Olinda',
-    point: [-8.00362, -34.85087], precision: 'Posição em revisão',
+    point: [-8.004917, -34.850462], precision: 'Cadastro do IBGE',
     sources: [
+      ['IBGE', 'https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/26_PE/2609600_OLINDA.zip'],
       ['Iphan', 'https://www.gov.br/iphan/pt-br/assuntos/noticias/iphan-e-governo-de-pernambuco-iniciam-restauro-da-igreja-de-nossa-senhora-do-monte-em-olinda'],
       ['Prefeitura de Olinda', 'https://olinda.pe.gov.br/noticias/defesa-civil-de-olinda-realiza-forca-tarefa-de-vistorias-preventivas-em-igrejas-e-capelas'],
-      ['Cultura PE', 'https://www.cultura.pe.gov.br/noticia/governo-de-pernambuco-inicia-obra-de-requalificacao-da-igreja-nossa-senhora-do-monte-em-olinda'],
     ],
   },
   {
@@ -438,9 +439,9 @@ export const places = [
     id: 'fundacao-musica-e-vida', ibge: '2613107', name: 'Fundação Música e Vida',
     category: 'Cultura',
     address: 'Rua Pedro Torres de Abreu, 31',
-    point: [-8.323275, -36.136140], precision: 'Endereço da fundação',
+    point: [-8.323275, -36.13614], precision: 'Endereço da fundação',
     sources: [
-      ['Cultura PE', 'https://www.cultura.pe.gov.br/wp-content/uploads/2015/07/Pontos_resumo-e-mapas.pdf#page=7'],
+      ['Cultura PE', 'https://cms.cultura.pe.gov.br/wp-content/uploads/2015/07/Pontos_resumo-e-mapas.pdf#page=7'],
       ['Cadastro de endereços do IBGE', 'https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/26_PE/'],
     ],
   },
@@ -478,7 +479,7 @@ export const places = [
     id: 'igreja-madre-de-deus-recife', ibge: '2611606', name: 'Igreja da Madre de Deus',
     category: 'Patrimônio religioso',
     address: 'Rua Madre de Deus, Bairro do Recife',
-    point: [-8.064270, -34.873924], precision: 'Edifício da igreja',
+    point: [-8.06427, -34.873924], precision: 'Edifício da igreja',
     sources: [
       ['Prefeitura do Recife', 'https://visit.recife.pe.gov.br/lugar/igreja-madre-de-deus/'],
       ['Iphan', 'https://www.cultura.pe.gov.br/wp-content/uploads/2014/05/TOMBAMENTOS-IPHAN-2025.xlsx-BRASIL.pdf#page=3'],
@@ -487,9 +488,10 @@ export const places = [
   {
     id: 'igreja-sao-pedro-dos-clerigos', ibge: '2611606', name: 'Igreja de São Pedro dos Clérigos',
     category: 'Patrimônio religioso',
-    address: 'Pátio de São Pedro',
-    point: [-8.067515, -34.879311], precision: 'Edifício da igreja',
+    address: 'Pátio de São Pedro, Santo Antônio',
+    point: [-8.067153, -34.878996], precision: 'Cadastro do IBGE',
     sources: [
+      ['IBGE', 'https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/26_PE/2611606_RECIFE.zip'],
       ['Prefeitura do Recife', 'https://visit.recife.pe.gov.br/roteiros/roteiro-teste-7-dias/'],
       ['Iphan', 'https://www.gov.br/iphan/pt-br/assuntos/noticias/em-recife-pe-igreja-de-sao-pedro-dos-clerigos-sera-entregue-inteiramente-restaurada'],
     ],
@@ -539,13 +541,13 @@ export const places = [
     ],
   },
   {
-    id: 'antiga-estacao-garanhuns', ibge: '2606002', name: 'Antiga Estação Ferroviária de Garanhuns',
-    category: 'Conjunto histórico',
+    id: 'antiga-estacao-garanhuns', ibge: '2606002', name: 'Teatro Luiz Souto Dourado — Antiga Estação Ferroviária de Garanhuns',
+    category: 'Teatro',
     address: 'Centro',
     point: [-8.888361, -36.493301], precision: 'Edifício da antiga estação',
     sources: [
       ['Prefeitura de Garanhuns', 'https://garanhuns.pe.gov.br/secretaria-de-turismo-realiza-visita-tecnica-em-atrativos-turisticos-de-garanhuns/'],
-      ['Fundarpe', 'https://www.cultura.pe.gov.br/wp-content/uploads/2013/11/BENS_TOMBADOS_NOV2025.pdf#page=4'],
+      ['Fundarpe', 'https://cms.cultura.pe.gov.br/wp-content/uploads/2013/11/BENS_TOMBADOS_NOV2025.pdf#page=4'],
     ],
   },
   {
@@ -580,13 +582,13 @@ export const places = [
     ],
   },
   {
-    id: 'convento-carmo-goiana', ibge: '2606200', name: 'Convento e Igreja de Santo Alberto de Sicília',
+    id: 'convento-carmo-goiana', ibge: '2606200', name: 'Igreja de Nossa Senhora do Carmo e Convento de Santo Alberto de Sicília',
     category: 'Patrimônio religioso',
-    address: 'Rua do Convento, Centro',
-    point: [-7.556842, -34.999921], precision: 'Edifício do convento',
+    address: 'Praça Frei Caneca, Centro',
+    point: [-7.556602563070503, -35.00019907951355], precision: 'Conjunto carmelita',
     sources: [
-      ['Fundação Joaquim Nabuco', 'https://pesquisaescolar.fundaj.gov.br/pt-br/artigo/goiana-pe-patrimonio-historico-e-cultural/'],
-      ['Cadastro de endereços do IBGE', 'https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/26_PE/'],
+      ['AD Goiana', 'https://adgoiana.pe.gov.br/patrimonio-material-e-imaterial/'],
+      ['Prefeitura de Goiana', 'https://www.goiana.pe.gov.br/portal/noticias/0/3/4236/turistas-podem-aproveitar-as-festas-juninas-para-visitar-pontos-turisticos-na-cidade-de-goiana'],
     ],
   },
   {
@@ -685,6 +687,470 @@ export const places = [
       ['Fundação Joaquim Nabuco', 'https://pesquisaescolar.fundaj.gov.br/pt-br/artigo/igreja-de-nossa-senhora-do-pilar-recife-pe/'],
       ['Prefeitura do Recife', 'https://parcerias.recife.pe.gov.br/wp-content/uploads/2024/05/2024.05.03_SEPE_PCR_PLACAS-Anexo-do-CEC-I-Listagem-de-Pontos-de-Interesse.pdf#page=8'],
       ['Cadastro de endereços do IBGE', 'https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/26_PE/'],
+    ],
+  },
+  {
+    id: 'memorial-mestre-galdino', ibge: '2604106', name: 'Memorial Mestre Galdino',
+    category: 'Museu',
+    address: 'Rua São Sebastião, Praça do Artesão, Alto do Moura',
+    point: [-8.297493577732277, -36.02884889211338], precision: 'Praça do Artesão',
+    sources: [
+      ['Ibram', 'https://visite.museus.gov.br/instituicoes/memorial-mestre-galdino/'],
+      ['Prefeitura', 'https://conheca.caruaru.pe.gov.br/o-que-fazer/alto-do-moura'],
+    ],
+  },
+  {
+    id: 'capela-santo-antonio-engenho-novo', ibge: '2606200', name: 'Capela de Santo Antônio do Engenho Novo',
+    category: 'Patrimônio religioso',
+    address: 'Engenho Novo, zona rural',
+    point: [-7.537356738495121, -35.02513346152978], precision: 'Referência na capela',
+    sources: [
+      ['AD Goiana', 'https://adgoiana.pe.gov.br/patrimonio-material-e-imaterial/'],
+      ['Iphan', 'https://www.gov.br/iphan/pt-br/assuntos/patrimonio-cultural/patrimonio-material/bens-tombados'],
+    ],
+  },
+  {
+    id: 'convento-soledade-goiana', ibge: '2606200', name: 'Convento e Igreja de Nossa Senhora da Soledade',
+    category: 'Patrimônio religioso',
+    address: 'Praça da Soledade, Centro',
+    point: [-7.562140150947957, -35.002092719078064], precision: 'Conjunto da Soledade',
+    sources: [
+      ['AD Goiana', 'https://adgoiana.pe.gov.br/patrimonio-material-e-imaterial/'],
+      ['Prefeitura de Goiana', 'https://www.goiana.pe.gov.br/portal/noticias/0/3/4236/turistas-podem-aproveitar-as-festas-juninas-para-visitar-pontos-turisticos-na-cidade-de-goiana'],
+    ],
+  },
+  {
+    id: 'igreja-conceicao-goiana', ibge: '2606200', name: 'Igreja de Nossa Senhora da Conceição',
+    category: 'Patrimônio religioso',
+    address: 'Rua da Conceição, Centro',
+    point: [-7.560215177065637, -34.995596408843994], precision: 'Referência na igreja',
+    sources: [
+      ['AD Goiana', 'https://adgoiana.pe.gov.br/patrimonio-material-e-imaterial/'],
+      ['Prefeitura de Goiana', 'https://www.goiana.pe.gov.br/portal/noticias/0/3/4236/turistas-podem-aproveitar-as-festas-juninas-para-visitar-pontos-turisticos-na-cidade-de-goiana'],
+    ],
+  },
+  {
+    id: 'igreja-misericordia-goiana', ibge: '2606200', name: 'Igreja de Nossa Senhora dos Milagres e Misericórdia',
+    category: 'Patrimônio religioso',
+    address: 'Centro',
+    point: [-7.559204, -35.000263], precision: 'Cadastro do IBGE',
+    sources: [
+      ['AD Goiana', 'https://adgoiana.pe.gov.br/patrimonio-material-e-imaterial/'],
+      ['Prefeitura de Goiana', 'https://www.goiana.pe.gov.br/portal/noticias/0/3/4236/turistas-podem-aproveitar-as-festas-juninas-para-visitar-pontos-turisticos-na-cidade-de-goiana'],
+      ['IBGE', 'https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/26_PE/2606200_GOIANA.zip'],
+    ],
+  },
+  {
+    id: 'rosario-pretos-goiana', ibge: '2606200', name: 'Igreja de Nossa Senhora do Rosário dos Pretos',
+    category: 'Patrimônio religioso',
+    address: 'Centro',
+    point: [-7.559931883166915, -34.997828006744385], precision: 'Referência na igreja',
+    sources: [
+      ['Prefeitura de Goiana', 'https://www.goiana.pe.gov.br/portal/noticias/0/3/4236/turistas-podem-aproveitar-as-festas-juninas-para-visitar-pontos-turisticos-na-cidade-de-goiana'],
+      ['Fundarpe · tombamentos federais', 'https://cms.cultura.pe.gov.br/wp-content/uploads/2014/05/TOMBAMENTOS-IPHAN-2025.xlsx-BRASIL.pdf#page=2'],
+      ['IBGE Goiana', 'https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/26_PE/2606200_GOIANA.zip'],
+    ],
+  },
+  {
+    id: 'sao-lourenco-tejucupapo', ibge: '2606200', name: 'Igreja de São Lourenço do Tejucupapo',
+    category: 'Patrimônio religioso',
+    address: 'Tejucupapo',
+    point: [-7.584282450848623, -34.84972183064184], precision: 'Referência na igreja',
+    sources: [
+      ['Iphan', 'https://www.gov.br/iphan/pt-br/assuntos/noticias/igreja-sao-lourenco-do-tejucupapo-e-reconhecida-como-patrimonio-historico-brasileiro-1'],
+      ['Fundarpe · tombamentos federais', 'https://cms.cultura.pe.gov.br/wp-content/uploads/2014/05/TOMBAMENTOS-IPHAN-2025.xlsx-BRASIL.pdf#page=4'],
+    ],
+  },
+  {
+    id: 'sitio-historico-igarassu', ibge: '2606804', name: 'Sítio Histórico de Igarassu',
+    category: 'Conjunto histórico',
+    address: 'Centro histórico',
+    point: [-7.8330200414500615, -34.90618907587435], precision: 'Referência no conjunto urbano',
+    sources: [
+      ['Prefeitura de Igarassu', 'https://igarassu.pe.gov.br/cidade/monumentos-historicos/'],
+      ['Iphan', 'https://www.gov.br/iphan/pt-br/assuntos/patrimonio-cultural/patrimonio-material/bens-tombados'],
+    ],
+  },
+  {
+    id: 'porto-suape', ibge: '2607208', name: 'Porto de Suape',
+    alsoIbge: ['2602902'],
+    category: 'Infraestrutura',
+    address: 'Complexo Industrial Portuário de Suape',
+    note: 'O ponto indica a estrutura portuária. O complexo também abrange o Cabo de Santo Agostinho.',
+    point: [-8.395430188351515, -34.97011994450662], precision: 'Área portuária',
+    sources: [
+      ['Suape', 'https://suape.pe.gov.br/pt/transparencia/informacoes-institucionais'],
+      ['Ministério de Portos e Aeroportos', 'https://www.gov.br/portos-e-aeroportos/pt-br/assuntos/transporte-aquaviario/planejamento-portuario/plano-de-desenvolvimento-e-zoneamento-pdz'],
+    ],
+  },
+  {
+    id: 'sao-pedro-advincula', ibge: '2609600', name: 'Capela de São Pedro Advíncula',
+    category: 'Patrimônio religioso',
+    address: 'Rua Treze de Maio, Carmo',
+    point: [-8.01622496315127, -34.85318183898926], precision: 'Referência na capela',
+    sources: [
+      ['Prefeitura de Olinda', 'https://olinda.pe.gov.br/noticias/prefeitura-de-olinda-renova-pintura-de-igreja-alvo-de-pichacoes'],
+      ['Empetur', 'https://www.empetur.pe.gov.br/component/content/article/45-eventos/2623-festa-de-n-s-da-boa-hora-capela-sao-pedro-advincula?Itemid=646'],
+    ],
+  },
+  {
+    id: 'casa-28-olinda', ibge: '2609600', name: 'Casa 28 — Sobrado com muxarabi',
+    category: 'Conjunto histórico',
+    address: 'Rua do Amparo, 28',
+    point: [-8.014286041363532, -34.85288143157959], precision: 'Referência no sobrado',
+    sources: [
+      ['Prefeitura de Olinda', 'https://www.olinda.pe.gov.br/noticias/olinda-assina-ordem-de-servico-para-restauracao-do-fortim-do-queijo-e-conservacao-da-casa-28'],
+      ['Iphan', 'https://www.gov.br/iphan/pt-br/assuntos/patrimonio-cultural/patrimonio-material/bens-tombados'],
+    ],
+  },
+  {
+    id: 'igreja-carmo-olinda', ibge: '2609600', name: 'Igreja do Carmo — antigo convento',
+    category: 'Patrimônio religioso',
+    address: 'Sítio do Carmo',
+    point: [-8.017372265533405, -34.84918266534805], precision: 'Referência na igreja',
+    sources: [
+      ['Fundarpe · tombamentos federais', 'https://cms.cultura.pe.gov.br/wp-content/uploads/2014/05/TOMBAMENTOS-IPHAN-2025.xlsx-BRASIL.pdf#page=2'],
+      ['IBGE Olinda', 'https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/26_PE/2609600_OLINDA.zip'],
+    ],
+  },
+  {
+    id: 'museu-arte-sacra-olinda', ibge: '2609600', name: 'Museu de Arte Sacra de Pernambuco',
+    category: 'Museu',
+    address: 'Rua Bispo Coutinho, 726, Alto da Sé',
+    point: [-8.013410580344537, -34.85025284678307], precision: 'Visite Museus',
+    sources: [
+      ['Visite Museus', 'https://visite.museus.gov.br/instituicoes/museu-de-arte-sacra-de-pernambuco/'],
+      ['Cultura PE', 'https://cms.cultura.pe.gov.br/canal/secretaria-de-cultura-2/conheca-o-museu-de-arte-sacra-de-pernambuco-maspe/'],
+      ['IBGE Olinda', 'https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/26_PE/2609600_OLINDA.zip'],
+    ],
+  },
+  {
+    id: 'fortim-do-queijo', ibge: '2609600', name: 'Fortim de São Francisco — Fortim do Queijo',
+    category: 'Fortificação',
+    address: 'Avenida Farol, Bairro Novo',
+    point: [-8.015863675139586, -34.84634220600128], precision: 'Referência no fortim',
+    sources: [
+      ['Prefeitura de Olinda', 'https://www.olinda.pe.gov.br/noticias/olinda-assina-ordem-de-servico-para-restauracao-do-fortim-do-queijo-e-conservacao-da-casa-28'],
+      ['Instituto Histórico de Olinda', 'https://www.iholinda.org/index.php/fortim-de-sao-francisco/'],
+    ],
+  },
+  {
+    id: 'santa-teresa-olinda', ibge: '2609600', name: 'Igreja de Santa Teresa',
+    category: 'Patrimônio religioso',
+    address: 'Avenida Olinda, 750, Santa Tereza',
+    point: [-8.021901, -34.859276], precision: 'Cadastro do IBGE',
+    sources: [
+      ['Fundaj', 'https://www.gov.br/fundaj/pt-br/composicao/dimeca/biblioteca/acervos/inventarios-documentais-e-indices/olinda_470_anos.pdf#page=14'],
+      ['IBGE', 'https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/26_PE/2609600_OLINDA.zip'],
+    ],
+  },
+  {
+    id: 'sao-francisco-paudalho', ibge: '2610608', name: 'Igreja de São Francisco — antigo convento franciscano',
+    category: 'Patrimônio religioso',
+    address: '',
+    note: 'O Mosteirinho de São Francisco é documentado como ruína pelo TCE-PE.',
+    point: [-7.901699848398018, -35.156086289612915], precision: 'Referência no conjunto',
+    sources: [
+      ['TCE-PE', 'https://tce.pe.gov.br/internet/index.php/noticias/120-2014/126-junho/1786-tribunal-propoe-medidas-para-preservar-o-patrimonio-historico-de-paudalho'],
+      ['USP', 'https://revistas.usp.br/cpc/pt_BR/article/view/90806'],
+    ],
+  },
+  {
+    id: 'porto-fluvial-petrolina', ibge: '2611101', name: 'Porto fluvial histórico de Petrolina',
+    category: 'Infraestrutura',
+    address: 'Margem do Rio São Francisco',
+    point: [-9.401665008987147, -40.51851062805537], precision: 'Referência na orla histórica',
+    sources: [
+      ['Condepe/Fidem', 'https://cf.pe.gov.br/municipios/petrolina'],
+      ['Lei 12.459/2011', 'https://legis.senado.leg.br/norma/584315/publicacao/15759487'],
+    ],
+  },
+  {
+    id: 'cais-do-sertao', ibge: '2611606', name: 'Cais do Sertão',
+    category: 'Museu',
+    address: 'Avenida Alfredo Lisboa, s/n, Armazém 10, Bairro do Recife',
+    point: [-8.060775252491494, -34.87010121345521], precision: 'Visite Museus',
+    sources: [
+      ['Museu', 'https://caisdosertao.pe.gov.br/como-chegar/'],
+      ['Prefeitura', 'https://visit.recife.pe.gov.br/lugar/cais-do-sertao/'],
+      ['Ibram · ficha 2', 'https://visite.museus.gov.br/instituicoes/centro-cultural-cais-do-sertao/'],
+    ],
+  },
+  {
+    id: 'casa-do-carnaval', ibge: '2611606', name: 'Casa do Carnaval',
+    category: 'Cultura',
+    address: 'Pátio de São Pedro',
+    point: [-8.066984, -34.878703], precision: 'Cadastro do IBGE',
+    sources: [
+      ['Cultura PE', 'https://cms.cultura.pe.gov.br/canal/funcultura/acervo-bibliografico-e-o-inventario-do-frevo-da-casa-do-carnaval-ficara-disponivel-para-o-publico/'],
+      ['Prefeitura do Recife', 'https://conecta.recife.pe.gov.br/evento/398'],
+      ['IBGE', 'https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/26_PE/2611606_RECIFE.zip'],
+    ],
+  },
+  {
+    id: 'centro-cultural-benfica', ibge: '2611606', name: 'Centro Cultural Benfica',
+    category: 'Cultura',
+    address: 'Rua Benfica, 157, Madalena',
+    point: [-8.060698, -34.901649], precision: 'Cadastro do IBGE',
+    sources: [
+      ['UFPE', 'https://neppag.ufpe.br/procult/equipamentos-culturais'],
+      ['IBGE Recife', 'https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/26_PE/2611606_RECIFE.zip'],
+      ['MuseusBr', 'https://cadastro.museus.gov.br/museus/centro-cultural-benfica-universidade-federal-de-pernambuco/'],
+    ],
+  },
+  {
+    id: 'centro-artesanato-pe', ibge: '2611606', name: 'Centro de Artesanato de Pernambuco',
+    category: 'Feira e artesanato',
+    address: 'Bairro do Recife',
+    note: 'Durante a reforma do Armazém 11, o atendimento foi transferido para o Palazzo Itália. Confira o endereço antes da visita.',
+    point: [-8.062524658637216, -34.87077176570892], precision: 'Referência no bairro',
+    sources: [
+      ['Adepe', 'https://www.adepe.pe.gov.br/centro-de-artesanato-de-pernambuco-celebra-14-anos-e-anuncia-nova-fase-de-valorizacao-do-setor/'],
+      ['Prefeitura do Recife', 'https://jornaldigital.recife.br/2026/05/11/centro-de-artesanato-tem-novo-endereco-em-imovel-de-inspiracao-neoclassica/'],
+    ],
+  },
+  {
+    id: 'igreja-terco-recife', ibge: '2611606', name: 'Igreja de Nossa Senhora do Terço',
+    category: 'Patrimônio religioso',
+    address: 'Rua Vidal de Negreiros, s/n, São José',
+    point: [-8.069113, -34.880456], precision: 'Cadastro do IBGE',
+    sources: [
+      ['Fundarpe · tombamentos federais', 'https://cms.cultura.pe.gov.br/wp-content/uploads/2014/05/TOMBAMENTOS-IPHAN-2025.xlsx-BRASIL.pdf#page=3'],
+      ['IBGE Recife', 'https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/26_PE/2611606_RECIFE.zip'],
+    ],
+  },
+  {
+    id: 'instituto-arqueologico-pernambucano', ibge: '2611606', name: 'Instituto Arqueológico, Histórico e Geográfico Pernambucano',
+    category: 'Museu',
+    address: 'Rua do Hospício, 130, Boa Vista',
+    point: [-8.061890665509198, -34.884357154369354], precision: 'Referência na sede',
+    sources: [
+      ['MuseusBr', 'https://cadastro.museus.gov.br/museus/museu-do-instituto-arqueologico-historico-e-geografico-pernambucano/'],
+      ['Guia do Ibram', 'https://forum.acervos.museus.gov.br/wp-content/uploads/2019/08/gmb_nordeste-2.pdf#page=106'],
+      ['IBGE Recife', 'https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/26_PE/2611606_RECIFE.zip'],
+    ],
+  },
+  {
+    id: 'memorial-chico-science', ibge: '2611606', name: 'Memorial Chico Science',
+    category: 'Museu',
+    address: 'Pátio de São Pedro, 21',
+    point: [-8.067161123754863, -34.878831803798676], precision: 'Referência no memorial',
+    sources: [
+      ['MuseusBr', 'https://cadastro.museus.gov.br/museus/memorial-chico-science/'],
+      ['IBGE', 'https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/26_PE/2611606_RECIFE.zip'],
+    ],
+  },
+  {
+    id: 'oficina-francisco-brennand', ibge: '2611606', name: 'Oficina Francisco Brennand',
+    category: 'Museu',
+    address: 'Rua Diogo de Vasconcelos, s/n, Várzea',
+    point: [-8.052660377431963, -34.97424602508545], precision: 'Referência no complexo',
+    sources: [
+      ['Oficina', 'https://oficinafranciscobrennand.org.br/visite/'],
+      ['MuseusBr', 'https://cadastro.museus.gov.br/museus/oficina-francisco-brennand/'],
+    ],
+  },
+  {
+    id: 'palacete-benfica', ibge: '2611606', name: 'Palacete do Benfica',
+    category: 'Conjunto histórico',
+    address: 'Rua Benfica, 251, Madalena',
+    note: 'O tombamento federal de 1987 protege o palacete, o jardim, as demais construções, as grades e os portões de ferro. O Centro Cultural Benfica da UFPE fica no nº 157.',
+    point: [-8.059689, -34.901972], precision: 'Cadastro do IBGE',
+    sources: [
+      ['Fundarpe · tombamentos federais', 'https://cms.cultura.pe.gov.br/wp-content/uploads/2014/05/TOMBAMENTOS-IPHAN-2025.xlsx-BRASIL.pdf#page=3'],
+      ['IBGE Recife', 'https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/26_PE/2611606_RECIFE.zip'],
+    ],
+  },
+  {
+    id: 'praca-republica-campo-princesas', ibge: '2611606', name: 'Praça da República e Campo das Princesas',
+    category: 'Conjunto histórico',
+    address: 'Santo Antônio',
+    point: [-8.060827417549753, -34.877592623233795], precision: 'Referência na praça',
+    sources: [
+      ['Fundarpe · tombamentos federais', 'https://cms.cultura.pe.gov.br/wp-content/uploads/2014/05/TOMBAMENTOS-IPHAN-2025.xlsx-BRASIL.pdf#page=3'],
+      ['Prefeitura do Recife', 'https://visit.recife.pe.gov.br/lugar/palacio-do-governo-de-pernambuco/'],
+    ],
+  },
+  {
+    id: 'museu-historico-sao-caitano', ibge: '2613107', name: 'Museu Histórico de São Caitano',
+    category: 'Museu',
+    address: 'Rua Olindino Santino, 60, Centro',
+    note: 'O endereço consta no guia histórico do Ibram. Funcionamento atual não confirmado.',
+    point: [-8.32693617010455, -36.13750398159027], precision: 'Sede histórica',
+    sources: [
+      ['Guia do Ibram', 'https://forum.acervos.museus.gov.br/wp-content/uploads/2019/08/gmb_nordeste-2.pdf#page=110'],
+      ['Semana Nacional de Museus', 'https://www.gov.br/museus/pt-br/assuntos/noticias/noticias-2015/museus-para-uma-sociedade-sustentavel-semana-de-museus-2015/pe_programacao_13snm-noticia-museus-para-uma-sociedade-sustentavel-semana-de-museus-2015.pdf#page=11'],
+    ],
+  },
+  {
+    id: 'pedra-do-cachorro', ibge: '2602605', name: 'Pedra do Cachorro',
+    alsoIbge: ['2613107', '2614709'],
+    category: 'Natureza',
+    address: 'Serra do Cachorro',
+    note: 'O monumento natural abrange Brejo da Madre de Deus, São Caitano e Tacaimbó. O ponto da reserva particular não indica o acesso à trilha.',
+    point: [-8.231113, -36.194495], precision: 'Referência regional da CPRH',
+    sources: [
+      ['CPRH', 'https://www2.cprh.pe.gov.br/uc/monumento-natural-pedra-do-cachorro/'],
+      ['Ficha técnica da CPRH', 'https://www2.cprh.pe.gov.br/wp-content/uploads/2021/02/Ficha-Tecnica-do-MN-Pedra-do-Cachorro-1-1.pdf#page=1'],
+      ['CPRH · reserva particular', 'https://www2.cprh.pe.gov.br/uc/rppn-pedra-do-cachorro/'],
+    ],
+  },
+  {
+    id: 'cabo-pinzon', ibge: '2602902', name: 'Cabo de Santo Agostinho — hipótese de desembarque de Pinzón',
+    category: 'Lugar de memória',
+    address: 'Litoral do Cabo',
+    note: 'O local do desembarque de Vicente Yáñez Pinzón em 1500 é objeto de debate histórico.',
+    point: [-8.352820940555814, -34.94270324707031], precision: 'Referência costeira',
+    sources: [
+      ['Prefeitura do Cabo', 'https://prefeitura.cabo.pe.gov.br/pagina/cidade/'],
+      ['Decreto municipal', 'https://www.cabo.pe.gov.br/static/pagina/cidade/decreto_feriados_2023.pdf#page=2'],
+    ],
+  },
+  {
+    id: 'ilha-assuncao-truka', ibge: '2603009', name: 'Ilha de Assunção — território Truká',
+    category: 'Território tradicional',
+    address: 'Rio São Francisco',
+    point: [-8.520888461898743, -39.36477352461145], precision: 'Referência territorial',
+    sources: [
+      ['Prefeitura de Cabrobó', 'https://cabrobo.pe.gov.br/potencialidade/'],
+      ['Fundaj', 'https://www.gov.br/fundaj/pt-br/acesso-a-informacao/acoes-e-programas/consultores-unesco/Site_2024_AcervoIndigena_Produto2.pdf#page=9'],
+    ],
+  },
+  {
+    id: 'serra-arapua-pankara', ibge: '2603926', name: 'Serra do Arapuá — território Pankará',
+    category: 'Território tradicional',
+    address: 'Serra do Arapuá',
+    point: [-8.355334028046004, -38.73192409444073], precision: 'Referência territorial',
+    sources: [
+      ['Ministério da Justiça', 'https://www.gov.br/mj/pt-br/assuntos/seus-direitos/saju/demarcacao-de-terras-indigenas-2'],
+      ['Diário Oficial da União', 'https://bibliotecadigital.mj.gov.br/bitstream/1/16290/2/PRT_GM_2025_1078.pdf#page=1'],
+    ],
+  },
+  {
+    id: 'patrimonio-natural-noronha', ibge: '2605459', name: 'Fernando de Noronha — patrimônio natural mundial',
+    category: 'Natureza',
+    address: 'Parque Nacional Marinho',
+    point: [-3.854766804279005, -32.37931655224327], precision: 'Referência no arquipélago',
+    sources: [
+      ['ICMBio · Patrimônio Mundial', 'https://www.gov.br/icmbio/pt-br/assuntos/patrimonio-mundial'],
+      ['ICMBio · Parque', 'https://www.gov.br/icmbio/pt-br/assuntos/unidade-de-conservacao/unidades-de-biomas/marinho/lista-de-ucs/parna-marinho-de-fernando-de-noronha'],
+      ['Iphan', 'https://www.gov.br/iphan/pt-br/superintendencias/pernambuco/patrimonio-mundial'],
+    ],
+  },
+  {
+    id: 'presidio-politico-noronha', ibge: '2605459', name: 'Presídio político de Fernando de Noronha',
+    category: 'Lugar de memória',
+    address: 'Vila dos Remédios',
+    point: [-3.840770217522251, -32.41140604019165], precision: 'Referência histórica na vila',
+    sources: [
+      ['CPRH', 'https://www2.cprh.pe.gov.br/wp-content/uploads/2025/04/RAS-Noronha-verde.pdf#page=172'],
+      ['Administração de Noronha', 'https://www.noronha.pe.gov.br/turismo/placas-informativas/placa-086/'],
+    ],
+  },
+  {
+    id: 'batalha-tejucupapo', ibge: '2606200', name: 'Batalha das Heroínas de Tejucupapo',
+    category: 'Local de batalha',
+    address: 'Tejucupapo',
+    note: 'Em 1646, as mulheres da povoação participaram da resistência ao ataque holandês.',
+    point: [-7.603447600991991, -34.89590462848764], precision: 'Referência na povoação',
+    sources: [
+      ['Prefeitura de Goiana', 'https://www.goiana.pe.gov.br/portal/noticias/0/3/4665/tejucupapo-celebra-a-coragem-das-heroinas-com-encenacoes-historicas'],
+      ['Alepe', 'https://www.alepe.pe.gov.br/Flip/pubs/diario-oficial-17032007/flip.pdf#page=4'],
+    ],
+  },
+  {
+    id: 'aldeia-saco-dos-barros', ibge: '2608057', name: 'Aldeia Saco dos Barros',
+    category: 'Território tradicional',
+    address: 'Território Pankararu',
+    point: [-9.14945167560538, -38.20932947380288], precision: 'Referência territorial',
+    sources: [
+      ['Educação PE', 'https://portal.educacao.pe.gov.br/wp-content/uploads/2023/10/Edital-N%C2%B00112023.pdf#page=253'],
+      ['IBGE', 'https://geoftp.ibge.gov.br/cartas_e_mapas/mapas_para_fins_de_levantamentos_estatisticos/censo_demografico_2022/mapas_e_descritivos_de_setores_censitarios/PE/2608057/26080570500/MSR/260805705000042/A3_260805705000042_MSR.pdf#page=1'],
+    ],
+  },
+  {
+    id: 'serra-comunaty', ibge: '2600500', name: 'Serra do Comunaty',
+    category: 'Natureza',
+    address: 'Agreste Meridional',
+    point: [-9.081128599686666, -37.08896508794692], precision: 'Referência na serra',
+    sources: [
+      ['Prefeitura', 'https://aguasbelas.pe.gov.br/turismo/'],
+      ['Alepe', 'https://www.alepe.pe.gov.br/Flip/pubs/diario-oficial-28022007/flip.pdf#page=12'],
+    ],
+  },
+  {
+    id: 'assembleia-guerra-mascates', ibge: '2609600', name: 'Assembleia da Guerra dos Mascates',
+    category: 'Lugar de memória',
+    address: 'Sítio Histórico de Olinda',
+    note: 'A assembleia de 1710 é associada ao antigo Senado da Câmara de Olinda.',
+    point: [-8.015773598906183, -34.85283851623535], precision: 'Referência histórica',
+    sources: [
+      ['Prefeitura de Olinda', 'https://www.olinda.pe.gov.br/noticias/olinda-e-mae-da-republica-conheca-a-historia'],
+      ['Condepe/Fidem', 'https://cf.pe.gov.br/municipios/recife'],
+    ],
+  },
+  {
+    id: 'desembarque-pau-amarelo', ibge: '2610707', name: 'Desembarque holandês de 1630',
+    category: 'Lugar de memória',
+    address: 'Praia de Pau Amarelo',
+    point: [-7.910679779584961, -34.82370972633362], precision: 'Trecho de litoral',
+    sources: [
+      ['IBGE', 'https://www.ibge.gov.br/biblioteca/visualizacao/livros/liv82956.pdf#page=11'],
+      ['Prefeitura do Paulista', 'https://paulista.pe.gov.br/prefeitura-do-paulista-realiza-reuniao-tecnica-para-dar-inicio-a-projeto-de-reformas-no-forte-de-pau-amarelo/'],
+    ],
+  },
+  {
+    id: 'xukuru-ororuba', ibge: '2610905', name: 'Território Indígena Xukuru do Ororubá',
+    alsoIbge: ['2611200'],
+    category: 'Território tradicional',
+    address: 'Serra do Ororubá',
+    note: 'O território se estende por Pesqueira e Poção.',
+    point: [-8.321517010938077, -36.76205414378455], precision: 'Referência territorial',
+    sources: [
+      ['Ministério do Meio Ambiente', 'https://www.gov.br/mma/pt-br/centrais-de-conteudo/publicacoes/bioeconomia/guia-de-apoio-a-construcao-de-protocolos-comunitarios-bioculturais.pdf#page=46'],
+      ['Fundaj', 'https://www.gov.br/fundaj/pt-br/acesso-a-informacao/acoes-e-programas/consultores-unesco/Site_2024_AcervoIndigena_Produto2.pdf#page=10'],
+    ],
+  },
+  {
+    id: 'serrinha-entre-serras', ibge: '2608057', name: 'Pankararu de Entre Serras — região da Aldeia Serrinha',
+    category: 'Território tradicional',
+    address: 'Região de Entre Serras',
+    note: 'O marcador indica a região de Entre Serras. A vinculação municipal da aldeia está em conferência.',
+    point: [-9.109772330624722, -38.21882865711814], precision: 'Referência regional',
+    sources: [
+      ['eduCAPES', 'https://educapes.capes.gov.br/bitstream/capes/575524/1/Culturas%20e%20Hist%C3%B3ria%20dos%20Povos%20Ind%C3%ADgenas.pdf#page=150'],
+      ['IBGE · Jatobá', 'https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/26_PE/2608057_JATOBA.zip'],
+    ],
+  },
+  {
+    id: 'convencao-beberibe', ibge: '2611606', name: 'Convenção de Beberibe de 1821',
+    category: 'Lugar de memória',
+    address: 'Beberibe',
+    point: [-8.002809012007866, -34.89777088165283], precision: 'Referência no bairro',
+    sources: [
+      ['Funag', 'https://funag.gov.br/loja/download/964-obras-do-barao-vol-VIB-efemerides-brasileiras.pdf#page=18'],
+      ['Cultura PE', 'https://cms.cultura.pe.gov.br/canal/secretaria-de-cultura-2/a-convencao-de-beberibe-e-a-junta-governativa-de-goiana-preludios-da-independencia/'],
+    ],
+  },
+  {
+    id: 'campina-taborda', ibge: '2611606', name: 'Campina da Taborda',
+    category: 'Lugar de memória',
+    address: 'São José',
+    note: 'Na Campina do Taborda foram negociados os termos da capitulação holandesa em 1654.',
+    point: [-8.071484269970759, -34.87993622540546], precision: 'Referência histórica',
+    sources: [
+      ['IBGE', 'https://www.ibge.gov.br/biblioteca/visualizacao/livros/liv82956.pdf#page=13'],
+      ['Condepe/Fidem', 'https://cf.pe.gov.br/municipios/recife'],
+    ],
+  },
+  {
+    id: 'conceicao-crioulas', ibge: '2612208', name: 'Comunidade quilombola de Conceição das Crioulas',
+    category: 'Território tradicional',
+    address: 'Conceição das Crioulas',
+    point: [-8.304593707638073, -38.93898010253906], precision: 'Referência territorial',
+    sources: [
+      ['Ministério do Desenvolvimento Agrário', 'https://www.gov.br/mda/pt-br/noticias/2026/08/entregas-e-anuncios-para-o-territorio-quilombola-conceicao-das-crioulas-em-pernambuco'],
+      ['Incra', 'https://www.gov.br/incra/pt-br/assuntos/governanca-fundiaria/conceicao_das_crioulas.pdf#page=3'],
     ],
   },
 ];
